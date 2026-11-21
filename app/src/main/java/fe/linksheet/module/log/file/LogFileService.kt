@@ -15,7 +15,8 @@ import fe.std.javatime.extension.unixMillisUtc
 import fe.std.javatime.time.localizedString
 import fe.std.javatime.time.unixMillis
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -48,8 +49,8 @@ abstract class LogSession(
 internal class LogFileService(
     logDir: Lazy<File>,
     override val startupTime: LocalDateTime,
-    private val disableLogs: StateFlow<Boolean>,
-    private val persistenceDisabled: () -> Boolean,
+    private val disableLogs: Flow<Boolean>,
+    private val persistenceDisabled: Flow<Boolean>,
 ) : LogPersistService {
     private val logDir by logDir
 
@@ -136,7 +137,7 @@ internal class LogFileService(
     override suspend fun onAppInitialized(owner: LifecycleOwner) {
         val sink = LinkSheetLogSink(
             logsDebug = StaticBuildInfo.IsDebug,
-            enabled = !disableLogs.value,
+            enabled = !disableLogs.first(),
             delegateToSink = FileLogSink(this@LogFileService)
         )
         Log.addSink(sink)
@@ -159,7 +160,7 @@ internal class LogFileService(
     }
 
     override suspend fun onStop() {
-        if (persistenceDisabled()) return
+        if (persistenceDisabled.first()) return
         val immutable = synchronized(logEntries) {
             logEntries.toList()
         }

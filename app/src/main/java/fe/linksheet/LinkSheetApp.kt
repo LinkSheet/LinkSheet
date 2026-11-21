@@ -103,7 +103,7 @@ open class LinkSheetApp : Application(), DependencyProvider {
         Log.addSink(
             LinkSheetLogSink(
                 logsDebug = StaticBuildInfo.IsDebug,
-                enabled = !preferenceRepository.get(AppPreferences.privacy.incognito.disableLogs),
+                enabled = !(preferenceRepository.get(AppPreferences.privacy.incognito.enable) && preferenceRepository.get(AppPreferences.privacy.incognito.disableLogs)),
                 delegateToSink = AndroidLogSink()
             )
         )

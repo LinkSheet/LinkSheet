@@ -11,11 +11,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -26,8 +21,6 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import app.linksheet.compose.preview.PreviewContainer
 import app.linksheet.compose.theme.HkGroteskFontFamily
-import app.linksheet.feature.app.core.ActivityAppInfo
-import app.linksheet.feature.browser.core.Browser
 import app.linksheet.feature.downloader.core.DownloadCheckResult
 import app.linksheet.feature.profile.core.CrossProfile
 import app.linksheet.testing.asPreferredApp
@@ -46,6 +39,8 @@ import fe.linksheet.module.resolver.IntentResolveResult
 import fe.linksheet.module.resolver.ResolveModuleStatus
 import fe.linksheet.module.resolver.browser.BrowserMode
 import fe.linksheet.module.resolver.util.AppSorter
+import fe.linksheet.module.viewmodel.BottomSheetState
+import fe.linksheet.module.viewmodel.PrivateBrowsingInfoState
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
@@ -53,7 +48,7 @@ import kotlin.time.ExperimentalTime
 @Composable
 fun BottomSheetApps(
     modifier: Modifier = Modifier,
-    result: IntentResolveResult.Default,
+    state: BottomSheetState.Default,
     imageLoader: ImageLoader?,
     enableDownloader: Boolean,
     enableIgnoreLibRedirectButton: Boolean,
@@ -63,7 +58,6 @@ fun BottomSheetApps(
     bottomSheetNativeLabel: Boolean,
     gridLayout: Boolean,
     appListSelectedIdx: Int,
-    isPrivateBrowser: suspend (Boolean, ActivityAppInfo) -> Browser?,
     controller: BottomSheetStateController,
     showPackage: Boolean,
     enableActionBar: Boolean,
@@ -71,9 +65,9 @@ fun BottomSheetApps(
     urlCardDoubleTap: Boolean,
     profiles: List<CrossProfile>?,
 ) {
-    val hasUri = result.uri != null
-    val hasResolvedApps = result.resolved.isNotEmpty()
-    val hasPreferredApp = result.filteredItem != null
+    val hasUri = state.result.uri != null
+    val hasResolvedApps = state.result.resolved.isNotEmpty()
+    val hasPreferredApp = state.result.filteredItem != null
 
     Column(
         modifier = modifier,
@@ -90,7 +84,7 @@ fun BottomSheetApps(
             ) {
                 UrlBarWrapper(
                     imageLoader = imageLoader,
-                    result = result,
+                    result = state.result,
                     enableDownloader = enableDownloader,
                     enableIgnoreLibRedirectButton = enableIgnoreLibRedirectButton,
                     enableOpenExternallyButton = enableOpenExternallyButton,
@@ -106,24 +100,19 @@ fun BottomSheetApps(
         }
 
         if (hasPreferredApp) {
-            var privateBrowser by remember { mutableStateOf<Browser?>(null) }
-            LaunchedEffect(key1 = hasUri, key2 = result.filteredItem) {
-                privateBrowser = isPrivateBrowser(hasUri, result.filteredItem)
-            }
-
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PreferredAppColumn(
-                    appInfo = result.filteredItem,
-                    privateBrowser = privateBrowser,
+                    appInfo = state.result.filteredItem,
+                    privateBrowser = state.privateBrowsingInfoState.getBrowser(state.result.filteredItem),
                     preferred = true,
                     showPackage = showPackage,
                     hideBottomSheetChoiceButtons = hideBottomSheetChoiceButtons,
                     onClick = { _, modifier ->
                         controller.dispatch(
                             PreferredAppChoiceButtonInteraction(
-                                result.filteredItem,
+                                state.result.filteredItem,
                                 modifier,
-                                result.intent
+                                state.result.intent
                             )
                         )
                     }
@@ -157,13 +146,12 @@ fun BottomSheetApps(
         if (hasResolvedApps) {
             AppContentRoot(
                 gridLayout = gridLayout,
-                apps = result.resolved,
-                uri = result.uri,
+                apps = state.result.resolved,
                 appListSelectedIdx = appListSelectedIdx,
                 hasPreferredApp = hasPreferredApp,
                 hideChoiceButtons = hideBottomSheetChoiceButtons,
                 showPackage = showPackage,
-                isPrivateBrowser = isPrivateBrowser,
+                privateBrowsingInfoState = state.privateBrowsingInfoState,
                 showNativeLabel = bottomSheetNativeLabel,
                 dispatch = controller.dispatch,
             )
@@ -321,10 +309,11 @@ private fun BottomSheetAppsBasePreview(state: PreviewState, gridLayout: Boolean)
         libRedirectResult = null,
         downloadable = DownloadCheckResult.NonDownloadable
     )
+    val bottomSheetState = BottomSheetState.Default(result, PrivateBrowsingInfoState(emptyMap()))
 
     PreviewContainer {
         BottomSheetApps(
-            result = result,
+            state = bottomSheetState,
             imageLoader = null,
             enableDownloader = false,
             enableIgnoreLibRedirectButton = false,
@@ -334,7 +323,6 @@ private fun BottomSheetAppsBasePreview(state: PreviewState, gridLayout: Boolean)
             bottomSheetNativeLabel = false,
             gridLayout = gridLayout,
             appListSelectedIdx = -1,
-            isPrivateBrowser = { hasUri, info -> null },
             controller = BottomSheetStateControllerStub,
             showPackage = false,
             enableActionBar = true,

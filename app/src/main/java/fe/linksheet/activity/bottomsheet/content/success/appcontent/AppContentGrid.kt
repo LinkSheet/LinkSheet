@@ -1,7 +1,5 @@
 package fe.linksheet.activity.bottomsheet.content.success.appcontent
 
-import android.net.Uri
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.combinedClickable
@@ -16,8 +14,8 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,11 +24,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.linksheet.compose.debug.LocalUiDebug
+import app.linksheet.compose.debugBorder
+import app.linksheet.compose.preview.PreviewDebugProvider
 import app.linksheet.feature.app.core.ActivityAppInfo
 import app.linksheet.feature.app.ui.AppInfoIcon
 import app.linksheet.feature.browser.core.Browser
+import app.linksheet.testing.fake.PackageInfoFakes
+import app.linksheet.testing.fake.toActivityAppInfo
 import fe.kotlin.extension.iterable.getOrFirstOrNull
 import fe.linksheet.R
 import fe.linksheet.activity.bottomsheet.AppClickInteraction
@@ -38,6 +43,7 @@ import fe.linksheet.activity.bottomsheet.AppInteraction
 import fe.linksheet.activity.bottomsheet.ClickModifier
 import fe.linksheet.activity.bottomsheet.ClickType
 import fe.linksheet.composable.util.defaultRoundedCornerShape
+import fe.linksheet.module.viewmodel.PrivateBrowsingInfoState
 
 
 data class GridItem(val info: ActivityAppInfo, val privateBrowsingBrowser: Browser? = null) {
@@ -46,17 +52,16 @@ data class GridItem(val info: ActivityAppInfo, val privateBrowsingBrowser: Brows
     }
 }
 
-private suspend fun createGridItems(
+private fun createGridItems(
     apps: List<ActivityAppInfo>,
-    uri: Uri?,
-    isPrivateBrowser: suspend (hasUri: Boolean, info: ActivityAppInfo) -> Browser?,
+    privateBrowsingInfoState: PrivateBrowsingInfoState
 ): List<GridItem> {
     val items = mutableListOf<GridItem>()
 
     for (info in apps) {
         items.add(GridItem(info))
 
-        val privateBrowser = isPrivateBrowser(uri != null, info)
+        val privateBrowser = privateBrowsingInfoState.getBrowser(info)
         if (privateBrowser != null) {
             items.add(GridItem(info, privateBrowser))
         }
@@ -69,18 +74,16 @@ private suspend fun createGridItems(
 @Composable
 fun AppContentGrid(
     apps: List<ActivityAppInfo>,
-    uri: Uri?,
     appListSelectedIdx: Int,
     hasPreferredApp: Boolean,
     hideChoiceButtons: Boolean,
     showPackage: Boolean,
     dispatch: (AppInteraction) -> Unit,
-    isPrivateBrowser: suspend (hasUri: Boolean, info: ActivityAppInfo) -> Browser?,
+    privateBrowsingInfoState: PrivateBrowsingInfoState,
 ) {
-    val items = remember { mutableStateListOf<GridItem>() }
-    LaunchedEffect(key1 = apps, key2 = uri) {
-        items.clear()
-        items.addAll(createGridItems(apps, uri, isPrivateBrowser))
+    val debug by LocalUiDebug.current.drawBorders.collectAsStateWithLifecycle()
+    val items = remember(apps, privateBrowsingInfoState) {
+        createGridItems(apps, privateBrowsingInfoState)
     }
 
     AppContent(
@@ -92,7 +95,7 @@ fun AppContentGrid(
         dispatch = dispatch,
     ) { modifier ->
         LazyVerticalGrid(
-            modifier = modifier,
+            modifier = modifier.debugBorder(debug, 1.dp, Color.Green),
             columns = GridCells.Adaptive(85.dp)
         ) {
             itemsIndexed(
@@ -113,7 +116,6 @@ fun AppContentGrid(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun AppGridItem(
     appInfo: ActivityAppInfo,
@@ -182,5 +184,45 @@ private fun AppGridItem(
                 lineHeight = 12.sp
             )
         }
+    }
+}
+
+
+@Preview(group = "AppContentGrid", showBackground = true)
+@Composable
+private fun AppContentGridPreview_Short() {
+    val apps = remember {
+        listOf(
+            PackageInfoFakes.Youtube.toActivityAppInfo(),
+            PackageInfoFakes.DuckDuckGoBrowser.toActivityAppInfo(),
+            PackageInfoFakes.ChromeBrowser.toActivityAppInfo()
+        )
+    }
+
+    AppContentGridPreviewBase(apps = apps)
+}
+
+@Preview(group = "AppContentGrid", showBackground = true)
+@Composable
+private fun AppContentListPreview_Long() {
+    val apps = remember {
+        PackageInfoFakes.allResolved.map { it.toActivityAppInfo() }
+    }
+
+    AppContentGridPreviewBase(apps = apps)
+}
+
+@Composable
+private fun AppContentGridPreviewBase(apps: List<ActivityAppInfo>) {
+    CompositionLocalProvider(LocalUiDebug provides PreviewDebugProvider()) {
+        AppContentGrid(
+            apps = apps,
+            appListSelectedIdx = -1,
+            hasPreferredApp = false,
+            hideChoiceButtons = false,
+            showPackage = false,
+            dispatch = { },
+            privateBrowsingInfoState = PrivateBrowsingInfoState(emptyMap())
+        )
     }
 }

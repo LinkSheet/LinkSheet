@@ -4,6 +4,8 @@ import android.content.res.Configuration
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -46,21 +48,21 @@ internal fun M3FixModalBottomSheetApi30(
         scrimColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0f),
         sheetState = sheetState,
 //        contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
-//        contentWindowInsets = { WindowInsets(0.dp, 0.dp, 0.dp, 0.dp) },
+        contentWindowInsets = { WindowInsets(0.dp, 0.dp, 0.dp, 0.dp) },
 //        windowInsets = WindowInsets(0.dp, 0.dp, 0.dp, 0.dp),
 //        windowInsets = androidx.compose.material3.fix.BottomSheetDefaults.windowInsets,
 //        windowInsets =  WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom),
 //        windowInsets = if (landscape) WindowInsets.systemBars else WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom),
         onDismissRequest = hide
     ) {
-        sheetContent(contentModifier)
-//        if (landscape) {
 //        sheetContent(contentModifier)
-//        } else {
-////            Box(modifier = Modifier.navigationBarsPadding()) {
-//                sheetContent(contentModifier)
-////            }
-//        }
+        if (landscape) {
+            sheetContent(contentModifier)
+        } else {
+            Box(modifier = Modifier.navigationBarsPadding()) {
+                sheetContent(contentModifier)
+            }
+        }
     }
 }
 

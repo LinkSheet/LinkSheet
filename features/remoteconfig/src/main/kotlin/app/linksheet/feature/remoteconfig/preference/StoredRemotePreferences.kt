@@ -1,6 +1,7 @@
 package app.linksheet.feature.remoteconfig.preference
 
 import app.linksheet.feature.remoteconfig.util.LinkAssets
+import app.linksheet.util.jsonMapped
 import fe.android.preference.helper.PreferenceDefinition
 
 object StoredRemotePreferences : PreferenceDefinition() {

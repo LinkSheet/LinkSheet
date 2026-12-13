@@ -1,13 +1,9 @@
-package app.linksheet.feature.remoteconfig.preference
+package app.linksheet.util
 
 import app.linksheet.api.PreferenceRegistry
 import app.linksheet.api.mapped
 import com.google.gson.Gson
-import fe.android.preference.helper.Mapper
-import fe.android.preference.helper.Preference
-import fe.android.preference.helper.PreferenceDefinition
-import fe.android.preference.helper.TypeMapper
-import fe.android.preference.helper.Unmapper
+import fe.android.preference.helper.*
 import fe.gson.context.GlobalGsonContext
 import fe.gson.util.Json
 

@@ -38,6 +38,8 @@ dependencies {
     implementation("com.github.seancfoley:ipaddress:_")
     implementation(AndroidX.core.ktx)
     implementation(AndroidX.compose.runtime)
+    implementation(Grrfe.gsonExt.core)
+    implementation(_1fexd.composeKit.preference.core)
 
 
     testImplementation("com.github.gmazzo.okhttp.mock:mock-client:_")

@@ -13,7 +13,7 @@ import fe.httpkt.json.readToJsonElement
 import fe.linksheet.module.paste.Paste
 import fe.linksheet.module.paste.PasteService
 import fe.linksheet.util.Base58
-import fe.linksheet.util.CryptoUtil
+import app.linksheet.util.CryptoUtil
 import java.net.HttpURLConnection
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec

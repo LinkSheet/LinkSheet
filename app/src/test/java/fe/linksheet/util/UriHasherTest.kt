@@ -1,13 +1,8 @@
 package fe.linksheet.util
 
-import android.os.Build
-import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.linksheet.util.CryptoUtil
 import fe.linksheet.testlib.core.BaseUnitTest
-import fe.linksheet.testlib.core.JunitTest
-import org.junit.runner.RunWith
-import org.robolectric.annotation.Config
 import javax.crypto.Mac
-import kotlin.intArrayOf
 
 //@RunWith(AndroidJUnit4::class)
 //@Config(sdk = [Build.VERSION_CODES.BAKLAVA])

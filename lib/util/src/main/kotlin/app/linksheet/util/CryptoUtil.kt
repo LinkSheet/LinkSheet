@@ -1,4 +1,4 @@
-package fe.linksheet.util
+package app.linksheet.util
 
 import java.security.MessageDigest
 import java.security.SecureRandom
@@ -34,9 +34,7 @@ object CryptoUtil {
     }
 
     fun sha256Hex(input: ByteArray): String {
-        return sha256(input)
-            .fold(StringBuilder()) { sb, it -> sb.append("%02x".format(it)) }
-            .toString()
+        return sha256(input).toHexString()
     }
 
     fun generateKey(algorithm: String, size: Int): SecretKey {

@@ -1,6 +1,6 @@
 package fe.linksheet.module.preference
 
-import fe.linksheet.util.CryptoUtil
+import app.linksheet.util.CryptoUtil
 import fe.linksheet.util.Percentage
 import java.math.BigInteger
 

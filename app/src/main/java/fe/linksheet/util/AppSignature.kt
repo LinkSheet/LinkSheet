@@ -5,6 +5,7 @@ import android.content.pm.getSignature
 import androidx.annotation.StringRes
 import app.linksheet.lib.flavors.LinkSheet
 import app.linksheet.lib.flavors.Signature
+import app.linksheet.util.CryptoUtil
 import fe.linksheet.BuildConfig
 import fe.linksheet.R
 

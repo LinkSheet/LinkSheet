@@ -53,6 +53,7 @@ dependencies {
     implementation(AndroidX.compose.ui.toolingPreview)
     implementation(AndroidX.compose.material3)
 
+    implementation("com.materialkolor:material-kolor-core:_")
     implementation("io.coil-kt.coil3:coil-compose:_")
     implementation("io.coil-kt.coil3:coil-test:_")
 

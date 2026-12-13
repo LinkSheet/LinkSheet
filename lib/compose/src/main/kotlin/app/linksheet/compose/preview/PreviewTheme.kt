@@ -6,15 +6,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import app.linksheet.compose.theme.DarkColors
 import app.linksheet.compose.theme.LightColors
+import app.linksheet.compose.theme.LocalSuccessColors
 import app.linksheet.compose.theme.NewTypography
+import app.linksheet.compose.theme.rememberSuccessColors
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.feedback.PreviewHapticFeedbackInteraction
 
 @Composable
 fun PreviewTheme(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalHapticFeedbackInteraction provides PreviewHapticFeedbackInteraction) {
+    val darkTheme = isSystemInDarkTheme()
+    val colorScheme = if (darkTheme) DarkColors else LightColors
+    val successColors = rememberSuccessColors(colorScheme.primary, darkTheme)
+    CompositionLocalProvider(
+        LocalHapticFeedbackInteraction provides PreviewHapticFeedbackInteraction,
+        LocalSuccessColors provides successColors,
+    ) {
         MaterialTheme(
-            colorScheme = if(isSystemInDarkTheme()) DarkColors else LightColors,
+            colorScheme = colorScheme,
             typography = NewTypography,
             content = content
         )

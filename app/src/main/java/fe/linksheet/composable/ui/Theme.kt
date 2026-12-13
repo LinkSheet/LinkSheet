@@ -25,7 +25,9 @@ import androidx.compose.ui.text.SpanStyle
 import app.linksheet.compose.debug.DebugPreferenceProvider
 import app.linksheet.compose.debug.LocalUiDebug
 import app.linksheet.compose.theme.LightColors
+import app.linksheet.compose.theme.LocalSuccessColors
 import app.linksheet.compose.theme.NewTypography
+import app.linksheet.compose.theme.rememberSuccessColors
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.feedback.rememberHapticFeedbackInteraction
 import fe.android.span.helper.LinkAnnotationStyle
@@ -93,6 +95,7 @@ fun AppTheme(
     val colorScheme = remember(themeV2, systemDarkTheme, materialYou, amoled) {
         themeV2.getColorScheme(context, systemDarkTheme, materialYou, amoled)
     }
+    val successColors = rememberSuccessColors(colorScheme.primary, themeV2.isDarkTheme(systemDarkTheme))
 
     if (edgeToEdge && updateEdgeToEdge != null) {
         LaunchedEffect(key1 = themeV2) {
@@ -116,7 +119,8 @@ fun AppTheme(
         LocalHapticFeedbackInteraction provides hapticFeedbackInteraction,
         LocalLinkAnnotationStyle provides linkAnnotationStyle,
         LocalLinkTags provides LinkSheetLinkTags(urlIds = linkAssets),
-        LocalUiDebug provides debugPreferenceProvider
+        LocalUiDebug provides debugPreferenceProvider,
+        LocalSuccessColors provides successColors,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
@@ -144,11 +148,14 @@ fun BoxAppHost(
 
 @Composable
 fun PreviewTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = LightColors,
-        typography = NewTypography,
-        content = content
-    )
+    val successColors = rememberSuccessColors(LightColors.primary, darkTheme = false)
+    CompositionLocalProvider(LocalSuccessColors provides successColors) {
+        MaterialTheme(
+            colorScheme = LightColors,
+            typography = NewTypography,
+            content = content
+        )
+    }
 }
 
 @Deprecated(message = "Use AppTheme", replaceWith = ReplaceWith("AppTheme(content)"))

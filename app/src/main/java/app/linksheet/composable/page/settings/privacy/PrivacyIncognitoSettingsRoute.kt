@@ -4,11 +4,13 @@ import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material3.*
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -19,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import app.linksheet.compose.InfoText
 import app.linksheet.compose.list.item.PreferenceSwitchListItem
 import app.linksheet.compose.page.SaneScaffoldSettingsPage
+import app.linksheet.compose.preview.PreviewTheme
 import app.linksheet.module.viewmodel.privacy.PrivacyIncognitoSettingsViewModel
 import fe.android.compose.dialog.helper.confirm.ConfirmActionDialog
 import fe.android.compose.dialog.helper.confirm.rememberConfirmActionDialog
@@ -29,6 +32,8 @@ import fe.android.compose.text.AnnotatedStringResourceContent.Companion.annotate
 import fe.android.compose.text.StringResourceContent.Companion.textContent
 import fe.composekit.component.CommonDefaults
 import fe.composekit.component.ContentType
+import fe.composekit.component.list.column.group.horizontalDividerItem
+import fe.composekit.component.list.column.group.spacerItem
 import fe.composekit.component.list.column.shape.ShapeListItem
 import fe.composekit.component.list.item.toEnabledContentSet
 import fe.composekit.preference.BooleanVmPref
@@ -128,17 +133,7 @@ fun PrivacyIncognitoSettingsRouteInternal(
             }
         }
 
-        item(contentType = ContentType.Spacer) {
-            Spacer(modifier = Modifier.height(20.dp))
-        }
-
-        item(contentType = ContentType.Divider) {
-            HorizontalDivider()
-        }
-
-        item(contentType = ContentType.Spacer) {
-            Spacer(modifier = Modifier.height(20.dp))
-        }
+        horizontalDividerItem()
 
         item(
             key = R.string.settings_privacy_incognito__title_stored_data,
@@ -173,9 +168,7 @@ fun PrivacyIncognitoSettingsRouteInternal(
             )
         }
 
-        item(contentType = ContentType.Spacer) {
-            Spacer(modifier = Modifier.height(24.dp))
-        }
+        spacerItem(height = 24.dp)
 
         item(
             key = R.string.settings_privacy_incognito__text_info,
@@ -189,11 +182,13 @@ fun PrivacyIncognitoSettingsRouteInternal(
 @Preview
 @Composable
 private fun PrivacyIncognitoSettingsRouteInternalPreview() {
-    PrivacyIncognitoSettingsRouteInternal(
-        enabledPref = fakeBooleanVM(true),
-        disableLogs = fakeBooleanVM(true),
-        disableLogPersistence = fakeBooleanVM(true),
-        onDeleteClick = {},
-        onBackPressed = {}
-    )
+    PreviewTheme {
+        PrivacyIncognitoSettingsRouteInternal(
+            enabledPref = fakeBooleanVM(true),
+            disableLogs = fakeBooleanVM(true),
+            disableLogPersistence = fakeBooleanVM(true),
+            onDeleteClick = {},
+            onBackPressed = {}
+        )
+    }
 }

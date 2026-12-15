@@ -7,7 +7,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import app.linksheet.feature.app.ui.AppInfoIcon
 import app.linksheet.feature.app.ui.AppListPage
 import app.linksheet.feature.shizuku.R
-import app.linksheet.feature.shizuku.service.ORIGINAL_MANAGER_PACKAGE
 import app.linksheet.feature.shizuku.viewmodel.ShizukuManagerViewModel
 import fe.android.compose.text.ComposableTextContent.Companion.content
 import fe.android.compose.text.StringResourceContent.Companion.textContent
@@ -21,14 +20,14 @@ internal fun ShizukuManagerSettings(
     onBackPressed: () -> Unit,
     viewModel: ShizukuManagerViewModel = koinViewModel(),
 ) {
-    val selectedPackage by viewModel.selectedPackage.collectAsStateWithLifecycle()
+    val selectedManager by viewModel.selectedManager.collectAsStateWithLifecycle()
 
     AppListPage(
         titleContent = textContent(R.string.settings_shizuku__title_select_manager),
         appListModel = viewModel.appListModel,
         onBackPressed = onBackPressed
     ) { item, padding, shape ->
-        val selected = (selectedPackage ?: ORIGINAL_MANAGER_PACKAGE) == item.packageName
+        val selected = selectedManager.packageName == item.packageName
         RadioButtonListItem(
             selected = selected,
             onSelect = { viewModel.select(item) },

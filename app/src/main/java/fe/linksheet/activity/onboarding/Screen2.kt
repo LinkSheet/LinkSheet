@@ -1,30 +1,15 @@
 package fe.linksheet.activity.onboarding
 
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -32,36 +17,55 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.linksheet.compose.theme.HkGroteskFontFamily
 import app.linksheet.feature.shizuku.service.ShizukuStatus
+import app.linksheet.feature.shizuku.ui.ShizukuManagerSettingsRoute
 import app.linksheet.feature.shizuku.usecase.ShizukuStatusUseCase
-import fe.composekit.lifecycle.collectRefreshableAsStateWithLifecycle
+import fe.composekit.preference.BooleanVmPref
+import fe.composekit.preference.collectAsStateWithLifecycle
 import fe.linksheet.R
 
 
-internal val ShizukuStatus.stringRes: Int
-    get() = when {
-        !installed -> R.string.onboarding_2_install_shizuku
-        !running -> R.string.onboarding_2_start_shizuku
-        !permission -> R.string.onboarding_2_request_shizuku_permission
-        else -> R.string.onboarding_2_shizuku_enabled
-    }
+internal fun ShizukuStatus.stringRes(enabled: Boolean): Int = when {
+    !installed -> R.string.onboarding_2_install_shizuku
+    !validSignature -> R.string.onboarding_2_select_manager
+    !enabled -> R.string.onboarding_2_enable_shizuku
+    !running -> R.string.onboarding_2_start_shizuku
+    !permission -> R.string.onboarding_2_request_shizuku_permission
+    else -> R.string.onboarding_2_shizuku_enabled
+}
 
 
 @Composable
 fun Screen2(
     useCase: ShizukuStatusUseCase,
+    enableShizuku: BooleanVmPref,
     padding: PaddingValues,
     onNextClick: () -> Unit
 ) {
     val activity = LocalActivity.current!!
+    val enabled by enableShizuku.collectAsStateWithLifecycle()
+    var showManagerPicker by rememberSaveable { mutableStateOf(false) }
 
-    val status by useCase.status.collectRefreshableAsStateWithLifecycle(
+    val status by useCase.statusFlow.collectAsStateWithLifecycle(
         minActiveState = Lifecycle.State.RESUMED
     )
 
-    val scope = rememberCoroutineScope()
+    if (showManagerPicker) {
+        Dialog(
+            onDismissRequest = { showManagerPicker = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            ShizukuManagerSettingsRoute(
+                onBackPressed = { showManagerPicker = false },
+//                onSelected = { showManagerPicker = false }
+            )
+        }
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -122,17 +126,27 @@ fun Screen2(
                             onClick = {
                                 when {
                                     !status.installed -> useCase.openShizukuWeb(activity)
+                                    !status.validSignature -> showManagerPicker = true
+                                    !enabled -> enableShizuku(true)
                                     !status.running -> useCase.startManager(activity)
                                     !status.permission -> useCase.requestPermission()
+                                    else -> onNextClick()
                                 }
                             }
                         ) {
-                            Text(text = stringResource(id = status.stringRes))
+                            Text(text = stringResource(id = status.stringRes(enabled)))
                         }
 
                         TextButton(onClick = onNextClick) {
                             Text(text = stringResource(id = R.string.onboarding_2_skip_button))
                         }
+                    }
+
+                    TextButton(
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { showManagerPicker = true }
+                    ) {
+                        Text(text = stringResource(id = R.string.onboarding_2_select_manager))
                     }
                 }
             }

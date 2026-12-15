@@ -1,24 +1,20 @@
-// SPDX-License-Identifier: Apache-2.0
-
 package android.os;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-
-import misc.utils.HiddenUtil;
+import fe.hidden.HiddenStub;
 
 /**
  * Special-purpose API for use with {@link IBinderHidden#shellCommand IBinder.shellCommand} for
  * performing operations back on the invoking shell.
  */
-@RequiresApi(Build.VERSION_CODES.O)
 public class ShellCallback implements Parcelable {
     /**
      * Create a new ShellCallback to receive requests.
      */
     public ShellCallback() {
-        HiddenUtil.throwUOE();
+        HiddenStub.throwException();
     }
 
     /**
@@ -32,7 +28,7 @@ public class ShellCallback implements Parcelable {
      */
     @Deprecated
     public ParcelFileDescriptor openOutputFile(String path, String seLinuxContext) {
-        return HiddenUtil.throwUOE(path, seLinuxContext);
+        return HiddenStub.throwException();
     }
 
     /**
@@ -40,7 +36,7 @@ public class ShellCallback implements Parcelable {
      */
     @Deprecated
     public ParcelFileDescriptor onOpenOutputFile(String path, String seLinuxContext) {
-        return HiddenUtil.throwUOE(path, seLinuxContext);
+        return HiddenStub.throwException();
     }
 
     /**
@@ -58,17 +54,17 @@ public class ShellCallback implements Parcelable {
     @RequiresApi(Build.VERSION_CODES.P)
     @Nullable
     public ParcelFileDescriptor openFile(String path, String seLinuxContext, String mode) {
-        return HiddenUtil.throwUOE(path, seLinuxContext, mode);
+        return HiddenStub.throwException();
     }
 
     @RequiresApi(Build.VERSION_CODES.P)
     @Nullable
     public ParcelFileDescriptor onOpenFile(String path, String seLinuxContext, String mode) {
-        return HiddenUtil.throwUOE(path, seLinuxContext, mode);
+        return HiddenStub.throwException();
     }
 
     public static void writeToParcel(@Nullable ShellCallback callback, Parcel out) {
-        HiddenUtil.throwUOE(callback, out);
+        HiddenStub.throwException();
     }
 
     public int describeContents() {
@@ -76,13 +72,13 @@ public class ShellCallback implements Parcelable {
     }
 
     public void writeToParcel(@NonNull Parcel out, int flags) {
-        HiddenUtil.throwUOE(out, flags);
+        HiddenStub.throwException();
     }
 
     @RequiresApi(Build.VERSION_CODES.S)
     public IBinder getShellCallbackBinder() {
-        return HiddenUtil.throwUOE();
+        return HiddenStub.throwException();
     }
 
-    public static final Parcelable.Creator<ShellCallback> CREATOR = HiddenUtil.creator();
+    public static final Parcelable.Creator<ShellCallback> CREATOR = HiddenStub.creator();
 }

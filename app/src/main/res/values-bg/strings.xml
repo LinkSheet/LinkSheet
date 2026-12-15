@@ -247,7 +247,7 @@
     <string name="apps_which_can_open_links">Проверени приложения</string>
     <string name="app_browsers_subtitle">Предпочитани приложения и такива, отварящи препратки</string>
     <string name="onboarding_0_title">Добре дошли \nпри LinkSheet</string>
-    <string name="reset_app_link_verification_status_toast">Заявена повторна проверка</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Заявена повторна проверка</string>
     <string name="settings_shortcuts__title_default_browser">Подразбиран мрежов четец</string>
     <string name="start_setup">Напред</string>
     <string name="onboarding_2_subtitle">Ако имате инсталирани много приложения, Shizuku чувствително ще подобри изживяването ви</string>
@@ -260,7 +260,7 @@
     <string name="onboarding_1_card_explainer">LinkSheet не може да работи ако не е зададен като подразбиран мрежов четец.</string>
     <string name="onboarding_2_title">Желаете ли да използвате Shizuku?</string>
     <string name="start_setup_explainer">Възможностите на LinkSheet изискват определена настройка на Андроид. Помощникът ще ви преведе през стъпките на процеса.</string>
-    <string name="reset_app_link_verification_status">Нулиране на проверените препратки</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Нулиране на проверените препратки</string>
     <string name="base_config">Допълнителни настройки</string>
     <string name="tap_customization_dialog_text">Изберете действието, което да бъде изпълнено</string>
     <string name="onboarding_5_card_explainer">Основните настройки, които обуславят правилната работа на LinkSheet да направени. Посетете настройките, за да проучите какво още може приложението!</string>
@@ -356,7 +356,7 @@
     <string name="theme_mode">Режим на темата</string>
     <string name="select_app">Избиране на приложението</string>
     <string name="theme_enable_amoled_explainer">Чисто черна тема ако е избрана тъмната тема</string>
-    <string name="reset_app_link_verification_status_subtitle">Нулиране на състоянието на проверените препратки на всички приложения. Изчакайте няколко минути докато Андроид ги провери отново. Няма да получите потвърждение. Изисква Shuzuku.</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Нулиране на състоянието на проверените препратки на всички приложения. Изчакайте няколко минути докато Андроид ги провери отново. Няма да получите потвърждение. Изисква Shuzuku.</string>
     <string name="build_info">Информация за компилацията</string>
     <string name="settings_verified_link_handlers__text_handling_filter_all_short">Всички</string>
     <string name="verified_link_handlers_subtitle">Управление на заявените от приложения домейни</string>

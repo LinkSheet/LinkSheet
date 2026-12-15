@@ -1,18 +1,21 @@
 package app.linksheet.feature.shizuku
 
 import android.content.Context
+import android.content.pm.getApplicationInfoCompatOrNull
 import android.content.pm.getInstalledPackagesCompat
+import android.content.pm.getSignatureInfo
+import android.content.pm.setComponentEnabledSettingCompat
 import app.linksheet.api.DiQualifier
 import app.linksheet.api.SystemInfoService
 import app.linksheet.api.preference.AppPreferenceRepository
 import app.linksheet.api.preference.RemoteConfigRepository
+import app.linksheet.feature.shizuku.core.RealShellCommandExecutor
+import app.linksheet.feature.shizuku.core.ShizukuPackageManager
 import app.linksheet.feature.shizuku.preference.ShizukuPreferences
-import app.linksheet.feature.shizuku.service.AndroidShizukuService
-import app.linksheet.feature.shizuku.service.ShizukuFeatureService
-import app.linksheet.feature.shizuku.service.ShizukuService
+import app.linksheet.feature.shizuku.service.RealWrappedShizuku
+import app.linksheet.feature.shizuku.service.ShizukuManagementService
 import app.linksheet.feature.shizuku.service.UserServiceConfig
-import app.linksheet.feature.shizuku.service.getCertSha256
-import app.linksheet.feature.shizuku.service.readManagerSelection
+import app.linksheet.feature.shizuku.usecase.ShizukuManagerIdentityUseCase
 import app.linksheet.feature.shizuku.usecase.ShizukuManagerUseCase
 import app.linksheet.feature.shizuku.usecase.ShizukuStatusUseCase
 import app.linksheet.feature.shizuku.viewmodel.ShizukuManagerViewModel
@@ -21,65 +24,71 @@ import app.linksheet.util.buildconfig.StaticBuildInfo
 import fe.android.lifecycle.koin.extension.service
 import fe.composekit.preference.asFlow
 import fe.droidkit.koin.getPackageManager
+import kotlinx.coroutines.Dispatchers
 import org.koin.core.module.dsl.viewModel
-import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
 val ShizukuFeatureModule = module {
-    single {
-        val info = get<SystemInfoService>()
-        val repo = get<AppPreferenceRepository>()
-        val preferences = get<ShizukuPreferences>()
-        AndroidShizukuService(
-            eventBus = get(),
-            packageManager = getPackageManager(),
+    service<ShizukuManagementService> {
+        val info = scope.get<SystemInfoService>()
+        val repo = scope.get<AppPreferenceRepository>()
+        val preferences = scope.get<ShizukuPreferences>()
+        val pm = scope.getPackageManager()
+        val identityUseCase = scope.get<ShizukuManagerIdentityUseCase>()
+        ShizukuManagementService(
+            wrappedShizuku = RealWrappedShizuku,
+            enabledFlow = repo.asFlow(preferences.enable),
+            managerFlow = repo.asFlow(preferences.manager),
+            identityUseCase = identityUseCase,
+            packageManager = ShizukuPackageManager(RealShellCommandExecutor),
+            eventBus = scope.get(),
+            autoDisableLinkHandlers = repo.asFlow(preferences.autoDisableLinkHandling),
+            getLaunchIntent = pm::getLaunchIntentForPackage,
             config = UserServiceConfig(
-                packageName = get<Context>().packageName,
+                packageName = scope.get<Context>().packageName,
                 versionCode = info.buildInfo.versionCode + if (StaticBuildInfo.IsDebug) 9999 else 0,
                 debuggable = StaticBuildInfo.IsDebug,
                 tag = info.getApplicationId()
             ),
-            readManagerSelection = {
-                readManagerSelection(
-                    repo.get(preferences.managerPackage),
-                    repo.get(preferences.managerCertSha256)
-                )
-            }
-        )
-    }
-    service<ShizukuFeatureService> {
-        val repo = scope.get<AppPreferenceRepository>()
-        val preferences = scope.get<ShizukuPreferences>()
-        val connection = scope.get<ShizukuService>()
-        ShizukuFeatureService(
-            eventBus = scope.get(),
-            enabled = repo.asFlow(preferences.enable),
-            autoDisableLinkHandlers = repo.asFlow(preferences.autoDisableLinkHandling),
-            userServiceFlow = connection.userServiceFlow
+            setComponentEnabledSetting = pm::setComponentEnabledSettingCompat,
         )
     }
     factory {
+        val managementService = get<ShizukuManagementService>()
         ShizukuStatusUseCase(
             remoteConfigRepository = get<RemoteConfigRepository>(),
             linkAssetsPreference = get(DiQualifier.LinkAssetsPreference),
-            shizukuService = get()
+            _statusFlow = managementService.statusFlow,
+            _requestPermission = managementService::requestPermission,
+            buildManagerIntent = managementService::buildManagerIntent
         )
     }
-    viewModelOf(::ShizukuSettingsViewModel)
+    factory { ShizukuManagerIdentityUseCase(getSignatureInfo = getPackageManager()::getSignatureInfo) }
     factory {
         val pm = getPackageManager()
         ShizukuManagerUseCase(
             creator = get(),
-            selfPackage = get<Context>().packageName,
             getInstalledPackages = pm::getInstalledPackagesCompat,
-            getCertSha256 = pm::getCertSha256
+            getApplicationInfoOrNull = pm::getApplicationInfoCompatOrNull,
+        )
+    }
+    viewModel {
+        ShizukuSettingsViewModel(
+            preferenceRepository = get(),
+            shizukuPreferences = get(),
+            statusUseCase = get(),
+            shizukuManagementService = get(),
+            managerUseCase = get(),
+            identityUseCase = get(),
+            ioDispatcher = Dispatchers.IO
         )
     }
     viewModel {
         ShizukuManagerViewModel(
             preferenceRepository = get(),
             shizukuPreferences = get(),
-            useCase = get()
+            managerUseCase = get(),
+            identityUseCase = get(),
         )
     }
 }

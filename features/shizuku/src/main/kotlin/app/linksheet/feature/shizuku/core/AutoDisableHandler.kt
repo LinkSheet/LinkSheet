@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 
-class AutoDisableHandlerFeature(
+class AutoDisableHandler(
     private val eventBus: BroadcastEventBus,
     private val allowed: Flow<Boolean>,
     private val autoDisableLinkHandlers: StateFlow<Boolean>,
@@ -31,13 +31,13 @@ class AutoDisableHandlerFeature(
                 .distinctUntilChanged()
                 .collect { register ->
                     if (register) {
-                        eventBus.register(this@AutoDisableHandlerFeature)
+                        eventBus.register(this@AutoDisableHandler)
                     } else {
-                        eventBus.unregister(this@AutoDisableHandlerFeature)
+                        eventBus.unregister(this@AutoDisableHandler)
                     }
                 }
         } finally {
-            eventBus.unregister(this@AutoDisableHandlerFeature)
+            eventBus.unregister(this@AutoDisableHandler)
         }
     }
 

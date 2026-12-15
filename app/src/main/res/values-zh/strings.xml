@@ -265,7 +265,7 @@
     <string name="onboarding_3_card_title">链接处理器</string>
     <string name="settings_notifications__divider_toasts">提示语</string>
     <string name="onboarding_4_button">下一步</string>
-    <string name="reset_app_link_verification_status">重置应用链接验证状态</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">重置应用链接验证状态</string>
     <string name="resolve_activity_failure">无法解析活动！</string>
     <string name="onboarding_5_subtitle">已成功启用 LinkSheet</string>
     <string name="opening_with_app_toast_explainer">启动处理域名的默认应用时显示提示语</string>
@@ -276,7 +276,7 @@
     <string name="open_app_settings_page">打开应用设置页面</string>
     <string name="no_action">无操作</string>
     <string name="switch_profile">启用档案切换</string>
-    <string name="reset_app_link_verification_status_toast">已请求重新验证</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">已请求重新验证</string>
     <string name="no_internet_connection">网络未连接</string>
     <string name="delete_log_dialog__subtitle_delete_info">要删除此日志会话吗？此操作不可逆！</string>
     <string name="delete_log_dialog__title_delete_log">删除会话？</string>
@@ -401,7 +401,7 @@
     <plurals name="settings_verified_link_handlers__text_app_host_info_verified_alt">
         <item quantity="other">%d 个已验证主机</item>
     </plurals>
-    <string name="reset_app_link_verification_status_subtitle">点击重置所有应用的链接验证状态，然后等几分钟让 Android 重新验证它们。不会显示确认信息。需要 Shizuku。</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">点击重置所有应用的链接验证状态，然后等几分钟让 Android 重新验证它们。不会显示确认信息。需要 Shizuku。</string>
     <string name="onboarding_3_subtitle">需要禁用链接处理，让 LinkSheet 拦截它们</string>
     <string name="settings_links_amp2html__title_skip_browser">跳过来自浏览器的链接</string>
     <string name="import_dumped_preference">导出转储设置</string>

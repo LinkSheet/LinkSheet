@@ -1,4 +1,4 @@
-package app.linksheet.feature.shizuku.service
+package app.linksheet.feature.shizuku.core
 
 import app.linksheet.feature.shizuku.IShizukuUserService
 

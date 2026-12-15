@@ -294,7 +294,7 @@
     <string name="something_went_wrong">Coś poszło nie tak, proszę spróbuj ponownie.</string>
     <string name="theme_enable_material_you">Kolor dynamiczny</string>
     <string name="customization">Personalizacja</string>
-    <string name="reset_app_link_verification_status_subtitle">Naciśnij tutaj, aby zresetować status weryfikacji linków aplikacji we wszystkich aplikacjach, a następnie poczekaj kilka minut, podczas gdy Android ponownie je weryfikuje. Nie otrzymasz potwierdzenia. Wymaga Shizuku.</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Naciśnij tutaj, aby zresetować status weryfikacji linków aplikacji we wszystkich aplikacjach, a następnie poczekaj kilka minut, podczas gdy Android ponownie je weryfikuje. Nie otrzymasz potwierdzenia. Wymaga Shizuku.</string>
     <string name="open_app_settings_page">Otwórz stronę ustawień aplikacji</string>
     <string name="theme_enable_amoled_explainer">Użyj motywu czystej czerni, jeśli włączony jest tryb ciemny</string>
     <string name="experiments_explainer_2">Aktywne prace rozwojowe</string>
@@ -312,7 +312,7 @@
     <string name="settings_shortcuts__subtitle_default_browser">Otwórz stronę ustawień domyślnej przeglądarki</string>
     <string name="tap_customization_dialog_text">Wybierz akcję, która powinna zostać wykonana</string>
     <string name="settings_verified_link_handlers__text_handling_filter_all_short">Wszystkie</string>
-    <string name="reset_app_link_verification_status">Zresetuj status weryfikacji linków aplikacji</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Zresetuj status weryfikacji linków aplikacji</string>
     <string name="telemetry_configure_title">Analizy</string>
     <string name="settings__title_shortcuts">Skróty</string>
     <string name="verified_link_handlers_subtitle">Kontroluj stan weryfikacji domeny aplikacji</string>
@@ -326,7 +326,7 @@
     <string name="theme_mode">Tryb motywu</string>
     <string name="link_handle_failed">Wystąpił błąd</string>
     <string name="settings_shortcuts__title_default_browser">Domyślna przeglądarka</string>
-    <string name="reset_app_link_verification_status_toast">Żądanie ponownej weryfikacji</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Żądanie ponownej weryfikacji</string>
     <string name="experiments">Eksperymenty</string>
     <string name="tap_customization_dialog_title_long_tap">długie przytrzymanie</string>
     <string name="reset">Resetuj</string>

@@ -104,7 +104,12 @@ class OnboardingActivity : BaseComponentActivity() {
                             when (page) {
                                 0 -> Screen0(padding = padding, onNextClick = next)
                                 1 -> Screen1(padding = padding, onNextClick = next)
-                                2 -> Screen2(useCase = onboardingViewModel.shizukuStatusUseCase, padding = padding, onNextClick = next)
+                                2 -> Screen2(
+                                    useCase = onboardingViewModel.shizukuStatusUseCase,
+                                    enableShizuku = onboardingViewModel.enableShizuku,
+                                    padding = padding,
+                                    onNextClick = next
+                                )
                                 3 -> Screen3(padding = padding, onNextClick = next)
                                 5 -> Screen5(padding = padding, onNextClick = {
                                     startActivity(main)

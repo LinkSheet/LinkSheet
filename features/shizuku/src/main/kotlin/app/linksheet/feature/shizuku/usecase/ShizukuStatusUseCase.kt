@@ -4,15 +4,18 @@ import android.app.Activity
 import android.content.Intent
 import androidx.core.net.toUri
 import app.linksheet.api.preference.RemoteConfigRepository
-import app.linksheet.feature.shizuku.service.ShizukuService
+import app.linksheet.feature.shizuku.service.ShizukuStatus
 import fe.android.preference.helper.Preference
 import fe.composekit.preference.asFlow
 import fe.linksheet.extension.android.tryStartActivity
+import kotlinx.coroutines.flow.StateFlow
 
-class ShizukuStatusUseCase(
+class ShizukuStatusUseCase internal constructor(
     remoteConfigRepository: RemoteConfigRepository,
     linkAssetsPreference: Preference.Mapped<Map<String, String>, String>,
-    private val shizukuService: ShizukuService,
+    _statusFlow: StateFlow<ShizukuStatus>,
+    private val _requestPermission: () -> Unit,
+    private val buildManagerIntent: () -> Intent?
 ) {
     companion object {
         private const val LINK_KEY = "web.shizuku.download"
@@ -21,9 +24,10 @@ class ShizukuStatusUseCase(
 
     private val linkAssets = remoteConfigRepository.asFlow(linkAssetsPreference)
 
-    val status = shizukuService.statusFlow
+    val statusFlow = _statusFlow
+
     fun requestPermission() {
-        shizukuService.requestPermission()
+        _requestPermission()
     }
 
     fun openShizukuWeb(activity: Activity?) {
@@ -32,7 +36,7 @@ class ShizukuStatusUseCase(
     }
 
     fun startManager(activity: Activity?) {
-        val intent = shizukuService.managerIntent() ?: return
+        val intent = buildManagerIntent() ?: return
         val success = activity?.tryStartActivity(intent)
 
 //        if (!success) {

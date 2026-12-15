@@ -35,6 +35,7 @@ import fe.linksheet.module.viewmodel.LogSettingsViewModel
 import fe.linksheet.module.viewmodel.LogTextSettingsViewModel
 import fe.linksheet.module.viewmodel.MainViewModel
 import fe.linksheet.module.viewmodel.NotificationSettingsViewModel
+import fe.linksheet.module.viewmodel.OnboardingViewModel
 import fe.linksheet.module.viewmodel.PreferredAppCompatHelper
 import fe.linksheet.module.viewmodel.PreferredBrowserViewModel
 import fe.linksheet.module.viewmodel.PretendToBeAppSettingsViewModel
@@ -91,6 +92,7 @@ val ViewModelModule = module {
 //    }
 
     viewModelOf(::MainViewModel)
+    viewModelOf(::OnboardingViewModel)
     factory {
         PreferredAppCompatHelper(
             creator = get(),
@@ -160,8 +162,6 @@ val ViewModelModule = module {
         DevSettingsViewModel(
             context = get(),
             preferenceRepository = get(),
-            shizukuStatusUseCase = get(),
-            shizukuFeatureService = get(),
             miuiCompatProvider = get(),
             gson = get(qualifier(GsonQualifier.Pretty)),
             systemInfoService = get(),

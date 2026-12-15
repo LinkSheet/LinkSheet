@@ -6,26 +6,35 @@ import app.linksheet.api.preference.AppPreferenceRepository
 import app.linksheet.feature.app.applist.AppListModel
 import app.linksheet.feature.app.core.IAppInfo
 import app.linksheet.feature.shizuku.preference.ShizukuPreferences
+import app.linksheet.feature.shizuku.usecase.ShizukuManagerIdentityUseCase
 import app.linksheet.feature.shizuku.usecase.ShizukuManagerUseCase
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 class ShizukuManagerViewModel internal constructor(
-    preferenceRepository: AppPreferenceRepository,
-    shizukuPreferences: ShizukuPreferences,
-    private val useCase: ShizukuManagerUseCase,
+    private val preferenceRepository: AppPreferenceRepository,
+    private val shizukuPreferences: ShizukuPreferences,
+    private val managerUseCase: ShizukuManagerUseCase,
+    private val identityUseCase: ShizukuManagerIdentityUseCase,
 ) : ViewModel() {
 
     val appListModel by lazy {
-        AppListModel(queryApps = useCase::queryManagers, scope = viewModelScope)
+        AppListModel(queryApps = managerUseCase::queryManagers, scope = viewModelScope)
     }
 
-    val selectedPackage = preferenceRepository.asViewModelState(shizukuPreferences.managerPackage)
-    private val selectedCert = preferenceRepository.asViewModelState(shizukuPreferences.managerCertSha256)
+    val selectedManager = preferenceRepository.asViewModelState(shizukuPreferences.manager)
+    val managerAppInfo = identityUseCase.observeManagers(selectedManager.stateFlow)
+        .map { manager -> manager?.let(managerUseCase::getInfo) }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(0),
+            initialValue = null
+        )
 
-    /** Pins the package together with its current signing cert. Does nothing if the cert cannot be read. */
-    fun select(app: IAppInfo) {
-        val cert = useCase.certSha256(app.packageName) ?: return
-        selectedCert(cert)
-        selectedPackage(app.packageName)
+    fun select(app: IAppInfo): Boolean {
+        val selection = identityUseCase.createShizukuManager(app.packageName) ?: return false
+        selectedManager(selection)
+        return true
     }
 }

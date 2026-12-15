@@ -2,27 +2,20 @@ package fe.linksheet.module.viewmodel
 
 
 import android.app.Application
-import androidx.lifecycle.viewModelScope
 import app.linksheet.api.SystemInfoService
 import app.linksheet.api.preference.AppPreferenceRepository
 import app.linksheet.feature.devicecompat.miui.MiuiAuditor
 import app.linksheet.feature.devicecompat.miui.MiuiCompatProvider
-import app.linksheet.feature.shizuku.service.ShizukuFeatureService
-import app.linksheet.feature.shizuku.usecase.ShizukuStatusUseCase
 import com.google.gson.Gson
-import fe.composekit.core.AndroidVersion
 import fe.linksheet.module.log.file.LogPersistService
 import fe.linksheet.module.preference.app.AppPreferences
 import fe.linksheet.module.viewmodel.base.BaseViewModel
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class DevSettingsViewModel(
     private val context: Application,
     preferenceRepository: AppPreferenceRepository,
-    val shizukuStatusUseCase: ShizukuStatusUseCase,
-    private val shizukuFeatureService: ShizukuFeatureService,
     miuiCompatProvider: MiuiCompatProvider,
     private val gson: Gson,
     systemInfoService: SystemInfoService,
@@ -32,13 +25,6 @@ class DevSettingsViewModel(
     val disableLogging = preferenceRepository.asViewModelState(AppPreferences.privacy.incognito.disableLogsPersistence)
     private val auditor = MiuiAuditor(systemInfoService)
     val miuiCompatRequired by miuiCompatProvider.isRequired
-
-    fun enqueueResetAppLinks(resultHandler: (Int) -> Unit) {
-        if (!AndroidVersion.isAtLeastApi31S()) return
-        viewModelScope.launch {
-            shizukuFeatureService.reset(resultHandler)
-        }
-    }
 
     fun auditMiuiEnvironment(): String {
         val audit = auditor.audit(context)

@@ -6,6 +6,7 @@ import fe.std.result.tryCatch
 import rikka.shizuku.Shizuku
 
 interface WrappedShizuku {
+    fun getUid(): StdResult<Int>
     fun pingBinder(): StdResult<Boolean>
     fun checkSelfPermission(): StdResult<Int>
     fun requestPermission(code: Int): StdResult<Unit>
@@ -14,6 +15,10 @@ interface WrappedShizuku {
 }
 
 object RealWrappedShizuku : WrappedShizuku {
+    override fun getUid(): StdResult<Int> {
+        return tryCatch { Shizuku.getUid() }
+    }
+
     override fun pingBinder(): StdResult<Boolean> {
         return tryCatch { Shizuku.pingBinder() }
     }

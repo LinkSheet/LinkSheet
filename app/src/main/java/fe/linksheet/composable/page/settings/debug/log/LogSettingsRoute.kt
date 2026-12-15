@@ -66,7 +66,7 @@ fun LogSettingsRoute(
     }
 
     SaneScaffoldSettingsPage(headline = stringResource(id = R.string.logs), onBackPressed = onBackPressed) {
-        item(key = R.string.reset_app_link_verification_status) {
+        item(key = R.string.current_session) {
             LogSessionListItem(
                 logRoute = LogTextViewerRoute(null, startupTime),
                 navigate = navigate,

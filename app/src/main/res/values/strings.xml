@@ -262,6 +262,8 @@
     <string name="onboarding_2_card_explainer">Shizuku allows LinkSheet to disable the default link handling behavior of all apps at once, instead of having to manually disable them for each app individually (which is the next step).</string>
     <string name="onboarding_2_request_shizuku_permission">Request permission</string>
     <string name="onboarding_2_install_shizuku">Install Shizuku</string>
+    <string name="onboarding_2_enable_shizuku">Enable Shizuku</string>
+    <string name="onboarding_2_select_manager">Choose Shizuku manager</string>
     <string name="onboarding_2_skip_button">Skip</string>
     <string name="onboarding_3_subtitle">Link handlers need to be disabled so LinkSheet can intercept them</string>
     <string name="onboarding_3_title">Disable default link handlers</string>
@@ -328,9 +330,6 @@
     <string name="retry">Try again</string>
     <string name="something_went_wrong">Something went wrong, please try again.</string>
     <string name="resolve_activity_failure">Failed to resolve activity!</string>
-    <string name="reset_app_link_verification_status">Reset app link verification status</string>
-    <string name="reset_app_link_verification_status_subtitle">Tap here to reset the app-link verification status of all apps, then wait a few minutes while Android re-verifies them. You will not receive a confirmation. Requires Shizuku.</string>
-    <string name="reset_app_link_verification_status_toast">Re-verification requested</string>
     <string name="customization">Customization</string>
     <string name="build_info">Build info</string>
     <string name="verified_link_handlers">Verified link handlers</string>

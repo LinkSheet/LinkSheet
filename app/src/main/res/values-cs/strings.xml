@@ -362,9 +362,9 @@
     </plurals>
     <string name="link_handle_failed_text">LinkSheet nedokáže zpracovat tento odkaz, protože se zdá, že je poškozený. Můžete jej upravit níže a zkusit to znovu. Případně také můžete zkusit webové vyhledávání.</string>
     <string name="github_workflow_run_id"><b>ID workflow:</b> <font face="monospace">%s</font></string>
-    <string name="reset_app_link_verification_status">Resetovat status ověřených odkazů aplikací</string>
-    <string name="reset_app_link_verification_status_subtitle">Klepněte sem pro resetování statusu ověřených odkazů u všech aplikací, poté počkejte několik minut, než je systém Android znovu ověří. Potvrzení neobdržíte. Vyžaduje Shizuku.</string>
-    <string name="reset_app_link_verification_status_toast">Vyžádáno opětovné ověření</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Resetovat status ověřených odkazů aplikací</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Klepněte sem pro resetování statusu ověřených odkazů u všech aplikací, poté počkejte několik minut, než je systém Android znovu ověří. Potvrzení neobdržíte. Vyžaduje Shizuku.</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Vyžádáno opětovné ověření</string>
     <string name="settings_shortcuts__title_default_browser">Výchozí prohlížeč</string>
     <string name="settings_shortcuts__title_connected_apps">Připojené aplikace</string>
     <string name="settings_verified_link_handlers__text_handling_filter_enabled_short">Povolené</string>

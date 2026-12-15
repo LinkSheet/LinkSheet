@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.time.Duration.Companion.milliseconds
 
-class CommandProcessorFeature(
+class CommandProcessor(
     private val allowed: Flow<Boolean>,
     private val userServiceFlow: StateFlow<IShizukuUserService?>,
     private val scope: CoroutineScope,
@@ -33,6 +33,11 @@ class CommandProcessorFeature(
 
     suspend fun updateActive(allowed: Boolean, userService: IShizukuUserService?) {
         job?.cancelAndJoin()
+        var queuedCommand = commandQueue.tryReceive()
+        while (queuedCommand.isSuccess) {
+            queuedCommand = commandQueue.tryReceive()
+        }
+
         if (allowed && userService != null) {
             job = scope.launch(dispatcher) { process(userService) }
         }

@@ -329,7 +329,7 @@
         <item quantity="other">%d gazdagép: %s</item>
     </plurals>
     <string name="settings_credits__app_name_gmsflags" translatable="false">GMS-Flags</string>
-    <string name="reset_app_link_verification_status_toast">Újbóli ellenőrzés kérve</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Újbóli ellenőrzés kérve</string>
     <string name="build_info">Build infó</string>
     <string name="settings_shortcuts__subtitle_default_browser">Nyissa meg az alapértelmezett böngészőbeállítások oldalát</string>
     <string name="settings_verified_link_handlers__text_user_apps">Felhasználói alkalmazások</string>
@@ -374,8 +374,8 @@
         <item quantity="one">%d ellenőrizve</item>
         <item quantity="other">%d ellenőrizve</item>
     </plurals>
-    <string name="reset_app_link_verification_status">Állítsa vissza az alkalmazáshivatkozás-ellenőrzés állapotát</string>
-    <string name="reset_app_link_verification_status_subtitle">Koppintson ide az összes alkalmazás alkalmazáshivatkozás-ellenőrzés állapotának visszaállításához, majd várjon néhány percet, amíg az Android újra ellenőrzi őket. Nem fog visszaigazolást kapni. Shizuku kell hozzá.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Állítsa vissza az alkalmazáshivatkozás-ellenőrzés állapotát</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Koppintson ide az összes alkalmazás alkalmazáshivatkozás-ellenőrzés állapotának visszaállításához, majd várjon néhány percet, amíg az Android újra ellenőrzi őket. Nem fog visszaigazolást kapni. Shizuku kell hozzá.</string>
     <plurals name="settings_verified_link_handlers__text_app_host_info_selected_alt">
         <item quantity="one">%d engedélyezett gazdagép</item>
         <item quantity="other">%d engedélyezett gazdagép</item>

@@ -8,12 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -24,7 +19,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import app.linksheet.compose.theme.HeadlineAlmostLargeStyle
-import app.linksheet.feature.shizuku.ui.ShizukuCard
 import app.linksheet.feature.wiki.navigation.MarkdownViewerRoute
 import app.linksheet.util.buildconfig.BuildType
 import app.linksheet.util.buildconfig.StaticBuildInfo
@@ -55,7 +49,7 @@ fun MainRoute(
     viewModel: MainViewModel = koinActivityViewModel()
 ) {
     val clipboardContent by viewModel.clipboardUseCase.contentFlow.collectAsStateWithLifecycle()
-    val newShizuku by viewModel.shizukuEnabled.collectAsStateWithLifecycle()
+//    val newShizuku by viewModel.shizukuEnabled.collectAsStateWithLifecycle()
     val newDefaultsDismissed by viewModel.newDefaultsDismissed.collectAsStateWithLifecycle()
     val changelogDismissed by viewModel.changelogUseCase.showChangelog.collectAsStateWithLifecycle(
         initialValue = true
@@ -156,14 +150,15 @@ fun MainRoute(
                 }
             }
 
-            if (newShizuku) {
-                item {
-                    ShizukuCard(
-                        activity = activity!!,
-                        useCase = viewModel.shizukuStatusUseCase
-                    )
-                }
-            }
+//            if (newShizuku) {
+//                item {
+//                    ShizukuCard(
+//                        activity = activity!!,
+//                        useCase = viewModel.shizukuStatusUseCase,
+//                        selectManager = { navController.navigate(ShizukuManagerRoute) },
+//                    )
+//                }
+//            }
 
             if (!newDefaultsDismissed) {
                 item(

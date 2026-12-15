@@ -10,22 +10,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.linksheet.feature.shizuku.R
 import app.linksheet.feature.shizuku.service.ShizukuStatus
 import app.linksheet.feature.shizuku.usecase.ShizukuStatusUseCase
 import fe.android.compose.icon.iconPainter
 import fe.android.compose.text.StringResourceContent.Companion.textContent
 import fe.composekit.component.card.AlertCard
-import fe.composekit.lifecycle.collectRefreshableAsStateWithLifecycle
 import app.linksheet.compose.R as CommonR
 
 
 @Composable
 fun ShizukuCard(
     activity: Activity,
-    useCase: ShizukuStatusUseCase
+    useCase: ShizukuStatusUseCase,
+    selectManager: () -> Unit,
 ) {
-    val status by useCase.status.collectRefreshableAsStateWithLifecycle(
+    val status by useCase.statusFlow.collectAsStateWithLifecycle(
         minActiveState = Lifecycle.State.RESUMED
     )
 
@@ -33,7 +34,8 @@ fun ShizukuCard(
         status = status,
         openWeb = { useCase.openShizukuWeb(activity) },
         requestPermission = useCase::requestPermission,
-        openManager = { useCase.startManager(activity) }
+        openManager = { useCase.startManager(activity) },
+        selectManager = selectManager,
     )
 }
 
@@ -43,11 +45,13 @@ private fun ShizukuCardInternal(
     openWeb: () -> Unit,
     openManager: () -> Unit,
     requestPermission: () -> Unit,
+    selectManager: () -> Unit,
 ) {
     AlertCard(
         onClick = {
             when {
                 !status.installed -> openWeb()
+                !status.validSignature -> selectManager()
                 !status.running -> openManager()
                 !status.permission -> requestPermission()
             }
@@ -66,6 +70,7 @@ private fun ShizukuCardInternal(
 internal val ShizukuStatus.stringRes: Int
     get() = when {
         !installed -> R.string.shizuku_integration_not_setup_explainer
+        !validSignature -> R.string.settings_shizuku__text_signature_mismatch
         !running -> R.string.shizuku_not_running_explainer
         !permission -> R.string.shizuku_integration_no_permission_explainer
         else -> R.string.shizuku_integration_enabled_explainer

@@ -348,7 +348,7 @@
     <string name="retry">Opnieuw proberen</string>
     <string name="something_went_wrong">Er is iets misgegaan, probeer het opnieuw.</string>
     <string name="resolve_activity_failure">Kon de app-activity niet vinden!</string>
-    <string name="reset_app_link_verification_status">Verificatiestatus van app-link resetten</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Verificatiestatus van app-link resetten</string>
     <string name="settings_shortcuts__title_link_handlers">Linkverwerkers</string>
     <string name="settings_verified_link_handlers__text_user_apps">Gebruikersapps</string>
     <string name="settings_verified_link_handlers__text_handling_filter_all_short">Alles</string>
@@ -383,7 +383,7 @@
         <item quantity="other">%d uitgeschakelde hosts</item>
     </plurals>
     <string name="verified_link_handlers">Geverifieerde linkverwerkers</string>
-    <string name="reset_app_link_verification_status_toast">Opnieuw verifiëren aangevraagd</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Opnieuw verifiëren aangevraagd</string>
     <string name="switch_profile">Schakelen tussen profielen inschakelen</string>
     <string name="customization">Aanpassingen</string>
     <string name="settings__title_shortcuts">Snelkoppelingen</string>

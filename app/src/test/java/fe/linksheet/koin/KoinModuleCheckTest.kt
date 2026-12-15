@@ -46,11 +46,12 @@ import app.linksheet.feature.remoteconfig.core.RemoteConfigClient
 import app.linksheet.feature.remoteconfig.preference.RemoteConfigPreferences
 import app.linksheet.feature.remoteconfig.service.RemoteConfigService
 import app.linksheet.feature.shizuku.preference.ShizukuPreferences
-import app.linksheet.feature.shizuku.service.ShizukuFeatureService
-import app.linksheet.feature.shizuku.service.ShizukuService
+import app.linksheet.feature.shizuku.core.ShizukuPackageManager
+import app.linksheet.feature.shizuku.service.ShizukuManagementService
 import app.linksheet.feature.shizuku.service.UserServiceConfig
 import app.linksheet.feature.shizuku.service.WrappedShizuku
 import app.linksheet.feature.shizuku.usecase.ShizukuManagerUseCase
+import app.linksheet.feature.shizuku.usecase.ShizukuManagerIdentityUseCase
 import app.linksheet.feature.shizuku.usecase.ShizukuStatusUseCase
 import app.linksheet.feature.shizuku.viewmodel.ShizukuManagerViewModel
 import app.linksheet.feature.shizuku.viewmodel.ShizukuSettingsViewModel
@@ -113,6 +114,7 @@ import fe.linksheet.testlib.core.BaseUnitTest
 import io.ktor.client.*
 import io.ktor.client.engine.*
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
@@ -223,6 +225,11 @@ internal class KoinModuleCheckTest : BaseUnitTest {
             SystemInfoService::class,
             ShizukuStatusUseCase::class
         ),
+        definition<OnboardingViewModel>(
+            AppPreferenceRepository::class,
+            ShizukuStatusUseCase::class,
+            ShizukuPreferences::class
+        ),
         definition<ShizukuStatusUseCase>(RemoteConfigRepository::class),
         definition<PreferredAppCompatHelper>(AppInfoCreator::class),
         definition<VerifiedLinkHandlersViewModel>(
@@ -245,8 +252,6 @@ internal class KoinModuleCheckTest : BaseUnitTest {
         definition<DevSettingsViewModel>(
             AppPreferenceRepository::class,
             ExperimentRepository::class,
-            ShizukuStatusUseCase::class,
-            ShizukuFeatureService::class,
             MiuiCompatProvider::class,
             Gson::class,
             SystemInfoService::class,
@@ -321,11 +326,23 @@ internal class KoinModuleCheckTest : BaseUnitTest {
             AppPreferenceRepository::class,
             ProfileSwitcher::class
         ),
-        definition<ShizukuService>(UserServiceConfig::class, WrappedShizuku::class),
+        definition<ShizukuManagementService>(
+            UserServiceConfig::class,
+            WrappedShizuku::class,
+            Flow::class,
+            ShizukuManagerIdentityUseCase::class,
+            ShizukuPackageManager::class,
+            BroadcastEventBus::class,
+            Function3::class
+        ),
         definition<ShizukuSettingsViewModel>(
-            ShizukuService::class,
             AppPreferenceRepository::class,
-            ShizukuPreferences::class
+            ShizukuPreferences::class,
+            ShizukuStatusUseCase::class,
+            ShizukuManagementService::class,
+            ShizukuManagerUseCase::class,
+            ShizukuManagerIdentityUseCase::class,
+            CoroutineDispatcher::class
         ),
         definition<ShizukuManagerUseCase>(AppInfoCreator::class, String::class),
         definition<ShizukuManagerViewModel>(
@@ -371,7 +388,6 @@ internal class KoinModuleCheckTest : BaseUnitTest {
         definition<ExportImportUseCase>(PreferenceRepository::class, Json::class, Toml::class),
         definition<RemoteConfigClient>(HttpClient::class),
         definition<RemoteConfigService>(WorkManager::class, StateFlow::class),
-        definition<ShizukuFeatureService>(BroadcastEventBus::class),
         definition<GithubClient>(HttpClient::class)
     )
 

@@ -1,46 +1,64 @@
 package app.linksheet.feature.shizuku.usecase
 
-import android.content.pm.HexSha256Hash
-import android.content.pm.PackageSignatureCheckResult
-import android.content.pm.PackageSignatureInfo
-import android.content.pm.StoredSignature
-import android.content.pm.checkSignature
 import app.linksheet.feature.shizuku.preference.ShizukuManager
-import fe.linksheet.util.CryptoUtil
+import fe.composekit.core.*
+import app.linksheet.util.CryptoUtil
 import fe.std.result.isFailure
 import fe.std.result.tryCatch
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
-sealed interface ManagerCheck {
-    data object NotSelected : ManagerCheck
-    data class Verified(val packageName: String) : ManagerCheck
-    data object NotInstalled : ManagerCheck
-    data object CertMismatch : ManagerCheck
+sealed interface ShizukuManagerIdentity {
+    data object NotSelected : ShizukuManagerIdentity
+    data class Verified(val packageName: String) : ShizukuManagerIdentity
+    data object NotInstalled : ShizukuManagerIdentity
+    data object CertMismatch : ShizukuManagerIdentity
 }
 
-internal val ManagerCheck.isUsable: Boolean
-    get() = this is ManagerCheck.Verified
+internal val ShizukuManagerIdentity.isUsable: Boolean
+    get() = this is ShizukuManagerIdentity.Verified
 
-class ShizukuManagerIdentityUseCase(
+data class ShizukuManagerWithIdentity(
+    val manager: ShizukuManager,
+    val identity: ShizukuManagerIdentity,
+)
+
+class ShizukuManagerIdentityUseCase internal constructor(
     private val getSignatureInfo: (String) -> PackageSignatureInfo?,
 ) {
-    fun checkManager(selection: ShizukuManager?): ManagerCheck {
-        if (selection == null) return ManagerCheck.NotSelected
-        val storedSignature = selection.toStoredSignature() ?: return ManagerCheck.CertMismatch
-        val signatureInfo = getSignatureInfo(selection.packageName) ?: return ManagerCheck.NotInstalled
+    fun observeManagers(
+        managers: Flow<ShizukuManager>,
+    ): Flow<ShizukuManager?> {
+        return observeManagersWithIdentity(managers).map { result ->
+            result.manager.takeIf { result.identity is ShizukuManagerIdentity.Verified }
+        }
+    }
+
+    fun observeManagersWithIdentity(
+        managers: Flow<ShizukuManager>,
+    ): Flow<ShizukuManagerWithIdentity> {
+        return managers.map { manager ->
+            ShizukuManagerWithIdentity(manager, checkManager(manager))
+        }
+    }
+
+    fun checkManager(selection: ShizukuManager?): ShizukuManagerIdentity {
+        if (selection == null) return ShizukuManagerIdentity.NotSelected
+        val storedSignature = selection.toStoredSignature() ?: return ShizukuManagerIdentity.CertMismatch
+        val signatureInfo = getSignatureInfo(selection.packageName) ?: return ShizukuManagerIdentity.NotInstalled
 
         val checkResult = checkSignature(signatureInfo, storedSignature)
         return when (checkResult) {
-            PackageSignatureCheckResult.Valid -> ManagerCheck.Verified(selection.packageName)
-            is PackageSignatureCheckResult.ValidButRotated -> ManagerCheck.Verified(selection.packageName)
-            PackageSignatureCheckResult.NotInstalled -> ManagerCheck.NotInstalled
-            PackageSignatureCheckResult.Mismatch -> ManagerCheck.CertMismatch
-            PackageSignatureCheckResult.Incompatible -> ManagerCheck.CertMismatch
+            PackageSignatureCheckResult.Valid -> ShizukuManagerIdentity.Verified(selection.packageName)
+            is PackageSignatureCheckResult.ValidButRotated -> ShizukuManagerIdentity.Verified(selection.packageName)
+            PackageSignatureCheckResult.NotInstalled -> ShizukuManagerIdentity.NotInstalled
+            PackageSignatureCheckResult.Mismatch -> ShizukuManagerIdentity.CertMismatch
+            PackageSignatureCheckResult.Incompatible -> ShizukuManagerIdentity.CertMismatch
         }
     }
 
     fun createShizukuManager(packageName: String): ShizukuManager? {
         val signatureInfo = getSignatureInfo(packageName) ?: return null
-        require(packageName.isNotBlank()) { "Package name must not be blank" }
 
         return when (signatureInfo) {
             is PackageSignatureInfo.History -> {

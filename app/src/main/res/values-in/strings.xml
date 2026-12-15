@@ -329,9 +329,9 @@
     <string name="retry">Coba lagi</string>
     <string name="something_went_wrong">Terjadi kesalahan, silakan coba lagi.</string>
     <string name="resolve_activity_failure">Gagal menyelesaikan aktivitas!</string>
-    <string name="reset_app_link_verification_status">Reset status verifikasi tautan aplikasi</string>
-    <string name="reset_app_link_verification_status_subtitle">Ketuk di sini untuk mereset status verifikasi tautan aplikasi dari semua aplikasi, lalu tunggu beberapa menit sementara Android memverifikasi ulang. Anda tidak akan menerima konfirmasi. Memerlukan Shizuku.</string>
-    <string name="reset_app_link_verification_status_toast">Permintaan verifikasi ulang telah diajukan</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Reset status verifikasi tautan aplikasi</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Ketuk di sini untuk mereset status verifikasi tautan aplikasi dari semua aplikasi, lalu tunggu beberapa menit sementara Android memverifikasi ulang. Anda tidak akan menerima konfirmasi. Memerlukan Shizuku.</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Permintaan verifikasi ulang telah diajukan</string>
     <string name="customization">Kustomisasi</string>
     <string name="build_info">Info build</string>
     <string name="verified_link_handlers">Penangan tautan terverifikasi</string>

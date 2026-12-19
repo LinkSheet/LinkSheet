@@ -151,8 +151,8 @@ class PreferredAppCompatHelper(
 @Parcelize
 @Immutable
 class PreferredAppCompatInfo(
-    appInfo: AppInfo,
-    stateSelected: MutableList<String>,
+    override val appInfo: AppInfo,
+    override val stateSelected: MutableList<String>,
 ) : DomainVerificationAppInfo(
     appInfo,
     LinkHandling.Allowed,

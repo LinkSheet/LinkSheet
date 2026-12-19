@@ -22,10 +22,10 @@ enum class LinkHandling {
 @Immutable
 // TODO: Remove open once we no longer need PreferredAppCompatInfo
 open class DomainVerificationAppInfo(
-    val appInfo: AppInfo,
+    open val appInfo: AppInfo,
     val linkHandling: LinkHandling,
     val stateNone: MutableList<String>,
-    val stateSelected: MutableList<String>,
+    open val stateSelected: MutableList<String>,
     val stateVerified: MutableList<String>,
 ) : Parcelable, IAppInfo by appInfo {
 

@@ -11,7 +11,6 @@ import com.gitlab.grrfe.gradlebuild.android.version.SemverProducer
 import com.gitlab.grrfe.gradlebuild.android.version.createAndroidVersionProvider
 import com.gitlab.grrfe.gradlebuild.common.CompilerOption
 import com.gitlab.grrfe.gradlebuild.common.KotlinCompilerArgs
-import com.gitlab.grrfe.gradlebuild.common.PluginOption
 import com.gitlab.grrfe.gradlebuild.util.*
 import fe.build.dependencies.Grrfe
 import fe.build.dependencies._1fexd
@@ -235,12 +234,9 @@ tasks.register<LocaleConfigTask>("createLocaleConfig") {
 
 kotlin {
     jvmToolchain(Version.JVM)
-//    addCompilerOptions()
-//    addPluginOptions(PluginOption.Parcelize.ExperimentalCodeGeneration to true)
-    with(compilerOptions.freeCompilerArgs) {
-        addAll(KotlinCompilerArgs.createCompilerOptions(CompilerOption.SkipPreReleaseCheck))
-        addAll(KotlinCompilerArgs.createPluginOptions(PluginOption.Parcelize.ExperimentalCodeGeneration to true))
-    }
+    compilerOptions.freeCompilerArgs.addAll(
+        KotlinCompilerArgs.createCompilerOptions(CompilerOption.SkipPreReleaseCheck)
+    )
 }
 
 room3 {

@@ -39,11 +39,12 @@ annotation class PackageInfoFakeDsl
 class PackageInfoFakeScope(val packageInfo: PackageInfo) {
     val resolveInfos = mutableListOf<ResolveInfo>()
 
-    fun activity(name: String, exported: Boolean = true, block: (ActivityScope.() -> Unit)? = null) {
+    fun activity(name: String, label: String? = null, exported: Boolean = true, block: (ActivityScope.() -> Unit)? = null) {
         val activityInfo = ActivityInfo().apply {
             this.name = name
             this.applicationInfo = packageInfo.applicationInfo
             this.packageName = packageInfo.packageName
+            this.nonLocalizedLabel = label
         }
 
         val scope = ActivityScope(resolveInfos, activityInfo)

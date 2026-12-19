@@ -5,20 +5,23 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.linksheet.compose.theme.HkGroteskFontFamily
 import app.linksheet.feature.app.core.ActivityAppInfo
+import app.linksheet.feature.app.ui.AppInfoIcon
+import app.linksheet.feature.app.ui.AppPackageText
+import app.linksheet.feature.app.ui.toLabel
 import app.linksheet.testing.fake.PackageInfoFakes
+import app.linksheet.testing.fake.YatsePackageInfoFake
 import app.linksheet.testing.fake.toActivityAppInfo
 import app.linksheet.testing.util.PackageInfoFake
 import fe.linksheet.R
-import app.linksheet.feature.app.ui.AppInfoIcon
 
 object AppListItemRowDefaults {
     val RowHeight = 60.dp
@@ -31,6 +34,7 @@ fun AppListItemRow(
     preferred: Boolean,
     showPackage: Boolean
 ) {
+    val label = appInfo.toLabel(LocalResources.current)
     Row(
         modifier = modifier.then(Modifier.height(IntrinsicSize.Min)),
         verticalAlignment = Alignment.CenterVertically,
@@ -41,20 +45,16 @@ fun AppListItemRow(
         Column {
             if (preferred) {
                 Text(
-                    text = stringResource(id = R.string.open_with_app, appInfo.label),
+                    text = stringResource(id = R.string.open_with_app, label),
                     fontFamily = HkGroteskFontFamily,
                     fontWeight = FontWeight.SemiBold
                 )
             } else {
-                Text(text = appInfo.label)
+                Text(text = label)
             }
 
             if (showPackage) {
-                Text(
-                    text = appInfo.packageName,
-                    fontSize = 12.sp,
-                    lineHeight = 12.sp
-                )
+                AppPackageText(appInfo = appInfo)
             }
         }
     }
@@ -72,6 +72,7 @@ private class ActivityAppInfoPreviewParameter() : PreviewParameterProvider<Previ
         PreviewAppListItemState(PackageInfoFakes.Youtube, preferred = false, showPackage = true),
         PreviewAppListItemState(PackageInfoFakes.Youtube, preferred = true, showPackage = false),
         PreviewAppListItemState(PackageInfoFakes.Youtube, preferred = true, showPackage = true),
+        PreviewAppListItemState(YatsePackageInfoFake, preferred = true, showPackage = true),
     )
 }
 

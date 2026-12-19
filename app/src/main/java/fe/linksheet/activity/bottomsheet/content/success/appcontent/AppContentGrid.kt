@@ -22,17 +22,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.linksheet.compose.debug.LocalUiDebug
 import app.linksheet.compose.debugBorder
 import app.linksheet.compose.preview.PreviewDebugProvider
 import app.linksheet.feature.app.core.ActivityAppInfo
 import app.linksheet.feature.app.ui.AppInfoIcon
+import app.linksheet.feature.app.ui.AppPackageText
+import app.linksheet.feature.app.ui.toLabel
 import app.linksheet.feature.browser.core.Browser
 import app.linksheet.testing.fake.PackageInfoFakes
 import app.linksheet.testing.fake.toActivityAppInfo
@@ -101,14 +103,14 @@ fun AppContentGrid(
             itemsIndexed(
                 items = items,
                 key = { _, item -> item.toString() }
-            ) { index, (info, privateBrowser) ->
+            ) { index, (info, privateBrowsingBrowser) ->
                 AppGridItem(
                     appInfo = info,
                     selected = if (!hasPreferredApp) index == appListSelectedIdx else null,
                     onClick = { type, modifier ->
                         dispatch(AppClickInteraction(info, modifier, index, type))
                     },
-                    privateBrowser = privateBrowser,
+                    privateBrowser = privateBrowsingBrowser,
                     showPackage = showPackage,
                 )
             }
@@ -171,17 +173,15 @@ private fun AppGridItem(
         Spacer(modifier = Modifier.height(5.dp))
 
         Text(
-            text = appInfo.label,
+            text = appInfo.toLabel(LocalResources.current),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
 
         if (showPackage) {
-            Text(
+            AppPackageText(
                 modifier = Modifier.basicMarquee(velocity = 20.dp),
-                text = appInfo.packageName,
-                fontSize = 12.sp,
-                lineHeight = 12.sp
+                appInfo = appInfo,
             )
         }
     }

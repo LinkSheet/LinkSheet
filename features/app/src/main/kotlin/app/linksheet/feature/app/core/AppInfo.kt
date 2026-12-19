@@ -61,6 +61,7 @@ data class ActivityAppInfoStatus(
 class ActivityAppInfo(
     val appInfo: AppInfo,
     val componentInfo: @RawValue ComponentInfo,
+    val componentLabel: String?,
 ) : Parcelable, IAppInfo by appInfo {
 
     @IgnoredOnParcel
@@ -68,6 +69,9 @@ class ActivityAppInfo(
 
     @IgnoredOnParcel
     val flatComponentName by lazy { componentName.flattenToString() }
+
+    @IgnoredOnParcel
+    val flatShortComponentName by lazy { componentName.flattenToShortString() }
 
     @IgnoredOnParcel
     override val uniqueKey: String by lazy { flatComponentName }

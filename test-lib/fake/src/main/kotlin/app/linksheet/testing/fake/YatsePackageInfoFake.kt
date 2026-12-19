@@ -1,11 +1,7 @@
 package app.linksheet.testing.fake
 
 import android.os.PatternMatcher
-import app.linksheet.testing.util.addDataPaths
-import app.linksheet.testing.util.addDataTypes
-import app.linksheet.testing.util.addHosts
-import app.linksheet.testing.util.buildIntentFilter
-import app.linksheet.testing.util.buildPackageInfoTestFake
+import app.linksheet.testing.util.*
 
 private val mimeTypeIntentFilter = buildIntentFilter {
     addAction("android.intent.action.VIEW")
@@ -59,7 +55,7 @@ private val extensionIntentFilter = buildIntentFilter {
 }
 
 val YatsePackageInfoFake = buildPackageInfoTestFake("org.leetzone.android.yatsewidgetfree", "Yatse") {
-    activity("org.leetzone.android.yatsewidget.ui.activity.SendToActivity") {
+    activity("org.leetzone.android.yatsewidget.ui.activity.SendToActivity", "Play on Media Center") {
         addFilter {
             addAction("android.intent.action.VIEW")
             addCategory("android.intent.category.DEFAULT")
@@ -71,7 +67,7 @@ val YatsePackageInfoFake = buildPackageInfoTestFake("org.leetzone.android.yatsew
         addFilter(hostsIntentFilter)
     }
 
-    activity("org.leetzone.android.yatsewidgetfree.QueueToActivity") {
+    activity("org.leetzone.android.yatsewidgetfree.QueueToActivity", "Queue on Media Center") {
         targetActivity = "org.leetzone.android.yatsewidget.ui.activity.SendToActivity"
         addFilter(mimeTypeIntentFilter)
         addFilter(extensionIntentFilter)

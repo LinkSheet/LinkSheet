@@ -12,20 +12,26 @@ class AppInfoCreator(
 ) {
     fun toActivityAppInfo(resolveInfo: ResolveInfo, installTime: Long?): ActivityAppInfo {
         val info = resolveInfo.info
+        val appInfo = toAppInfo(info.applicationInfo, installTime)
+        val componentLabel = packageLabelService.loadComponentInfoLabel(info)
 
         return ActivityAppInfo(
-            appInfo = toAppInfo(info.applicationInfo, installTime),
+            appInfo = appInfo,
             componentInfo = info,
+            componentLabel = when {
+                appInfo.label == componentLabel -> null
+                else -> componentLabel
+            }
         )
     }
     fun toAppInfo(applicationInfo: ApplicationInfo, installTime: Long?): AppInfo {
         val launcher = packageLauncherService.getLauncherOrNull(applicationInfo.packageName)
-        val label = packageLabelService.findBestLabel(applicationInfo, launcher)
+        val appLabel = packageLabelService.findBestLabel(applicationInfo, launcher)
         val icon = packageIconLoader.loadApplicationIcon(applicationInfo)
 
         return AppInfo(
             packageName = applicationInfo.packageName,
-            label = label,
+            label = appLabel,
             icon = BitmapIconPainter.drawable(icon),
             flags = applicationInfo.flags,
             installTime = installTime

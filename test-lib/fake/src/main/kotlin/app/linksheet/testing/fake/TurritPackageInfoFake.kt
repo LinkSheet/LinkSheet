@@ -16,7 +16,7 @@ private val intentFilter = buildIntentFilter {
 object TurritPackageInfoFake {
     const val LaunchActivity = "org.telegram.ui.LaunchActivity"
     val PackageInfo by buildPackageInfoTestFakeLazy("org.telegram.group", "Turrit") {
-        activity("com.turrit.slidemenu.FragmentContainerActivity", false) {
+        activity("com.turrit.slidemenu.FragmentContainerActivity", null, false) {
             addFilter(intentFilter)
         }
 

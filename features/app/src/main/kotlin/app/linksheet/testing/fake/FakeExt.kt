@@ -29,7 +29,7 @@ fun PackageInfoFake.toActivityAppInfo(
 ): ActivityAppInfo {
     val appInfo = toAppInfo(label, icon)
     val componentInfo = firstActivityResolveInfo?.activityInfo!!
-    return ActivityAppInfo(appInfo, componentInfo)
+    return ActivityAppInfo(appInfo, componentInfo, componentInfo.nonLocalizedLabel?.toString())
 }
 
 fun ResolveInfo.toActivityAppInfo(
@@ -41,7 +41,7 @@ fun ResolveInfo.toActivityAppInfo(
         icon = icon,
         flags = 0,
     )
-    return ActivityAppInfo(appInfo, activityInfo)
+    return ActivityAppInfo(appInfo, activityInfo, null)
 }
 
 fun PackageInfoFake.toDomainVerificationAppInfo(

@@ -21,7 +21,7 @@ fun DefaultPackageLabelService(context: Context): PackageLabelService {
     )
 }
 
-internal class DefaultPackageLabelService(
+class DefaultPackageLabelService(
     private val loadComponentInfoLabelInternal: (ComponentInfo) -> CharSequence,
     private val getApplicationLabel: (ApplicationInfo) -> CharSequence,
 ) : PackageLabelService {

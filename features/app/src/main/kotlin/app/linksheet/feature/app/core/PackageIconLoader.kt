@@ -27,7 +27,7 @@ fun DefaultPackageIconLoader(context: Context): PackageIconLoader {
     )
 }
 
-internal class DefaultPackageIconLoader(
+class DefaultPackageIconLoader(
     val defaultIcon: Drawable,
     val getDrawableForDensity: (String, Int) -> Drawable?,
     private val loadActivityIcon: (ComponentInfo) -> Drawable,

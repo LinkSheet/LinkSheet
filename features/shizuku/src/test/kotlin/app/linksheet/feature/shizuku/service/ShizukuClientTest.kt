@@ -37,7 +37,7 @@ internal class ShizukuClientTestSuiteImpl : RobolectricTestSuiteContent({
         "ServiceConnected" to { ClientEvent.ServiceConnected(component, Binder()) },
     )
 
-    for ((eventName, createEvent) in eventFactories) {
+    for ([eventName, createEvent] in eventFactories) {
         test("closed state ignores $eventName") {
             val transition = reduceShizukuClientState(
                 state = ClientState.Closed,

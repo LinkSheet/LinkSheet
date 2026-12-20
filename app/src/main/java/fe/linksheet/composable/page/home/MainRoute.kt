@@ -42,7 +42,6 @@ import fe.linksheet.util.buildconfig.LinkSheetAppConfig
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinActivityViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainRoute(
     navController: NavHostController,

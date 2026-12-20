@@ -1,6 +1,5 @@
 package fe.linksheet.activity.bottomsheet.content.success.appcontent
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
@@ -9,7 +8,10 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material3.*
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -27,12 +29,12 @@ import app.linksheet.compose.debugBorder
 import app.linksheet.compose.preview.PreviewDebugProvider
 import app.linksheet.feature.app.core.ActivityAppInfo
 import app.linksheet.feature.browser.core.Browser
+import app.linksheet.feature.browser.core.OtherBrowser
 import app.linksheet.testing.fake.PackageInfoFakes
 import app.linksheet.testing.fake.toActivityAppInfo
 import fe.composekit.component.shape.CustomShapeDefaults
 import fe.kotlin.extension.iterable.getOrFirstOrNull
 import fe.linksheet.R
-import fe.linksheet.activity.bottomsheet.AppClickInteraction
 import fe.linksheet.activity.bottomsheet.AppInteraction
 import fe.linksheet.activity.bottomsheet.ClickModifier
 import fe.linksheet.activity.bottomsheet.ClickType
@@ -70,7 +72,7 @@ fun AppContentList(
                     appInfo = info,
                     selected = if (!hasPreferredApp) index == appListSelectedIdx else null,
                     onClick = { type, modifier ->
-                        dispatch(AppClickInteraction(info, modifier, index, type))
+                        dispatch(AppInteraction.Click(info, modifier, index, type))
                     },
                     preferred = false,
                     privateBrowser = privateBrowsingInfoState.getBrowser(info),
@@ -151,7 +153,7 @@ private fun AppContentListPreview_Short() {
         )
     }
 
-    AppContentListPreviewBase(apps = apps)
+    AppContentListPreviewBase(apps = apps, privateBrowsingInfoState = PrivateBrowsingInfoState(emptyMap()))
 }
 
 @Preview(group = "AppContentList", showBackground = true)
@@ -161,11 +163,26 @@ private fun AppContentListPreview_Long() {
         PackageInfoFakes.allResolved.map { it.toActivityAppInfo() }
     }
 
-    AppContentListPreviewBase(apps = apps)
+    AppContentListPreviewBase(apps = apps, privateBrowsingInfoState = PrivateBrowsingInfoState(emptyMap()))
+}
+
+@Preview(group = "AppContentListWithPrivate", showBackground = true)
+@Composable
+private fun AppContentListPreview_Private() {
+    val apps = remember {
+        PackageInfoFakes.allResolved.map { it.toActivityAppInfo() }
+    }
+
+    AppContentListPreviewBase(
+        apps = apps,
+        privateBrowsingInfoState = PrivateBrowsingInfoState(
+            mapOf(apps.first() to OtherBrowser(arrayOf("dummy")))
+        )
+    )
 }
 
 @Composable
-private fun AppContentListPreviewBase(apps: List<ActivityAppInfo>) {
+private fun AppContentListPreviewBase(apps: List<ActivityAppInfo>, privateBrowsingInfoState: PrivateBrowsingInfoState) {
     CompositionLocalProvider(LocalUiDebug provides PreviewDebugProvider()) {
         AppContentList(
             apps = apps,
@@ -175,7 +192,7 @@ private fun AppContentListPreviewBase(apps: List<ActivityAppInfo>) {
             showNativeLabel = false,
             showPackage = false,
             dispatch = { },
-            privateBrowsingInfoState = PrivateBrowsingInfoState(emptyMap())
+            privateBrowsingInfoState = privateBrowsingInfoState
         )
     }
 }

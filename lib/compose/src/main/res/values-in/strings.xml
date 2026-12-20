@@ -13,4 +13,5 @@
     <string name="generic__button_text_cancel">Batal</string>
     <string name="generic__button_text_confirm">Konfirmasi</string>
     <string name="generic__button_text_delete">Hapus</string>
+    <string name="generic__text_edit">Edit</string>
 </resources>

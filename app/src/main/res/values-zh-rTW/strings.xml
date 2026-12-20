@@ -125,7 +125,7 @@
     <string name="experiments">實驗功能</string>
     <string name="download_started_toast">已開始下載</string>
     <string name="success">成功</string>
-    <string name="generic__text_edit">編輯</string>
+
     <string name="settings_links_downloader__title_downloader">下載器</string>
     <string name="resolve_event__download_check">正在檢查是否可供下載</string>
     <string name="donate_learn_more">瞭解詳情</string>
@@ -222,7 +222,7 @@
     <string name="select_app">選取應用程式</string>
     <string name="settings_shortcuts__subtitle_default_browser">前往「預設瀏覽器應用程式」設定頁面</string>
     <string name="resolved_via">已解析 %s (透過 %s)</string>
-    <string name="home__clipboard_card_source">來自剪貼簿</string>
+    <string name="text_editor__text_source_clipboard">來自剪貼簿</string>
     <string name="resolve_event__idle">閒置中</string>
     <string name="onboarding_1_card_title">預設瀏覽器</string>
     <string name="theme_mode">主題模式</string>

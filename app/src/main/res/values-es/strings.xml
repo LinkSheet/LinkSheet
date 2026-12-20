@@ -444,8 +444,8 @@
         <item quantity="many">%d desactivados</item>
         <item quantity="other">%d desactivados</item>
     </plurals>
-    <string name="home__clipboard_card_source">Desde el portapapeles</string>
-    <string name="generic__text_edit">Editar</string>
+    <string name="text_editor__text_source_clipboard">Desde el portapapeles</string>
+
     <string name="generic__button_text_done">Hecho</string>
     <string name="settings__hint_search">Buscar</string>
     <string name="bottom_sheet__event_app_refusal">¡La aplicación de destino se negó a procesar la conexión!</string>

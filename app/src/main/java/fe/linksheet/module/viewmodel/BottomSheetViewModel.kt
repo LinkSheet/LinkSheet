@@ -311,7 +311,7 @@ class BottomSheetViewModel(
         requestExpand: () -> Unit
     ): LaunchIntent? {
         val info = interaction.info ?: return null
-        if (interaction is AppClickInteraction) {
+        if (interaction is AppInteraction.Click) {
             return handleClick(
                 activity = activity,
                 index = interaction.index,
@@ -325,7 +325,7 @@ class BottomSheetViewModel(
             )
         }
 
-        if (interaction is ChoiceButtonInteraction || interaction is PreferredAppChoiceButtonInteraction) {
+        if (interaction is AppInteraction.ChoiceButton || interaction is AppInteraction.PreferredAppChoiceButton) {
             val modifier = interaction.modifier
             return makeOpenAppIntent(
                 info = info,

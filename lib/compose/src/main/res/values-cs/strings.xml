@@ -10,4 +10,5 @@
     <string name="generic__button_text_cancel">Zrušit</string>
     <string name="generic__button_text_confirm">Potvrdit</string>
     <string name="generic__button_text_delete">Odstranit</string>
+    <string name="generic__text_edit">Upravit</string>
 </resources>

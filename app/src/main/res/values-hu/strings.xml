@@ -426,8 +426,8 @@
     <string name="settings_app_config_rules__text_custom_rules">Egyéni szabályok</string>
     <string name="delete_log_dialog__title_delete_log">Törli a munkamenetet?</string>
     <string name="delete_log_dialog__subtitle_delete_info">Törli ezt a napló munkamenetet? Visszavonni már nem lehet!</string>
-    <string name="generic__text_edit">Szerkesztés</string>
-    <string name="home__clipboard_card_source">A vágólapról</string>
+
+    <string name="text_editor__text_source_clipboard">A vágólapról</string>
     <string name="bottom_sheet__event_app_refusal">A célalkalmazás megtagadta a link kezelését!</string>
     <string name="settings_main_miui_compat__title_linksheet_auto_start_failure">További beállítás szükséges</string>
     <string name="settings_main_miui_compat__button_linksheet_auto_start_allow">Engedélykérés</string>

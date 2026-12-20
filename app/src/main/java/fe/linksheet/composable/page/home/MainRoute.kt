@@ -33,7 +33,7 @@ import fe.linksheet.composable.page.home.card.compat.MiuiCompatCardWrapper
 import fe.linksheet.composable.page.home.card.news.ChangelogCard
 import fe.linksheet.composable.page.home.card.news.ExperimentUpdatedCard
 import fe.linksheet.composable.page.home.card.status.StatusCardWrapper
-import fe.linksheet.extension.android.showToast
+import fe.linksheet.extension.android.showToastSuspending
 import fe.linksheet.module.viewmodel.MainViewModel
 import fe.linksheet.navigation.settingsRoute
 import fe.linksheet.usecase.ClipboardState
@@ -130,7 +130,7 @@ fun MainRoute(
                     onClick = {
                         coroutineScope.launch {
                             if (!viewModel.updateMiuiAutoStartAppOp(activity)) {
-                                activity?.showToast(
+                                activity?.showToastSuspending(
                                     textId = R.string.settings_main_miui_compat__text_request_failed,
                                     duration = Toast.LENGTH_LONG
                                 )

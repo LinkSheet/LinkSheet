@@ -2,7 +2,6 @@ package fe.linksheet.activity.bottomsheet
 
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.result.ActivityResultLauncher
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -109,7 +108,7 @@ fun BottomSheetApps(
                     hideBottomSheetChoiceButtons = hideBottomSheetChoiceButtons,
                     onClick = { _, modifier ->
                         controller.dispatch(
-                            PreferredAppChoiceButtonInteraction(
+                            AppInteraction.PreferredAppChoiceButton(
                                 state.result.filteredItem,
                                 modifier,
                                 state.result.intent
@@ -160,8 +159,6 @@ fun BottomSheetApps(
 }
 
 object BottomSheetStateControllerStub : BottomSheetStateController {
-    override val editorLauncher: ActivityResultLauncher<Intent>
-        get() = TODO("Not yet implemented")
     override val dispatch: (BottomSheetInteraction) -> Unit = {}
 }
 

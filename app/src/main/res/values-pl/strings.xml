@@ -453,9 +453,9 @@
         <item quantity="many">%d wyłączonych</item>
         <item quantity="other">%d wyłączonych</item>
     </plurals>
-    <string name="generic__text_edit">Edytuj</string>
+
     <string name="generic__button_text_done">Gotowe</string>
-    <string name="home__clipboard_card_source">Ze schowka</string>
+    <string name="text_editor__text_source_clipboard">Ze schowka</string>
     <string name="settings__hint_search">Szukaj</string>
     <string name="bottom_sheet__event_app_refusal">Docelowa aplikacja odmówiła obsługi linku!</string>
     <string name="settings_main_miui_compat__title_linksheet_auto_start_failure">Wymagana dodatkowa konfiguracja</string>

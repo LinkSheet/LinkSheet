@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -41,7 +42,8 @@ import fe.composekit.preference.collectAsStateWithLifecycle
 import fe.composekit.preference.fakeBooleanVM
 import fe.composekit.route.Route
 import fe.linksheet.R
-import fe.linksheet.extension.android.showToast
+import fe.linksheet.extension.android.showToastSuspending
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import app.linksheet.compose.R as CommonR
 
@@ -53,13 +55,15 @@ fun PrivacyIncognitoSettingsRoute(
     viewModel: PrivacyIncognitoSettingsViewModel = koinViewModel(),
 ) {
     val activity = LocalActivity.current
+    val scope = rememberCoroutineScope()
     PrivacyIncognitoSettingsRouteInternal(
         enabledPref = viewModel.enable,
         disableLogs = viewModel.disableLogs,
         disableLogPersistence = viewModel.disableLogPersistence,
         onDeleteClick = {
-            viewModel.clearAll().invokeOnCompletion {
-                activity?.showToast(
+            scope.launch {
+                viewModel.clearAll()
+                activity?.showToastSuspending(
                     R.string.settings_privacy_incognito__toast_text_deleted,
                     Toast.LENGTH_SHORT
                 )

@@ -166,4 +166,26 @@
     <string name="theme_mode">Kujunduse valik</string>
     <string name="theme_enable_amoled_explainer">Tumeda kujunduse korral kasuta süsimusti värve</string>
     <string name="theme_enable_material_you_explainer">Kasuta Android 12+ puhul Material You kohast seadme kujundust</string>
+    <string name="no_preferred_apps_set_yet">Ühtegi rakendust pole veel märgitud eelistatuks.</string>
+    <string name="browser_mode">Brauserirežiim</string>
+    <string name="browser_mode_subtitle">Vali kuvatavad brauserid</string>
+    <string name="none_explainer">Näita ainult sisseehitatud rakendusi, eemalda kõik brauserid. Kui on olemas ainult üks sisseehitatud rakendus, avatakse see automaatselt. Kui sisseehitatud rakendust pole, kuvatakse kõik brauserid.</string>
+    <string name="always_ask_explainer">Näita alati kõiki brausereid</string>
+    <string name="follow_redirects">Järgi edasisuunamisi</string>
+    <string name="use_unified_preferred_browser">Kasuta universaalvseid seadistusi</string>
+    <string name="copy_to_clipboard">Kopeeri lõikelauale</string>
+    <string name="debug_explainer">Rakenduse logid, kinnitatud töötleja lähtestamine</string>
+    <string name="logs_explainer">Vaata rakenduse logisid</string>
+    <string name="current_session">Pragune sessioon</string>
+    <string name="log_files">Varasemad sessioonid</string>
+    <string name="log_viewer">Logidevaataja</string>
+    <string name="no_log_entries">Selles sessioonis ei leidu logisid.</string>
+    <string name="no_browsers_found">Brausereid ei leidu.</string>
+    <string name="export_log">Ekspordi logid</string>
+    <string name="redact_log">Kohenda logide sisu (soovituslik seadistus - ilma selleta pakettide ja hostide nimed on loetavad välistele osapooltele)</string>
+    <string name="shizuku">Shizuku lõiming</string>
+    <string name="shizuku_explainer_short">Võimalus liidestuda otse süsteemi API-dega</string>
+    <string name="apps_which_can_open_links_shizuku_explainer">Shizuku-režiim on aktiveeritud - klõpsa rakendust, et lülitada sisse või välja selle automaatne linkide haldamine. Puuduta rakendust pikalt, et avada selle „Ava vaikimisi“ seadistuste menüü.</string>
+    <string name="enable_all">Luba kõik</string>
+    <string name="disable_all">Keela kõik</string>
 </resources>

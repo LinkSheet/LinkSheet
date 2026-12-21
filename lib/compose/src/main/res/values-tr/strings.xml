@@ -15,4 +15,5 @@
     <string name="generic__button_text_confirm">Onayla</string>
     <string name="generic__button_text_delete">Sil</string>
     <string name="generic__text_edit">Düzenle</string>
+    <string name="generic__button_text_save">Kaydet</string>
 </resources>

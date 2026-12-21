@@ -447,7 +447,6 @@
     <string name="settings__subtitle_advanced"><![CDATA[Eksperimen, Pencadangan &amp; Pemulihan]]></string>
     <string name="bottom_sheet__button_manual_redirect">Ikuti pengalihan</string>
     <string name="app_host_dialog__title_hosts">Host default</string>
-    <string name="generic__button_text_save">Simpan</string>
     <string name="app_host_dialog__text_no_hosts">Belum ada host yang ditetapkan untuk dibuka secara default di aplikasi ini!</string>
     <string name="generic__button_text_close">Tutup</string>
     <string name="settings_verified_link_handlers__text_browser">Peramban</string>

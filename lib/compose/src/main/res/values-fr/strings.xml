@@ -14,4 +14,5 @@
     <string name="generic__button_text_confirm">Confirmer</string>
     <string name="generic__button_text_delete">Supprimer</string>
     <string name="generic__text_edit">Éditer</string>
+    <string name="generic__button_text_save">Sauvegarder</string>
 </resources>

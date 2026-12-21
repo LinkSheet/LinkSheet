@@ -455,7 +455,6 @@
     <string name="resolve_event__checking_browsers">Böngészők ellenőrzése</string>
     <string name="bottom_sheet__button_manual_redirect">Kövesse az átirányításokat</string>
     <string name="app_host_dialog__title_hosts">Alapértelmezett gazdagépek</string>
-    <string name="generic__button_text_save">Mentés</string>
     <string name="app_host_dialog__text_no_hosts">Ebben az alkalmazásban megnyitáshoz nincs beállítva alapértelmezett gazdagép!</string>
     <string name="generic__button_text_close">Bezárás</string>
     <string name="settings_verified_link_handlers__text_browser">Böngésző</string>

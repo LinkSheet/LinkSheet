@@ -118,14 +118,12 @@
     <string name="debug">偵錯</string>
     <string name="download_started">已開始下載</string>
     <string name="settings_verified_link_handlers__text_browser">瀏覽器</string>
-    <string name="generic__button_text_save">儲存</string>
     <string name="generic__button_text_close">關閉</string>
     <string name="copy_to_clipboard">複製到剪貼簿</string>
     <string name="amp2html">Amp2Html</string>
     <string name="experiments">實驗功能</string>
     <string name="download_started_toast">已開始下載</string>
     <string name="success">成功</string>
-
     <string name="settings_links_downloader__title_downloader">下載器</string>
     <string name="resolve_event__download_check">正在檢查是否可供下載</string>
     <string name="donate_learn_more">瞭解詳情</string>

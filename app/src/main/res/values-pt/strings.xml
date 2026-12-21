@@ -442,7 +442,6 @@
     <string name="settings__subtitle_advanced"><![CDATA[Experimentos &amp; Exportar/Importar]]></string>
     <string name="bottom_sheet__button_manual_redirect">Seguir redirecionamentos</string>
     <string name="app_host_dialog__title_hosts">Servidores padrão</string>
-    <string name="generic__button_text_save">Gravar</string>
     <string name="app_host_dialog__text_no_hosts">Nenhum servidor foi configurado para abrir por padrão nessa app!</string>
     <string name="generic__button_text_close">Fechar</string>
     <string name="settings_verified_link_handlers__text_browser">Navegador</string>

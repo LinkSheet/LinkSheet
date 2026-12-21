@@ -14,4 +14,5 @@
     <string name="generic__button_text_confirm">Megerősítem</string>
     <string name="generic__button_text_delete">Törlés</string>
     <string name="generic__text_edit">Szerkesztés</string>
+    <string name="generic__button_text_save">Mentés</string>
 </resources>

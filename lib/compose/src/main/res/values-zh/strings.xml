@@ -14,4 +14,5 @@
     <string name="generic__button_text_confirm">确认</string>
     <string name="generic__button_text_delete">删除</string>
     <string name="generic__text_edit">编辑</string>
+    <string name="generic__button_text_save">保存</string>
 </resources>

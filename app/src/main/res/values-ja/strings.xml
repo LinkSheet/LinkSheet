@@ -431,7 +431,6 @@
     <string name="settings_new_rule__title_new_rule">新しいルール</string>
     <string name="settings_app_config_rules__title_default_rule">デフォルトのルール</string>
     <string name="launch_onboarding">オンボーディングの開始</string>
-
     <string name="generic__button_text_done">確定</string>
     <string name="text_editor__text_source_clipboard">クリップボードより</string>
     <string name="bottom_sheet__event_app_refusal">対象アプリがリンクの処理を拒否しました！</string>
@@ -442,7 +441,6 @@
     <plurals name="settings_verified_link_handlers__text_app_host_default_host">
         <item quantity="other">%d 個のデフォルトのホスト</item>
     </plurals>
-    <string name="generic__button_text_save">保存</string>
     <string name="app_host_dialog__text_no_hosts">このアプリでは、デフォルトで開くように設定されたホストはありません！</string>
     <string name="generic__button_text_close">閉じる</string>
     <string name="generic__button_dismiss">却下する</string>

@@ -438,7 +438,6 @@
         <item quantity="other">%d onaylı</item>
     </plurals>
     <string name="text_editor__text_source_clipboard">Panodan</string>
-
     <string name="generic__button_text_done">Tamam</string>
     <string name="settings__hint_search">Ara</string>
     <string name="settings_main_miui_compat__title_linksheet_auto_start_failure">Ek kurulum gerekli</string>
@@ -453,7 +452,6 @@
     <string name="settings_main_experiment_news__text_experiment_state_updated">Bazı deneyler kaldırıldı ve artık varsayılan davranış haline geldi.</string>
     <string name="bottom_sheet__button_manual_redirect">Yönlendirmeleri takip et</string>
     <string name="app_host_dialog__title_hosts">Varsayılan sunucular</string>
-    <string name="generic__button_text_save">Kaydet</string>
     <string name="app_host_dialog__text_no_hosts">Bu uygulamada varsayılan olarak açılacak hiçbir sunucu ayarlanmadı!</string>
     <string name="generic__button_text_close">Kapat</string>
     <plurals name="settings_verified_link_handlers__text_app_host_default_host">

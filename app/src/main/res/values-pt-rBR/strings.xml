@@ -470,7 +470,6 @@
     <string name="settings_main_experiment_changelog__title_changelog">Log de mudanças dos experimentos</string>
     <string name="settings__subtitle_advanced"><![CDATA[Experimentos, Backup &amp; Restauração]]></string>
     <string name="bottom_sheet__button_manual_redirect">Seguir redirecionamentos</string>
-    <string name="generic__button_text_save">Salvar</string>
     <string name="generic__button_text_close">Fechar</string>
     <string name="settings_verified_link_handlers__text_browser">Navegador</string>
     <string name="generic__button_text_share">Compartilhar</string>

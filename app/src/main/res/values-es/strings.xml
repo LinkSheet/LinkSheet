@@ -466,7 +466,6 @@
         <item quantity="other">%d hosts predeterminados</item>
     </plurals>
     <string name="app_host_dialog__title_hosts">Hosts predeterminados</string>
-    <string name="generic__button_text_save">Guardar</string>
     <string name="app_host_dialog__text_no_hosts">¡No se ha establecido ningún host para abrirse de forma predeterminada en esta aplicación!</string>
     <string name="generic__button_text_close">Cerrar</string>
     <string name="bottom_sheet__button_manual_redirect">Seguir redirecciones</string>

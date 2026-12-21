@@ -3,4 +3,5 @@
     <string name="settings__title_filter_apps">アプリをフィルター</string>
     <string name="no_apps_found">アプリが見つかりません。</string>
     <string name="no_such_app_found">そのようなアプリは見つかりませんでした！</string>
+    <string name="app__text_label_app_component">%1$s (%2$s)</string>
 </resources>

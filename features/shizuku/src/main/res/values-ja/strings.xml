@@ -19,4 +19,17 @@
     <string name="shizuku_integration_no_permission_explainer">Shizuku の許可を要求するにはここをタップしてください。</string>
     <string name="shizuku_integration_not_setup_explainer">LinkSheet の動作に必須ではありませんが、Shizuku の使用を推奨します。こちらをタップしてインストールしてください。</string>
     <string name="shizuku_integration">Shizuku 統合</string>
+    <string name="settings_shizuku__title_running">Shizuku は実行中です</string>
+    <string name="settings_shizuku__text_running">タップしてマネージャーを開く</string>
+    <string name="settings_shizuku__title_enable_manager">Shizuku 連携</string>
+    <string name="settings_shizuku__text_enable_manager">タップしてマネージャーを選択</string>
+    <string name="settings_shizuku__text_enable_manager_selected">%1$s を使用して、特権が必要なシステム機能にアクセスします</string>
+    <string name="settings_shizuku__title_select_manager">Shizuku マネージャーを選択</string>
+    <string name="settings_shizuku__text_select_manager">Shizuku を提供するアプリを選択してください。例えば、名前が変更されたフォークなどです</string>
+    <string name="settings_shizuku__title_signature_mismatch">マネージャーの署名が変更されました</string>
+    <string name="settings_shizuku__text_signature_mismatch">選択したマネージャーの署名が、信頼済みの証明書と一致しなくなりました。現在インストールされているアプリを信頼するには、再度選択してください。</string>
+    <string name="settings_shizuku__title_manager">Shizuku マネージャー</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">アプリリンクの検証</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">すべてのアプリのアプリリンクの検証状態をリセットし、再検証します。確認通知は表示されません。</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">再検証をリクエストしました</string>
 </resources>

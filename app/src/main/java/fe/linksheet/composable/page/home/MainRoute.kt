@@ -2,9 +2,11 @@ package fe.linksheet.composable.page.home
 
 import android.widget.Toast
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,16 +16,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import app.linksheet.compose.theme.HeadlineAlmostLargeStyle
 import app.linksheet.feature.wiki.navigation.MarkdownViewerRoute
 import app.linksheet.util.buildconfig.BuildType
 import app.linksheet.util.buildconfig.StaticBuildInfo
 import fe.composekit.component.ContentType
+import fe.composekit.component.list.column.SaneLazyColumnDefaults
 import fe.composekit.component.list.column.SaneLazyColumnLayout
 import fe.composekit.lifecycle.collectRefreshableAsStateWithLifecycle
 import fe.composekit.preference.collectAsStateWithLifecycle
@@ -48,6 +50,13 @@ import fe.linksheet.util.buildconfig.LinkSheetAppConfig
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinActivityViewModel
 import org.koin.compose.viewmodel.koinViewModel
+
+// Cards bring their own top spacing
+private val HomeContentPadding = PaddingValues(
+    start = SaneLazyColumnDefaults.HorizontalSpacing,
+    end = SaneLazyColumnDefaults.HorizontalSpacing,
+    bottom = SaneLazyColumnDefaults.BottomSpacing
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,34 +92,21 @@ fun MainRoute(
 
     val activity = LocalActivity.current
     val coroutineScope = rememberCoroutineScope()
+    val listState = rememberLazyListState()
+    val scrollBehavior = rememberHomeScrollBehavior(listState)
 
     Scaffold(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            TopAppBar(title = {})
+            HomeTopAppBar(scrollBehavior = scrollBehavior)
         }
     ) { padding ->
-        SaneLazyColumnLayout(padding = padding) {
-            item(key = R.string.app_name, contentType = ContentType.TextItem) {
-                Text(
-                    modifier = Modifier,
-                    text = stringResource(id = R.string.app_name),
-                    style = HeadlineAlmostLargeStyle
-                )
-//                Text(
-//                    modifier = Modifier,
-//                    text = stringResource(R.string.app_name),
-//                    fontFamily = HkGroteskFontFamily,
-//                    fontWeight = FontWeight.SemiBold,
-//                    fontSize = 30.sp,
-//                )
-            }
-
-            item(key = R.string.thanks_for_donating, contentType = ContentType.TextItem) {
-                if (!LinkSheetAppConfig.showDonationBanner()) {
+        SaneLazyColumnLayout(state = listState, padding = padding, contentPadding = HomeContentPadding) {
+            if (!LinkSheetAppConfig.showDonationBanner()) {
+                item(key = R.string.thanks_for_donating, contentType = ContentType.TextItem) {
                     Text(text = stringResource(id = R.string.thanks_for_donating))
-                } else if (!StaticBuildInfo.IsDebug) {
-                    Spacer(modifier = Modifier.height(10.dp))
                 }
             }
 
@@ -145,7 +141,17 @@ fun MainRoute(
             }
 
             cardItem(key = R.string.settings) {
-                SettingsCard(expanded = settingsExpanded, onExpandedChange = { settingsExpanded = it })
+                SettingsCard(
+                    expanded = settingsExpanded,
+                    onExpandedChange = { expanded ->
+                        settingsExpanded = expanded
+                        if (!expanded) {
+                            // The remaining cards usually fit on the screen, so don't leave the title collapsed
+                            coroutineScope.launch { listState.animateScrollToItem(0) }
+                            coroutineScope.launch { scrollBehavior.state.animateExpand() }
+                        }
+                    }
+                )
             }
 
             if (settingsExpanded) {

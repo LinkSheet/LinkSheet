@@ -1,10 +1,6 @@
-package fe.linksheet.composable.util
+package app.linksheet.compose.util
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,6 +26,7 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun DashedBorderBox(
+    modifier: Modifier = Modifier,
     text: AnnotatedString,
     fontSize: TextUnit = 10.sp,
     surface: Color,
@@ -41,12 +38,25 @@ fun DashedBorderBox(
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Box(modifier = Modifier.dashedBorder(text, fontSize = fontSize, surface, strokeWidth, color, cornerRadius)) {
+    val labelHeight = with(LocalDensity.current) { fontSize.toDp() }
+    val labelHalfHeight = labelHeight / 2
+    val contentTopPadding = maxOf(padding, labelHalfHeight + 2.dp)
+
+    Box(
+        modifier = modifier
+            .padding(top = labelHalfHeight + 2.dp)
+            .dashedBorder(text, fontSize, surface, strokeWidth, color, cornerRadius),
+    ) {
         Column(
-            modifier = Modifier.padding(all = padding),
+            modifier = Modifier.padding(
+                start = padding,
+                top = contentTopPadding,
+                end = padding,
+                bottom = padding,
+            ),
             verticalArrangement = verticalArrangement,
             horizontalAlignment = horizontalAlignment,
-            content = content
+            content = content,
         )
     }
 }

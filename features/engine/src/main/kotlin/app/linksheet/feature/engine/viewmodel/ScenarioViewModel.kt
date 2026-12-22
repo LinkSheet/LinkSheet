@@ -9,6 +9,7 @@ import app.linksheet.feature.engine.database.entity.Scenario
 import app.linksheet.feature.engine.database.repository.ScenarioRepository
 import app.linksheet.feature.engine.eval.BundleSerializer
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
@@ -19,6 +20,18 @@ class ScenarioViewModel(
 ) : ViewModel() {
     fun getScenario(): Flow<Scenario> {
         return scenarioRepository.getById(id)
+    }
+
+    fun getRules(): Flow<List<ExpressionRule>> {
+        return scenarioRepository.getRules(id)
+    }
+
+    fun getRule(ruleId: Long): Flow<ExpressionRule?> {
+        return scenarioRepository.getRule(id, ruleId)
+    }
+
+    fun createRule(name: String) = viewModelScope.async {
+        scenarioRepository.createRule(id, name)
     }
 
 //    fun getScenarioExpressions(): Flow<ScenarioInfo?> {

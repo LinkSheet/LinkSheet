@@ -5,6 +5,7 @@ import app.linksheet.feature.engine.database.EngineDatabase
 import app.linksheet.feature.engine.database.repository.CacheRepository
 import app.linksheet.feature.engine.database.repository.ScenarioRepository
 import app.linksheet.feature.engine.viewmodel.ScenarioOverviewViewModel
+import app.linksheet.feature.engine.viewmodel.ScenarioRuleBlocksViewModel
 import app.linksheet.feature.engine.viewmodel.ScenarioViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -33,6 +34,7 @@ val LinkEngineFeatureModule = module {
         )
     }
     viewModelOf(::ScenarioOverviewViewModel)
+    viewModelOf(::ScenarioRuleBlocksViewModel)
     viewModel { parameters ->
         ScenarioViewModel(
             context = get(),

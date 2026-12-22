@@ -39,6 +39,7 @@ import app.linksheet.feature.engine.database.entity.UrlEntry
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4),
     ],
     exportSchema = true
 )
@@ -53,7 +54,7 @@ abstract class EngineDatabase internal constructor() : RoomDatabase() {
     abstract fun scenarioExpressionDao(): ScenarioExpressionDao
 
     companion object {
-        const val LATEST_VERSION = 3
+        const val LATEST_VERSION = 4
 
         private fun buildMigrations(): Array<Migration> {
             return arrayOf(

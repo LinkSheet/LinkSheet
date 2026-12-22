@@ -54,6 +54,18 @@ class ScenarioRepository internal constructor(
         return scenarioDao.getById(id)
     }
 
+    fun getRules(scenarioId: Long): Flow<List<ExpressionRule>> {
+        return scenarioExpressionDao.getRules(scenarioId)
+    }
+
+    fun getRule(scenarioId: Long, ruleId: Long): Flow<ExpressionRule?> {
+        return scenarioExpressionDao.getRule(scenarioId, ruleId)
+    }
+
+    suspend fun createRule(scenarioId: Long, name: String): Long {
+        return scenarioExpressionDao.createRule(scenarioId, name)
+    }
+
     fun toString(rule: ExpressionRule): String {
         val bundle = toBundle(rule)
         return ExpressionStringifier.stringify(bundle)

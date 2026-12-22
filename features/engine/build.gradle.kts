@@ -9,6 +9,7 @@ plugins {
     kotlin("plugin.compose")
     kotlin("plugin.serialization")
     id("com.android.library")
+    id("kotlin-parcelize")
     id("androidx.room3")
     id("com.google.devtools.ksp")
     id("com.gitlab.grrfe.android-build-plugin")

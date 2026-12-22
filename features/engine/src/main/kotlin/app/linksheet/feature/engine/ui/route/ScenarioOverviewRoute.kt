@@ -1,6 +1,8 @@
 package app.linksheet.feature.engine.ui.route
 
 import android.content.res.Resources
+import android.os.Parcelable
+import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
@@ -11,24 +13,28 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DragHandle
+import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.linksheet.compose.extension.collectOnIO
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.linksheet.compose.appbar.SaneAppBarBackButton
 import app.linksheet.compose.extension.listIndexedHelper
 import app.linksheet.compose.util.ListState
 import app.linksheet.feature.engine.R
@@ -42,9 +48,11 @@ import fe.android.compose.text.DefaultContent.Companion.text
 import fe.composekit.component.CommonDefaults
 import fe.composekit.component.PreviewThemeNew
 import fe.composekit.component.list.column.shape.ClickableShapeListItem
+import fe.composekit.component.list.column.shape.ShapeListItemDefaults
 import fe.composekit.component.page.SaneScaffoldSettingsPageInternal
 import fe.composekit.component.shape.CustomShapeDefaults
 import fe.composekit.route.Route
+import kotlinx.parcelize.Parcelize
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableCollectionItemScope
 import sh.calvin.reorderable.ReorderableItem
@@ -58,12 +66,17 @@ fun ScenarioOverviewRoute(
     navigate: (Route) -> Unit,
     viewModel: ScenarioOverviewViewModel = koinViewModel(),
 ) {
-    val scenarios by viewModel.getAll().collectOnIO(emptyList())
+    val scenarios by viewModel.getAll().collectAsStateWithLifecycle(initialValue = emptyList())
+    LaunchedEffect(key1 = scenarios) {
+        Log.d("ScenarioOverviewRoute", "$scenarios")
+    }
+    val newScenarioDialog = rememberNewScenarioDialog(onConfirm = {
+        viewModel.createScenario(it)
+    })
+
     ScenarioOverviewRouteInternal(
         scenarios = scenarios,
-        onCreate = {
-            viewModel.createScenario(it)
-        },
+        onCreate = newScenarioDialog::open,
         navigateScenario = {
             navigate(ScenarioRoute(it.id))
         },
@@ -75,10 +88,47 @@ fun ScenarioOverviewRoute(
     )
 }
 
+@Stable
+@Parcelize
+class SelectionState(private val allItemCount: Int) : Parcelable {
+    val selectedItems = mutableStateSetOf<Int>()
+    val activeState = mutableStateOf(false)
+    val active: Boolean
+        get() = activeState.value
+
+    fun select(isSelected: Boolean, index: Int) {
+        if (!activeState.value) return
+        if (isSelected) {
+            selectedItems -= index
+        } else {
+            selectedItems += index
+        }
+    }
+
+    fun toggle() {
+        if (activeState.value) {
+            selectedItems.clear()
+            activeState.value = false
+        } else {
+            activeState.value = true
+        }
+    }
+
+    fun selectAll() {
+        if (allItemCount == selectedItems.size) {
+            selectedItems.clear()
+        } else {
+            for (i in 0 until allItemCount) {
+                selectedItems.add(i)
+            }
+        }
+    }
+}
+
 @Composable
 private fun ScenarioOverviewRouteInternal(
     scenarios: List<Scenario>,
-    onCreate: (String) -> Unit,
+    onCreate: () -> Unit,
     navigateScenario: (Scenario) -> Unit,
     onBackPressed: () -> Unit,
     move: (from: Scenario, to: Scenario) -> Boolean
@@ -93,10 +143,8 @@ private fun ScenarioOverviewRouteInternal(
         ListState.Items
     }
 
-    var selectedItems by rememberSaveable { mutableStateOf(setOf<Int>()) }
-    val hasSelection = rememberSaveable(selectedItems) { selectedItems.isNotEmpty() }
-    var pinnedCount by remember {
-        mutableIntStateOf(0)
+    val state = rememberSaveable(localScenarios) {
+        SelectionState(allItemCount = localScenarios.size)
     }
 
     val lazyListState = rememberLazyListState()
@@ -104,42 +152,49 @@ private fun ScenarioOverviewRouteInternal(
         localScenarios = localScenarios.toMutableList().apply {
             add(to.index, removeAt(from.index))
         }
-        move(scenarios[from.index], scenarios[to.index])
+//        move(scenarios[from.index], scenarios[to.index])
         interaction.perform(FeedbackType.SegmentFrequentTick)
     }
     val resources = LocalResources.current
-
-    val newScenarioDialog = rememberNewScenarioDialog(onCreate)
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
-        rememberTopAppBarState(),
-        canScroll = { true }
-    )
 
 
     SaneScaffoldSettingsPageInternal(
 //        headline = stringResource(id = R.string.settings_scenario__title_scenarios),
 //        onBackPressed = onBackPressed,
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
+                navigationIcon = {
+                    if (state.active) {
+                        IconButton(onClick = state::toggle) {
+                            Icon(
+                                imageVector = Icons.Outlined.Close,
+                                contentDescription = stringResource(CommonR.string.generic__button_text_cancel),
+                            )
+                        }
+                    } else {
+                        SaneAppBarBackButton(onBackPressed = onBackPressed)
+                    }
+                },
                 title = {
                     Text(
-                        text = if (hasSelection) {
-                            stringResource(id = CommonR.string.generic__n_selected, selectedItems.size)
+                        text = if (state.active) {
+                            stringResource(id = CommonR.string.generic__n_selected, state.selectedItems.size)
                         } else {
                             stringResource(id = R.string.settings_scenario__title_scenarios)
                         }
                     )
                 },
                 actions = {
-                    if (hasSelection) {
-                        IconButton(onClick = {}) {
+                    if (state.active) {
+                        IconButton(onClick = state::selectAll) {
                             Icon(
                                 imageVector = Icons.Rounded.SelectAll,
                                 contentDescription = null
                             )
                         }
-                        IconButton(onClick = {}) {
+                        IconButton(onClick = {
+
+                        }) {
                             Icon(
                                 imageVector = Icons.Rounded.Delete,
                                 contentDescription = null
@@ -152,7 +207,7 @@ private fun ScenarioOverviewRouteInternal(
         floatingActionButton = {
             FloatingActionButton(
                 modifier = Modifier.padding(paddingValues = WindowInsets.navigationBars.asPaddingValues()),
-                onClick = { newScenarioDialog.open() }
+                onClick = onCreate
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Add,
@@ -166,19 +221,14 @@ private fun ScenarioOverviewRouteInternal(
             noItems = R.string.settings_scenario__title_scenarios,
             listState = mapState,
             list = localScenarios,
-            listKey = { it.hashCode() },
+            listKey = { it.id },
         ) { index, item, padding, shape ->
-            var isPinned by remember {
-                mutableStateOf(index < pinnedCount)
-            }
-
             ReorderableItem(
                 modifier = Modifier.fillMaxWidth(),
                 state = reorderableLazyListState,
-                key = item.hashCode(),
-                enabled = !isPinned
+                key = item.id,
             ) {
-                val isSelected = index in selectedItems
+                val isSelected = index in state.selectedItems
                 ScenarioListItem(
                     scenario = item,
                     shape = shape,
@@ -192,35 +242,28 @@ private fun ScenarioOverviewRouteInternal(
                         },
                     ),
                     isSelected = isSelected,
-                    onClick = { navigateScenario(item) },
-                    onLongClick = {
-                        if(isSelected) {
-                            selectedItems -= index
+                    selectionModeActive = state.active,
+                    onClick = {
+                        if (state.active) {
+                            state.select(isSelected = isSelected, index = index)
                         } else {
-                            selectedItems += index
+                            navigateScenario(item)
                         }
-//                        Log.d("OnLongClick", "onLongClick $selectedIdx $index")
-//                        selectedIdx = if (selectedIdx == index) -1 else index
                     },
-                    onRemoveRequested = {
-//                        selectedIdx = -1
-//                        if (isPinned) {
-//                            pinnedCount--
-//                        }
+                    onLongClick = {
+                        if (!state.active) {
+                            state.toggle()
+                            state.select(isSelected = isSelected, index = index)
+                        }
+                    },
+                    onCheckedChange = {
+                        if (state.active) {
+                            state.select(isSelected = it, index = index)
+                        }
+                    },
+                    onRemoveClick = {
 
-//                        list.removeAt(index)
-                    },
-                    isPinned = isPinned,
-                    onPinRequested = {
-//                        selectedIdx = -1
-//                        if (isPinned) {
-//                            list.add(--pinnedCount, list.removeAt(index))
-//                        } else {
-//                            list.add(pinnedCount++, list.removeAt(index))
-//                        }
-
-                        isPinned = !isPinned
-                    },
+                    }
                 )
             }
         }
@@ -245,11 +288,11 @@ private fun ReorderableCollectionItemScope.ScenarioListItem(
     padding: PaddingValues = CommonDefaults.EmptyPadding,
     customActions: List<CustomAccessibilityAction>,
     isSelected: Boolean,
+    selectionModeActive: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
-    onRemoveRequested: () -> Unit,
-    isPinned: Boolean,
-    onPinRequested: () -> Unit,
+    onCheckedChange: (Boolean) -> Unit,
+    onRemoveClick: () -> Unit,
 ) {
     val interaction = LocalHapticFeedbackInteraction.current
     val resources = LocalResources.current
@@ -258,6 +301,9 @@ private fun ReorderableCollectionItemScope.ScenarioListItem(
         modifier = Modifier.semantics { this@semantics.customActions = customActions },
         shape = shape,
         padding = padding,
+        colors = ShapeListItemDefaults.colors(
+            containerColor = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh
+        ),
         onClick = onClick,
         onLongClick = onLongClick,
         headlineContent = text(scenario.name),
@@ -268,6 +314,12 @@ private fun ReorderableCollectionItemScope.ScenarioListItem(
                 fontFamily = FontFamily.Monospace
             )
         },
+//        leadingContent = rememberOptionalContent(selectionModeActive, selectionModeActive, isSelected) {
+//            Checkbox(
+//                checked = isSelected,
+//                onCheckedChange = onCheckedChange
+//            )
+//        },
         trailingContent = {
 //            Row(modifier = Modifier.fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
 //                IconButton(onClick = onUp) {
@@ -285,35 +337,18 @@ private fun ReorderableCollectionItemScope.ScenarioListItem(
 //                    )
 //                }
 //            }
-            if (isSelected) {
-                Row(modifier = Modifier.fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
-                    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-                        IconButton(
-                            onClick = onRemoveRequested,
-                        ) {
-                            Icon(imageVector = Icons.Rounded.DeleteOutline, contentDescription = null)
-                        }
-
-                        IconButton(onClick = onPinRequested) {
-                            Icon(
-                                modifier = Modifier.size(24.dp),
-                                imageVector = ImageVector.vectorResource(
-                                    id = if (isPinned) R.drawable.keep_filled_24px else R.drawable.keep_24px
-                                ),
-                                contentDescription = null
-                            )
-                        }
-                    }
-                }
-            } else if (isPinned) {
-                IconButton(onClick = onPinRequested) {
-                    Icon(
-                        modifier = Modifier.size(24.dp),
-                        imageVector = ImageVector.vectorResource(id = R.drawable.keep_filled_24px),
-                        contentDescription = null
-                    )
-                }
-            } else {
+//            if (isSelected) {
+//                Row(modifier = Modifier.fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
+//                    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+//                        IconButton(
+//                            onClick = onRemoveClick,
+//                        ) {
+//                            Icon(imageVector = Icons.Rounded.DeleteOutline, contentDescription = null)
+//                        }
+//                    }
+//                }
+//            }
+            if (!selectionModeActive) {
                 IconButton(
                     modifier = Modifier.draggableHandle(
                         onDragStarted = { interaction.perform(FeedbackType.DragStart) },
@@ -324,6 +359,11 @@ private fun ReorderableCollectionItemScope.ScenarioListItem(
                 ) {
                     Icon(imageVector = Icons.Rounded.DragHandle, contentDescription = null)
                 }
+            } else {
+                Checkbox(
+                    checked = isSelected,
+                    onCheckedChange = onCheckedChange
+                )
             }
         }
     )
@@ -345,21 +385,24 @@ private fun ScenarioListItemPreview() {
 
 @Preview
 @Composable
-private fun ScenarioRoutePreview() {
+private fun ScenarioOverviewRoutePreview() {
     PreviewThemeNew {
         ScenarioOverviewRouteInternal(
             scenarios = listOf(
                 Scenario(
+                    id = 1,
                     name = "Test scenario",
                     position = 0,
                     referrerApp = null
                 ),
                 Scenario(
+                    id = 2,
                     name = "Test scenario 2",
                     position = 1,
                     referrerApp = null
                 ),
                 Scenario(
+                    id = 3,
                     name = "Test scenario 3",
                     position = 1,
                     referrerApp = null

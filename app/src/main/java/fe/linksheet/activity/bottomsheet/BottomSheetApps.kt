@@ -41,7 +41,6 @@ import fe.linksheet.module.resolver.util.AppSorter
 import fe.linksheet.module.viewmodel.BottomSheetState
 import fe.linksheet.module.viewmodel.PrivateBrowsingInfoState
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 
 @Composable
@@ -276,7 +275,6 @@ private fun BottomSheetAppsPreview_Grid(
     BottomSheetAppsBasePreview(state = state, gridLayout = true)
 }
 
-@OptIn(ExperimentalTime::class)
 @Composable
 private fun BottomSheetAppsBasePreview(state: PreviewState, gridLayout: Boolean) {
     val appSorter = AppSorter(
@@ -285,7 +283,7 @@ private fun BottomSheetAppsBasePreview(state: PreviewState, gridLayout: Boolean)
         clock = Clock.System
     )
 
-    val (sorted, filtered) = appSorter.sort(
+    val [sorted, filtered] = appSorter.sort(
         appList = state.filteredBrowserList,
         lastChosen = state.lastChosen,
         historyMap = emptyMap(),

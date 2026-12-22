@@ -26,7 +26,6 @@ import fe.composekit.route.Route
 import fe.composekit.route.attachNav
 import fe.composekit.route.attachSubGraph
 import fe.linksheet.composable.page.home.HomePageNavSubGraph
-import fe.linksheet.composable.page.settings.SettingsRoute
 import fe.linksheet.composable.page.settings.about.AboutSettingsRoute
 import fe.linksheet.composable.page.settings.about.CreditsSettingsRoute
 import fe.linksheet.composable.page.settings.about.VersionSettingsRoute
@@ -87,7 +86,6 @@ import fe.linksheet.navigation.loadDumpedPreferences
 import fe.linksheet.navigation.logViewerSettingsRoute
 import fe.linksheet.navigation.notificationSettingsRoute
 import fe.linksheet.navigation.privacySettingsRoute
-import fe.linksheet.navigation.settingsRoute
 import fe.linksheet.navigation.themeSettingsRoute
 
 @Composable
@@ -163,10 +161,6 @@ fun MainNavHost(
 
         animatedComposable(route = Routes.RuleNew) {
             RuleRoute(onBackPressed = onBackPressed)
-        }
-
-        animatedComposable(route = settingsRoute) {
-            SettingsRoute(onBackPressed = onBackPressed, navigate = navigate, navigateNew = navigateNew)
         }
 
         animatedComposable(route = browserSettingsRoute) {

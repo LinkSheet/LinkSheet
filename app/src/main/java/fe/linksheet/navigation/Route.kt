@@ -7,7 +7,6 @@ import fe.linksheet.module.viewmodel.PreferredBrowserViewModel
 import kotlinx.serialization.Serializable
 
 
-const val settingsRoute = "settings_route"
 const val browserSettingsRoute = "browser_settings_route"
 
 const val inAppBrowserSettingsDisableInSelectedRoute = "inapp_browser_settings_route"

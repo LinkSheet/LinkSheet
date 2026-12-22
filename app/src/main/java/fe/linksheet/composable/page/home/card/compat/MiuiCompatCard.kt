@@ -13,17 +13,16 @@ import androidx.compose.ui.unit.dp
 import app.linksheet.feature.wiki.navigation.MarkdownViewerRoute
 import fe.android.compose.icon.iconPainter
 import fe.android.compose.text.StringResourceContent.Companion.textContent
-import fe.composekit.component.ContentType
 import fe.composekit.component.card.AlertCard
 import fe.composekit.route.Route
 import fe.linksheet.R
+import fe.linksheet.composable.page.home.card.cardItem
 import fe.linksheet.composable.ui.PreviewTheme
 import fe.linksheet.util.LinkSheet
 
 fun LazyListScope.MiuiCompatCardWrapper(navigate: (Route) -> Unit, onClick: () -> Unit) {
-    item(
-        key = R.string.settings_main_miui_compat__title_linksheet_auto_start_failure,
-        contentType = ContentType.ClickableAlert
+    cardItem(
+        key = R.string.settings_main_miui_compat__title_linksheet_auto_start_failure
     ) {
         MiuiCompatCard(navigate = navigate, onClick = onClick)
     }

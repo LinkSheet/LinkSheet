@@ -17,12 +17,9 @@ import androidx.compose.material.icons.outlined.SwipeUp
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.linksheet.compose.page.SaneScaffoldSettingsPage
 import app.linksheet.feature.engine.navigation.ScenarioOverviewRoute
 import app.linksheet.feature.shizuku.navigation.ShizukuRoute
 import fe.android.compose.icon.iconPainter
@@ -31,15 +28,14 @@ import fe.android.compose.text.StringResourceContent.Companion.textContent
 import fe.composekit.component.list.item.RouteNavItem
 import fe.composekit.component.list.item.RouteNavigateListItem
 import fe.composekit.component.list.item.default.DefaultTwoLineIconClickableShapeListItem
+import fe.composekit.layout.column.SaneLazyListScope
 import fe.composekit.layout.column.group
-import fe.composekit.preference.collectAsStateWithLifecycle
 import fe.composekit.route.Route
 import fe.composekit.route.RouteNavItemNew
 import fe.composekit.route.RouteNavigateListItemNew
 import fe.linksheet.R
 import fe.linksheet.composable.page.settings.language.rememberLanguageDialog
 import fe.linksheet.module.language.LocaleItem
-import fe.linksheet.module.viewmodel.SettingsViewModel
 import fe.linksheet.navigation.AdvancedRoute
 import fe.linksheet.navigation.AppsWhichCanOpenLinksSettingsRoute
 import fe.linksheet.navigation.DebugRoute
@@ -53,7 +49,7 @@ import fe.linksheet.navigation.linksSettingsRoute
 import fe.linksheet.navigation.notificationSettingsRoute
 import fe.linksheet.navigation.privacySettingsRoute
 import fe.linksheet.navigation.themeSettingsRoute
-import org.koin.androidx.compose.koinViewModel
+import kotlinx.coroutines.flow.Flow
 
 internal object SettingsRouteData {
     private val vlhNavItem = RouteNavItemNew(
@@ -177,97 +173,87 @@ internal object SettingsRouteData {
     )
 }
 
-@Composable
-fun SettingsRoute(
-    onBackPressed: () -> Unit,
+/**
+ * Emits all settings groups into the surrounding list, so they can be shown inline on the home page
+ */
+internal fun SaneLazyListScope.settingsItems(
+    section1: List<RouteNavItemNew>,
+    devMode: Boolean,
+    currentLocale: Flow<Pair<LocaleItem, Boolean>>,
     navigate: (String) -> Unit,
     navigateNew: (Route) -> Unit,
-    viewModel: SettingsViewModel = koinViewModel(),
 ) {
-    val devMode by viewModel.devModeEnabled.collectAsStateWithLifecycle()
-    val newShizuku by viewModel.newShizuku.collectAsStateWithLifecycle()
-    val scenario by viewModel.scenario.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.RESUMED)
-    val vlh = remember(newShizuku, scenario) {
-        SettingsRouteData.section1(newShizuku, scenario)
+    group(list = section1) { data, padding, shape ->
+        RouteNavigateListItemNew(data = data, padding = padding, shape = shape, navigate = navigateNew)
     }
 
-    val languageDialog = rememberLanguageDialog()
+    divider(id = R.string.customization, key = "settings_divider_customization")
 
+    group(array = SettingsRouteData.customization) { data, padding, shape ->
+        RouteNavigateListItem(data = data, padding = padding, shape = shape, navigate = navigate)
+    }
 
-    SaneScaffoldSettingsPage(
-        headline = stringResource(id = R.string.settings),
-        onBackPressed = onBackPressed
-    ) {
-        group(list = vlh) { data, padding, shape ->
-            RouteNavigateListItemNew(data = data, padding = padding, shape = shape, navigate = navigateNew)
-        }
+    divider(id = R.string.misc_settings, key = "settings_divider_misc_settings")
 
-        divider(id = R.string.customization)
-
-        group(array = SettingsRouteData.customization) { data, padding, shape ->
+    group(size = SettingsRouteData.miscellaneous.size + 2) {
+        items(array = SettingsRouteData.miscellaneous) { data, padding, shape ->
             RouteNavigateListItem(data = data, padding = padding, shape = shape, navigate = navigate)
         }
 
-        divider(id = R.string.misc_settings)
+        item(key = SettingsRouteData.languageRoute.key) { padding, shape ->
+            val appLocale by currentLocale.collectAsStateWithLifecycle(
+                minActiveState = Lifecycle.State.RESUMED,
+                initialValue = null
+            )
+            val languageDialog = rememberLanguageDialog()
 
-        group(size = SettingsRouteData.miscellaneous.size + 2) {
-            items(array = SettingsRouteData.miscellaneous) { data, padding, shape ->
-                RouteNavigateListItem(data = data, padding = padding, shape = shape, navigate = navigate)
-            }
+            LanguageListItem(
+                shape = shape,
+                padding = padding,
+                appLocale = appLocale?.first,
+                isSystemLanguage = appLocale?.second == true,
+                onClick = languageDialog::open
+            )
+        }
 
-            item(key = SettingsRouteData.languageRoute.key) { padding, shape ->
-                val appLocale by viewModel.currentLocale.collectAsStateWithLifecycle(
-                    minActiveState = Lifecycle.State.RESUMED,
-                    initialValue = null
-                )
-                LanguageListItem(
-                    shape = shape,
-                    padding = padding,
-                    appLocale = appLocale?.first,
-                    isSystemLanguage = appLocale?.second == true,
-                    onClick = languageDialog::open
-                )
-            }
+        item(key = privacySettingsRoute) { padding, shape ->
+            RouteNavigateListItem(
+                data = SettingsRouteData.privacyRoute,
+                padding = padding,
+                shape = shape,
+                navigate = navigate
+            )
+        }
+    }
 
-            item(key = privacySettingsRoute) { padding, shape ->
+    divider(id = R.string.advanced, key = "settings_divider_advanced")
+
+    group(size = SettingsRouteData.advanced.size + if (devMode) 1 else 0) {
+        items(array = SettingsRouteData.advanced) { data, padding, shape ->
+            RouteNavigateListItemNew(
+                data = data,
+                padding = padding,
+                shape = shape,
+                navigate = navigateNew
+            )
+        }
+
+        if (devMode) {
+            item(key = SettingsRouteData.dev.route) { padding, shape ->
                 RouteNavigateListItem(
-                    data = SettingsRouteData.privacyRoute,
+                    data = SettingsRouteData.dev,
                     padding = padding,
                     shape = shape,
                     navigate = navigate
                 )
             }
         }
+    }
 
-        divider(id = R.string.advanced)
+    divider(id = R.string.about, key = "settings_divider_about")
 
-        group(size = SettingsRouteData.advanced.size + if (devMode) 1 else 0) {
-            items(array = SettingsRouteData.advanced) { data, padding, shape ->
-                RouteNavigateListItemNew(
-                    data = data,
-                    padding = padding,
-                    shape = shape,
-                    navigate = navigateNew
-                )
-            }
-
-            if (devMode) {
-                item(key = SettingsRouteData.dev.route) { padding, shape ->
-                    RouteNavigateListItem(
-                        data = SettingsRouteData.dev,
-                        padding = padding,
-                        shape = shape,
-                        navigate = navigate
-                    )
-                }
-            }
-        }
-
-        divider(id = R.string.about)
-
-        group(array = SettingsRouteData.about) { data, padding, shape ->
-            RouteNavigateListItem(data = data, padding = padding, shape = shape, navigate = navigate)
-        }
+    group(array = SettingsRouteData.about) { data, padding, shape ->
+        RouteNavigateListItem(data = data, padding = padding, shape = shape, navigate = navigate)
     }
 }
 

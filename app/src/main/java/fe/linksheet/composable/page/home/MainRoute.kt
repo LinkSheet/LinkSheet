@@ -60,9 +60,8 @@ fun MainRoute(
         initialValue = false
     )
 
-    val defaultBrowser by viewModel.defaultBrowser.collectAsStateWithLifecycle(
-        minActiveState = Lifecycle.State.RESUMED,
-        initialValue = true
+    val defaultBrowser by viewModel.defaultBrowser.collectRefreshableAsStateWithLifecycle(
+        minActiveState = Lifecycle.State.RESUMED
     )
 
     val activity = LocalActivity.current

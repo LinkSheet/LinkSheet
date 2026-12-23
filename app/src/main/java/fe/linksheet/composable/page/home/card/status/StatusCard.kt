@@ -110,7 +110,10 @@ private fun StatusCardButton(
 ) {
     Button(
         modifier = Modifier.testTagIfNotNull(testTag),
-        colors = ButtonDefaults.buttonColors(containerColor = buttonColor),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = buttonColor,
+            contentColor = contentColorFor(buttonColor)
+        ),
         onClick = onClick
     ) {
         Text(text = stringResource(id = id))

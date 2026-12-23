@@ -28,7 +28,10 @@ import fe.composekit.mozilla.components.support.base.log.logger.Logger
 import fe.composekit.preference.asFunction
 import fe.linksheet.R
 import fe.linksheet.activity.BottomSheetActivity
-import fe.linksheet.activity.bottomsheet.*
+import fe.linksheet.activity.bottomsheet.AppInteraction
+import fe.linksheet.activity.bottomsheet.ClickModifier
+import fe.linksheet.activity.bottomsheet.ClickType
+import fe.linksheet.activity.bottomsheet.TapConfig
 import fe.linksheet.extension.android.tryStartActivity
 import fe.linksheet.module.database.entity.AppSelectionHistory
 import fe.linksheet.module.database.entity.PreferredApp
@@ -279,7 +282,7 @@ class BottomSheetViewModel(
             return makeOpenAppIntent(
                 info = info,
                 intent = result,
-                referrer = activity.referrer,
+                referrer = referrer,
                 always = true,
                 privateBrowsingBrowser = (modifier as? ClickModifier.Private)?.browser,
                 persist = modifier !is ClickModifier.Private

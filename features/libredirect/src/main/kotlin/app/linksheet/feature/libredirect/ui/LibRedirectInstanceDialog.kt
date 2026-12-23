@@ -167,7 +167,7 @@ private fun InstanceTextField(
         supportingText = {
 //            Row {
                 Text(
-                    text = if (isError) "Not a valid uri!" else "",
+                    text = if (isError) stringResource(R.string.settings_libredirect__text_invalid_url) else "",
                     modifier = Modifier.clearAndSetSemantics {}
                 )
 //                Spacer(Modifier.weight(1f))

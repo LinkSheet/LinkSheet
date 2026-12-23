@@ -19,4 +19,17 @@
     <string name="shizuku_integration_no_permission_explainer">Klõpsa siin Shizuku õiguste seadistamiseks.</string>
     <string name="shizuku_integration_not_setup_explainer">Kuigi Shizuku pole LinkSheeti tööks otseselt vajalik, on ta siiski soovitatav. Paigaldamiseks klõpsa siia.</string>
     <string name="shizuku_integration">Shizuku lõiming</string>
+    <string name="settings_shizuku__title_running">Shizuku on töös</string>
+    <string name="settings_shizuku__text_running">Halduri avamiseks klõpsa</string>
+    <string name="settings_shizuku__title_enable_manager">Shizuku lõiming</string>
+    <string name="settings_shizuku__text_enable_manager">Halduri valimiseks klõpsa</string>
+    <string name="settings_shizuku__text_enable_manager_selected">Süsteemile lubatud funktsionaalsuste jaoks võta kasutusele %1$s</string>
+    <string name="settings_shizuku__title_select_manager">Vali Shizuku haldur</string>
+    <string name="settings_shizuku__title_signature_mismatch">Halduri allkiri on muutunud</string>
+    <string name="settings_shizuku__title_manager">Shizuku haldur</string>
+    <string name="settings_shizuku__text_signature_mismatch">Valitud haldur ei vasta enam usaldusväärsele sertifikaadile. Vali see uuesti, et usaldada praegust paigaldust.</string>
+    <string name="settings_shizuku__text_select_manager">Vali rakendus, mis tagab Shizuku toimimise. milleks võib olla ka Shizuku muu nimega variatsioon</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Rakenduse lingi kinnitamine</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Vajalik on uuesti kinnitamine</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Lähtesta kõigi rakenduste rakenduslingi kinnituse olek ja kinnita need seejärel uuesti. Sa ei saa selle kohta kinnitust.</string>
 </resources>

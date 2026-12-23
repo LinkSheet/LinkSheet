@@ -175,7 +175,7 @@
     <string name="settings_main_setup_success__text_linksheet_setup_success_info">LinkSheet は正しくセットアップされ、操作できる状態です</string>
     <string name="resolve_event__sorting_apps">アプリリストの並べ替え</string>
     <string name="follow_redirects_allow_darknets_explainer">ダークネットの次のリダイレクトを許可する (サポート対象: %s)</string>
-    <string name="donate_card_headline">LinkSheetをサポートするために寄付する</string>
+    <string name="donate_card_headline">LinkSheet を支援するために寄付する</string>
     <plurals name="settings_verified_link_handlers__text_app_host_info_verified">
         <item quantity="other">%d 確認済み</item>
     </plurals>
@@ -374,12 +374,12 @@
     <string name="download_started_toast_explainer">ダウンロードが開始されたらトーストを表示します</string>
     <string name="resolve_via_toast_explainer">URL が外部サービス経由で解決されたときにトーストを表示します</string>
     <string name="resolve_via_failed_toast">失敗を解決する</string>
-    <string name="onboarding_0_title">ようこそ \nLinkSheetへ</string>
+    <string name="onboarding_0_title">ようこそ\nLinkSheet へ</string>
     <string name="onboarding_0_subtitle">リンクを開くときに常にプロンプトを表示するように選択したり、デフォルトのブラウザを設定したり、その他多くの設定が可能です</string>
     <string name="onboarding_1_card_title">デフォルトのブラウザ</string>
     <string name="onboarding_1_button">デフォルトのブラウザとして設定</string>
     <string name="onboarding_1_card_explainer">LinkSheet はデフォルトのブラウザでないと機能しません。</string>
-    <string name="onboarding_2_request_shizuku_permission">許可をリクエストする</string>
+    <string name="onboarding_2_request_shizuku_permission">権限を要求</string>
     <string name="onboarding_2_skip_button">スキップ</string>
     <string name="onboarding_3_title">デフォルトのリンクハンドラーを無効にする</string>
     <string name="base_config">追加の構成</string>
@@ -551,4 +551,6 @@
     <string name="settings_privacy_incognito__toast_text_deleted">データを削除しました</string>
     <string name="settings_privacy_incognito_delete_dialog__title_delete_data">データを削除しますか？</string>
     <string name="settings_privacy_incognito_delete_dialog__subtitle_delete_data">この操作は元に戻せません！</string>
+    <string name="onboarding_2_enable_shizuku">Shizuku を有効にする</string>
+    <string name="onboarding_2_select_manager">Shizuku マネージャーを選択</string>
 </resources>

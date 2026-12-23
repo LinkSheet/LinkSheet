@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import fe.linksheet.composable.util.DashedBorderBox
+import app.linksheet.compose.util.DashedBorderBox
 import fe.linksheet.module.language.DisplayLocaleItem
 import fe.linksheet.module.language.LocaleItem
 import fe.linksheet.module.viewmodel.LanguageSettingsViewModel

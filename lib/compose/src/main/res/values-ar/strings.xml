@@ -13,4 +13,6 @@
     <string name="generic__button_text_cancel">إلغاء</string>
     <string name="generic__button_text_confirm">تاكيد</string>
     <string name="generic__button_text_delete">حذف</string>
+    <string name="generic__text_edit">تحرير</string>
+    <string name="generic__button_text_save">احفظ</string>
 </resources>

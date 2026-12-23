@@ -1,11 +1,13 @@
 package fe.linksheet.activity
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import fe.composekit.mozilla.components.support.base.log.logger.Logger
 import fe.composekit.core.getEnumExtra
+import fe.composekit.core.putEnumExtra
 import fe.composekit.intent.buildIntent
+import fe.composekit.mozilla.components.support.base.log.logger.Logger
 import fe.linksheet.TextValidator
 import fe.linksheet.Validator
 import fe.linksheet.WebUriTextValidator
@@ -22,15 +24,25 @@ class TextEditorActivity : BaseComponentActivity(), KoinComponent {
         const val EXTRA_TEXT = "EXTRA_TEXT"
         const val EXTRA_VALIDATOR = "EXTRA_VALIDATOR"
         const val EXTRA_SOURCE = "EXTRA_SOURCE"
+
+        context(context: Context)
+        fun buildIntent(initialText: String? = null, source: ExtraSource, validator: Validator): Intent {
+            return buildIntent(context, TextEditorActivity::class) {
+                putExtra(EXTRA_TEXT, initialText)
+                putEnumExtra(EXTRA_SOURCE, source)
+                putEnumExtra(EXTRA_VALIDATOR, validator)
+            }
+        }
     }
 
     enum class ExtraSource {
-        ClipboardCard
+        ClipboardCard, BottomSheet
     }
 
     private fun Intent.getSource(default: ExtraSource): TextSource {
         return when (getEnumExtra<ExtraSource>(EXTRA_SOURCE) ?: default) {
             ExtraSource.ClipboardCard -> TextSource.ClipboardCard
+            ExtraSource.BottomSheet -> TextSource.BottomSheet
         }
     }
 
@@ -56,7 +68,7 @@ class TextEditorActivity : BaseComponentActivity(), KoinComponent {
                     initialText = initialText,
                     onDone = { text ->
                         val data = buildIntent { putExtra(EXTRA_TEXT, text) }
-                        logger.info("onDone: $text, $data")
+                        logger.debug("onDone: $text, $data")
 
                         setResult(RESULT_OK, data)
                         finish()

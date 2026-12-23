@@ -8,12 +8,11 @@ import fe.mimetype.KnownMimeTypes
 import fe.std.result.isFailure
 import fe.std.result.tryCatch
 import fe.std.uri.StdUrl
-import io.ktor.client.HttpClient
-import io.ktor.client.request.get
-import io.ktor.client.statement.HttpResponse
-import io.ktor.client.statement.request
-import io.ktor.http.contentType
-import io.ktor.http.isSuccess
+import io.ktor.client.*
+import io.ktor.client.plugins.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import io.ktor.http.*
 
 
 sealed interface DownloadCheckResult {
@@ -33,7 +32,7 @@ class Downloader(
 ) {
     fun checkIsNonHtmlFileEnding(url: StdUrl): DownloadCheckResult {
         val lastSegment = url.pathSegments.lastOrNull() ?: return DownloadCheckResult.MimeTypeDetectionFailed
-        val (fileNameOnly, extension) = getFileNameAndExtension(lastSegment)
+        val [fileNameOnly, extension] = getFileNameAndExtension(lastSegment)
         if (extension == null) return DownloadCheckResult.MimeTypeDetectionFailed
 
         val mimeType = KnownMimeTypes.getMimeTypeForExtensionOrNull(extension)
@@ -42,8 +41,14 @@ class Downloader(
         return Downloadable("$fileNameOnly.$extension")
     }
 
-    suspend fun isNonHtmlContentUri(url: StdUrl): DownloadCheckResult {
-        val result = tryCatch { client.get(urlString = url.toString()) }
+    suspend fun isNonHtmlContentUri(url: StdUrl, requestTimeout: Int): DownloadCheckResult {
+        val result = tryCatch {
+            client.get(urlString = url.toString()) {
+                timeout {
+                    requestTimeoutMillis = (requestTimeout * 1000L).takeIf { it > 0L } ?: HttpTimeoutConfig.INFINITE_TIMEOUT_MS
+                }
+            }
+        }
 
         if (result.isFailure()) return DownloadCheckResult.NonDownloadable
         val value = result.value
@@ -75,7 +80,7 @@ class Downloader(
         }
 
         val lastSegment = request.url.segments.lastOrNull() ?: return null
-        val (fileNameOnly, segmentExtension) = getFileNameAndExtension(lastSegment)
+        val [fileNameOnly, segmentExtension] = getFileNameAndExtension(lastSegment)
         if (segmentExtension != null) {
             if (contentTypeExtension != null && contentTypeExtension != segmentExtension) {
                 return Downloadable("$fileNameOnly.$contentTypeExtension")

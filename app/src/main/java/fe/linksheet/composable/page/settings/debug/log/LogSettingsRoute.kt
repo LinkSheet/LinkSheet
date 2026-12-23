@@ -11,9 +11,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import app.linksheet.compose.extension.collectOnIO
+import app.linksheet.compose.extension.listHelper
+import app.linksheet.compose.page.SaneScaffoldSettingsPage
+import app.linksheet.compose.util.listState
 import fe.android.compose.content.OptionalContent
-import fe.android.compose.dialog.helper.confirm.ConfirmActionDialog
-import fe.android.compose.dialog.helper.confirm.rememberConfirmActionDialog
+import fe.android.compose.dialog.helper.input.InputResultDialog
+import fe.android.compose.dialog.helper.input.rememberInputResultDialogState
 import fe.android.compose.feedback.FeedbackType
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.feedback.wrap
@@ -25,14 +29,10 @@ import fe.composekit.component.CommonDefaults
 import fe.composekit.component.list.column.shape.ClickableShapeListItem
 import fe.composekit.component.shape.CustomShapeDefaults
 import fe.composekit.route.Route
-import fe.std.javatime.time.localizedString
-import fe.linksheet.navigation.LogTextViewerRoute
 import fe.linksheet.R
-import app.linksheet.compose.page.SaneScaffoldSettingsPage
-import app.linksheet.compose.extension.listHelper
-import app.linksheet.compose.util.listState
-import app.linksheet.compose.extension.collectOnIO
 import fe.linksheet.module.viewmodel.LogSettingsViewModel
+import fe.linksheet.navigation.LogTextViewerRoute
+import fe.std.javatime.time.localizedString
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -52,16 +52,18 @@ fun LogSettingsRoute(
         viewModel.logPersistService.startupTime.localizedString()
     }
 
-    val confirmDeleteDialog = rememberConfirmActionDialog<String>()
+    val confirmDeleteDialog = rememberInputResultDialogState<String, String>()
 
-    ConfirmActionDialog(
+    InputResultDialog(
         state = confirmDeleteDialog,
-        onConfirm = { sessionId -> viewModel.deleteFileAsync(sessionId) },
-        onDismiss = { _ -> }
-    ) { _ ->
+        onClose = { sessionId -> viewModel.deleteFileAsync(sessionId) },
+        onDismiss = { }
+    ) { sessionId ->
         DeleteLogDialog(
             dismiss = interaction.wrap(FeedbackType.Decline, confirmDeleteDialog::dismiss),
-            confirm = interaction.wrap(FeedbackType.Confirm, confirmDeleteDialog::confirm),
+            confirm = interaction.wrap(FeedbackType.Confirm) {
+                confirmDeleteDialog.close(sessionId)
+            },
         )
     }
 

@@ -54,7 +54,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import java.io.File
-import java.util.Locale
+import java.util.*
 
 class BottomSheetViewModel(
     val context: Application,
@@ -258,6 +258,7 @@ class BottomSheetViewModel(
         isExpanded: Boolean,
         requestExpand: () -> Unit,
         result: Intent,
+        referrer: Uri?,
         info: ActivityAppInfo,
         type: ClickType,
         modifier: ClickModifier,
@@ -267,7 +268,7 @@ class BottomSheetViewModel(
             return makeOpenAppIntent(
                 info = info,
                 intent = result,
-                referrer = activity.referrer,
+                referrer = referrer,
                 always = modifier is ClickModifier.Always,
                 privateBrowsingBrowser = (modifier as? ClickModifier.Private)?.browser,
                 persist = modifier !is ClickModifier.Private
@@ -310,25 +311,26 @@ class BottomSheetViewModel(
         requestExpand: () -> Unit
     ): LaunchIntent? {
         val info = interaction.info ?: return null
-        if (interaction is AppClickInteraction) {
+        if (interaction is AppInteraction.Click) {
             return handleClick(
                 activity = activity,
                 index = interaction.index,
                 isExpanded = expanded,
                 requestExpand = requestExpand,
                 result = state.result.intent,
+                referrer = state.result.referrer,
                 info = info,
                 type = interaction.type,
                 modifier = interaction.modifier
             )
         }
 
-        if (interaction is ChoiceButtonInteraction || interaction is PreferredAppChoiceButtonInteraction) {
+        if (interaction is AppInteraction.ChoiceButton || interaction is AppInteraction.PreferredAppChoiceButton) {
             val modifier = interaction.modifier
             return makeOpenAppIntent(
                 info = info,
                 intent = state.result.intent,
-                referrer = activity.referrer,
+                referrer = state.result.referrer,
                 always = modifier is ClickModifier.Always,
                 privateBrowsingBrowser = (modifier as? ClickModifier.Private)?.browser,
                 persist = modifier !is ClickModifier.Private

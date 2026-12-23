@@ -86,12 +86,13 @@ internal class DownloaderTest : BaseUnitTest {
     fun testIsNonHtmlContentUri() = runTest {
         val downloadable = downloader.isNonHtmlContentUri(
             "https://pbs.twimg.com/media/FyWt0wvWAAAxgYk?format=jpg&name=medium".toStdUrlOrThrow(),
+            10000,
         )
 
         assertIs<DownloadCheckResult.Downloadable>(downloadable)
         assertEquals("FyWt0wvWAAAxgYk.jpg", downloadable.fileName)
 
-        val nonDownloadable = downloader.isNonHtmlContentUri("https://github.com".toStdUrlOrThrow())
+        val nonDownloadable = downloader.isNonHtmlContentUri("https://github.com".toStdUrlOrThrow(), 1000)
         assertIs<DownloadCheckResult.NonDownloadable>(nonDownloadable)
     }
 
@@ -99,6 +100,7 @@ internal class DownloaderTest : BaseUnitTest {
     fun `test content disposition header handling`() = runTest {
         val downloadable = downloader.isNonHtmlContentUri(
             "https://pbs.twimg.com/media/${CONTENT_DISPOSITION_TEST_TOKEN}?format=jpg&name=medium".toStdUrlOrThrow(),
+            1000,
         )
 
         assertIs<DownloadCheckResult.Downloadable>(downloadable)

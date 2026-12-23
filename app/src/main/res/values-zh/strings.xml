@@ -421,14 +421,14 @@
     <string name="telemetry_configure_title">分析</string>
     <string name="telemetry_configure_type">分析类型</string>
     <string name="generic__button_text_done">完成</string>
-    <string name="generic__text_edit">编辑</string>
+
     <string name="github_workflow_run_id"><b>工作流 ID：</b> <font face="monospace">%s</font></string>
     <string name="version_name"><b>版本：</b> <font face="monospace">%s</font></string>
     <string name="flavor"><b>特性：</b> <font face="monospace">%s</font></string>
     <plurals name="settings_verified_link_handlers__text_app_host_info_selected">
         <item quantity="other">已启用 %d</item>
     </plurals>
-    <string name="home__clipboard_card_source">来自剪贴板</string>
+    <string name="text_editor__text_source_clipboard">来自剪贴板</string>
     <plurals name="settings_verified_link_handlers__text_app_host_info_none">
         <item quantity="other">已禁用 %d</item>
     </plurals>
@@ -439,7 +439,6 @@
     <string name="settings__hint_search">搜索</string>
     <string name="generic__button_text_share">分享</string>
     <string name="settings_main_miui_compat__text_request_failed">申请权限失败！</string>
-    <string name="generic__button_text_save">保存</string>
     <string name="generic__button_text_close">关闭</string>
     <string name="generic__button_learn_more">了解更多</string>
     <string name="settings_main_experiment_news__title_experiment_state_updated">行为更改</string>

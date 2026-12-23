@@ -40,7 +40,6 @@ import app.linksheet.testing.fake.PackageInfoFakes
 import app.linksheet.testing.fake.toActivityAppInfo
 import fe.kotlin.extension.iterable.getOrFirstOrNull
 import fe.linksheet.R
-import fe.linksheet.activity.bottomsheet.AppClickInteraction
 import fe.linksheet.activity.bottomsheet.AppInteraction
 import fe.linksheet.activity.bottomsheet.ClickModifier
 import fe.linksheet.activity.bottomsheet.ClickType
@@ -108,7 +107,7 @@ fun AppContentGrid(
                     appInfo = info,
                     selected = if (!hasPreferredApp) index == appListSelectedIdx else null,
                     onClick = { type, modifier ->
-                        dispatch(AppClickInteraction(info, modifier, index, type))
+                        dispatch(AppInteraction.Click(info, modifier, index, type))
                     },
                     privateBrowser = privateBrowsingBrowser,
                     showPackage = showPackage,

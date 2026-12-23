@@ -11,11 +11,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -24,7 +20,6 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.SpanStyle
 import app.linksheet.compose.debug.DebugPreferenceProvider
 import app.linksheet.compose.debug.LocalUiDebug
-import app.linksheet.compose.theme.LightColors
 import app.linksheet.compose.theme.LocalSuccessColors
 import app.linksheet.compose.theme.NewTypography
 import app.linksheet.compose.theme.rememberSuccessColors
@@ -141,18 +136,6 @@ fun BoxAppHost(
         Box(
             modifier = modifier.semantics { testTagsAsResourceId = true },
             contentAlignment = contentAlignment,
-            content = content
-        )
-    }
-}
-
-@Composable
-fun PreviewTheme(content: @Composable () -> Unit) {
-    val successColors = rememberSuccessColors(LightColors.primary, darkTheme = false)
-    CompositionLocalProvider(LocalSuccessColors provides successColors) {
-        MaterialTheme(
-            colorScheme = LightColors,
-            typography = NewTypography,
             content = content
         )
     }

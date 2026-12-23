@@ -2,7 +2,6 @@ package fe.linksheet.activity.bottomsheet
 
 import android.content.Intent
 import android.net.Uri
-import androidx.activity.result.ActivityResultLauncher
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,7 +41,6 @@ import fe.linksheet.module.resolver.util.AppSorter
 import fe.linksheet.module.viewmodel.BottomSheetState
 import fe.linksheet.module.viewmodel.PrivateBrowsingInfoState
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 
 @Composable
@@ -109,7 +107,7 @@ fun BottomSheetApps(
                     hideBottomSheetChoiceButtons = hideBottomSheetChoiceButtons,
                     onClick = { _, modifier ->
                         controller.dispatch(
-                            PreferredAppChoiceButtonInteraction(
+                            AppInteraction.PreferredAppChoiceButton(
                                 state.result.filteredItem,
                                 modifier,
                                 state.result.intent
@@ -160,8 +158,6 @@ fun BottomSheetApps(
 }
 
 object BottomSheetStateControllerStub : BottomSheetStateController {
-    override val editorLauncher: ActivityResultLauncher<Intent>
-        get() = TODO("Not yet implemented")
     override val dispatch: (BottomSheetInteraction) -> Unit = {}
 }
 
@@ -279,7 +275,6 @@ private fun BottomSheetAppsPreview_Grid(
     BottomSheetAppsBasePreview(state = state, gridLayout = true)
 }
 
-@OptIn(ExperimentalTime::class)
 @Composable
 private fun BottomSheetAppsBasePreview(state: PreviewState, gridLayout: Boolean) {
     val appSorter = AppSorter(
@@ -288,7 +283,7 @@ private fun BottomSheetAppsBasePreview(state: PreviewState, gridLayout: Boolean)
         clock = Clock.System
     )
 
-    val (sorted, filtered) = appSorter.sort(
+    val [sorted, filtered] = appSorter.sort(
         appList = state.filteredBrowserList,
         lastChosen = state.lastChosen,
         historyMap = emptyMap(),

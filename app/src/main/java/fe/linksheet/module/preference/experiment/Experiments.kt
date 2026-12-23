@@ -36,6 +36,7 @@ object Experiments : PreferenceDefinition(
     val scenario = boolean(key = "experiment_scenario")
     val libRedirectCustomInstances = boolean(key = "libredirect_custom_instances", default = true)
     val parseTextUrlsToHttps = boolean(key = "experiment_intent_parse_urls_https_default", default = true)
+    val extractUrlFromClipboard = boolean(key = "experiment_extract_url_from_clipboard", default = false)
     val clearUrlsSkipUnchanged = boolean(key = "experiment_clear_urls_skip_unchanged", default = true)
 
     val experiments = listOf(
@@ -73,6 +74,10 @@ object Experiments : PreferenceDefinition(
             experiment(
                 "Parse URLs in text to https by default instead of http",
                 parseTextUrlsToHttps
+            ),
+            experiment(
+                "Extract URL from clipboard content instead of requiring clipboard content to be an URL",
+                extractUrlFromClipboard
             )
         ),
         group(

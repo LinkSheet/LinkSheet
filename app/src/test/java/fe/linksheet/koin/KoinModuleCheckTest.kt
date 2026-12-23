@@ -1,6 +1,7 @@
 package fe.linksheet.koin
 
 import android.app.Application
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
@@ -45,13 +46,13 @@ import app.linksheet.feature.profile.service.ProfileService
 import app.linksheet.feature.remoteconfig.core.RemoteConfigClient
 import app.linksheet.feature.remoteconfig.preference.RemoteConfigPreferences
 import app.linksheet.feature.remoteconfig.service.RemoteConfigService
-import app.linksheet.feature.shizuku.preference.ShizukuPreferences
 import app.linksheet.feature.shizuku.core.ShizukuPackageManager
+import app.linksheet.feature.shizuku.preference.ShizukuPreferences
 import app.linksheet.feature.shizuku.service.ShizukuManagementService
 import app.linksheet.feature.shizuku.service.UserServiceConfig
 import app.linksheet.feature.shizuku.service.WrappedShizuku
-import app.linksheet.feature.shizuku.usecase.ShizukuManagerUseCase
 import app.linksheet.feature.shizuku.usecase.ShizukuManagerIdentityUseCase
+import app.linksheet.feature.shizuku.usecase.ShizukuManagerUseCase
 import app.linksheet.feature.shizuku.usecase.ShizukuStatusUseCase
 import app.linksheet.feature.shizuku.viewmodel.ShizukuManagerViewModel
 import app.linksheet.feature.shizuku.viewmodel.ShizukuSettingsViewModel
@@ -111,9 +112,11 @@ import fe.linksheet.module.versiontracker.VersionTracker
 import fe.linksheet.module.viewmodel.*
 import fe.linksheet.module.viewmodel.util.LogViewCommon
 import fe.linksheet.testlib.core.BaseUnitTest
+import fe.linksheet.usecase.ClipboardUseCase
 import io.ktor.client.*
 import io.ktor.client.engine.*
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.json.Json
@@ -388,7 +391,8 @@ internal class KoinModuleCheckTest : BaseUnitTest {
         definition<ExportImportUseCase>(PreferenceRepository::class, Json::class, Toml::class),
         definition<RemoteConfigClient>(HttpClient::class),
         definition<RemoteConfigService>(WorkManager::class, StateFlow::class),
-        definition<GithubClient>(HttpClient::class)
+        definition<GithubClient>(HttpClient::class),
+        definition<ClipboardUseCase>(ClipboardManager::class, CoroutineScope::class)
     )
 
     @Test

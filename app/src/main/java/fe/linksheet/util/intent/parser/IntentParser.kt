@@ -8,12 +8,7 @@ import androidx.core.net.toUri
 import app.linksheet.mozilla.components.support.utils.SafeIntent
 import app.linksheet.mozilla.components.support.utils.WebURLFinder
 import fe.linksheet.web.UriUtil
-import fe.std.result.IResult
-import fe.std.result.isSuccess
-import fe.std.result.mapFailure
-import fe.std.result.success
-import fe.std.result.tryCatch
-import fe.std.result.unaryPlus
+import fe.std.result.*
 
 
 open class IntentParser internal constructor(
@@ -106,7 +101,7 @@ open class IntentParser internal constructor(
     internal fun parseText(text: String, parseTextUrlsToHttps: Boolean): IResult<Uri> {
         var url = WebURLFinder(text).bestWebURL() ?: return +NoUriFoundRecoverableException(text)
 
-        if (!url.contains(":")) {
+        if (!url.contains("://")) {
             // This URL does not have a scheme, default to http://
             url = if (parseTextUrlsToHttps) {
                 "https://$url"

@@ -36,6 +36,8 @@ subprojects {
         // during environment setup with "Failed to interact with raw FileDescriptor internals" unless
         // the test JVM explicitly opens it up. See issue #113 and robolectric/robolectric#11434.
         tasks.withType<Test>().configureEach {
+            systemProperty("robolectric.logging", "stdout")
+            systemProperty("logging.test-mode", "true")
             jvmArgs(
                 "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
                 "--add-opens=java.base/java.io=ALL-UNNAMED",

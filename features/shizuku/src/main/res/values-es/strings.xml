@@ -19,4 +19,7 @@
     <string name="settings_shizuku__divider_settings">Ajustes</string>
     <string name="settings_shizuku__title_auto_disable_link_handling">Desactivar automáticamente la gestión de enlaces</string>
     <string name="settings_shizuku__text_auto_disable_link_handling">Desactivar automáticamente la gestión de enlaces para las aplicaciones recién instaladas.</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Toque aquí para restablecer el estado de verificación del enlace de aplicaciones de todas las aplicaciones y luego espere unos minutos mientras Android las vuelve a verificar. No recibirás una confirmación. Requiere Shizuku.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Restablecer el estado de verificación del enlace de la aplicación</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Solicitada una nueva verificación</string>
 </resources>

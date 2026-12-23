@@ -19,4 +19,7 @@
     <string name="shizuku_integration_no_permission_explainer">Kliknij tutaj, aby poprosić Shizuku o uprawnienie.</string>
     <string name="shizuku_integration_not_setup_explainer">Shizuku nie jest niezbędny do działania LinkSheet, ale jest zalecany. Kliknij tutaj, aby zainstalować.</string>
     <string name="shizuku_integration">Integracja Shizuku</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Naciśnij tutaj, aby zresetować status weryfikacji linków aplikacji we wszystkich aplikacjach, a następnie poczekaj kilka minut, podczas gdy Android ponownie je weryfikuje. Nie otrzymasz potwierdzenia. Wymaga Shizuku.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Zresetuj status weryfikacji linków aplikacji</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Żądanie ponownej weryfikacji</string>
 </resources>

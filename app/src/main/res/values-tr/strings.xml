@@ -326,9 +326,6 @@
     <string name="resolve_activity_failure">Aktivite çözümlenemedi!</string>
     <string name="link_handle_failed_text">LinkSheet, bu bağlantı hatalı göründüğü için bu bağlantıyı işleyemiyor. Aşağıdan düzenleyip tekrar deneyebilirsiniz. Alternatif olarak web\'de arama yapabilirsiniz.</string>
     <string name="customization">Özelleştirme</string>
-    <string name="settings_shizuku__text_reset_app_link_verification">Bütün uygulamaların bağlantı onaylama durumunu sıfırlamak için buraya dokunun, sonra Android\'in yeniden onaylaması için birkaç dakika bekleyin. Bir onay almayacaksınız. Shizuku gerektirir.</string>
-    <string name="settings_shizuku__title_reset_app_link_verification">Uygulama bağlantı onaylama durumunu sıfırla</string>
-    <string name="settings_shizuku__toast_reset_app_link_verification">Yeniden onaylama istendi</string>
     <string name="build_info">Derleme bilgisi</string>
     <string name="verified_link_handlers">Onaylanmış bağlantı işleyiciler</string>
     <string name="verified_link_handlers_subtitle">Uygulamaların domain onay durumunu yönetin</string>

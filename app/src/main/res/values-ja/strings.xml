@@ -141,8 +141,6 @@
     <string name="link_handle_failed_text_field_label">クエリ</string>
     <string name="resolve_activity_failure">アクティビティを解決できませんでした！</string>
     <string name="customization">カスタマイズ</string>
-    <string name="settings_shizuku__text_reset_app_link_verification">ここをタップしてすべてのアプリのアプリリンク検証ステータスをリセットし、Android が再確認するまで数分間お待ちください。確認は届きません。Shizuku が必要です。</string>
-    <string name="settings_shizuku__toast_reset_app_link_verification">再確認を要求</string>
     <string name="switch_profile_explainer">下のシートに、タップしたリンクを（仕事用）プロファイルで開くためのボタンを表示します。 LinkSheetが両方のプロファイルにインストールされ、設定 -&gt; 特別なアプリへのアクセス -&gt; 仕事とプライベートのアプリの接続を介して手動でリンクされている必要があります</string>
     <string name="settings_app_config_rules__text_custom_rules">カスタムルール</string>
     <string name="settings_app_config_rules__subtitle_default_rule">このルールは他のルールが一致しない場合に使用されます</string>
@@ -211,7 +209,6 @@
     <string name="open_link_with_subtitle_2">LinkSheet は当初 OpenLinkWith をベースにしていました</string>
     <string name="ignore_libredirect">LibRedirect を無視</string>
     <string name="onboarding_2_shizuku_enabled">次</string>
-    <string name="settings_shizuku__title_reset_app_link_verification">「確認済みのリンク」設定をリセット</string>
     <string name="settings_app_config__button_add_item">アイテムを追加</string>
     <string name="export_log_dialog__subtitle_include_fingerprint">推奨</string>
     <string name="disable_in_selected_explainer">選択したアプリでアプリ内ブラウザを無効にします</string>

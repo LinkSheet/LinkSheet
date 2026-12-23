@@ -318,9 +318,6 @@
     <string name="retry">Tentar de novo</string>
     <string name="something_went_wrong">Algo deu errado, por favor tente de novo.</string>
     <string name="resolve_activity_failure">Erro ao resolver atividade!</string>
-    <string name="settings_shizuku__title_reset_app_link_verification">Reiniciar estado de verificação de ligações da app</string>
-    <string name="settings_shizuku__text_reset_app_link_verification">Clique aqui para reiniciar o estado de verificação de ligações de todas apps, depois espere alguns minutos enquanto o Android os verifica de novo. Não receberá confirmação. Requer Shizuku.</string>
-    <string name="settings_shizuku__toast_reset_app_link_verification">Solicitada nova verificação</string>
     <string name="customization">Personalização</string>
     <string name="build_info">Informação de compilação</string>
     <string name="verified_link_handlers_subtitle">Controlar o estado de verificação de domínio da app</string>

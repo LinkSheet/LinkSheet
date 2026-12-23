@@ -19,4 +19,7 @@
     <string name="settings_shizuku__divider_settings">Configurações</string>
     <string name="settings_shizuku__title_auto_disable_link_handling">Desativar automaticamente o manuseio de links</string>
     <string name="settings_shizuku__text_auto_disable_link_handling">Desativa automaticamente o manuseio de links por apps novos.</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Clique aqui para reiniciar o estado de verificação de links de todos apps, então espere alguns minutos enquanto o Android os verifica de novo. Você não receberá confirmação. Requer Shizuku.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Reiniciar estado de verificação de links do app</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Solicitada nova verificação</string>
 </resources>

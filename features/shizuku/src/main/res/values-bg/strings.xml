@@ -5,4 +5,7 @@
     <string name="shizuku_integration_no_permission_explainer">За да поискате разрешение за Shizuku докоснете.</string>
     <string name="shizuku_integration_not_setup_explainer">Въпреки че не е строго необходимо за работата на LinkSheet, препоръчваме използването на Shizuku. За да го инсталирате, докоснете.</string>
     <string name="shizuku_integration">Интеграция с Shizuku</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Нулиране на състоянието на проверените препратки на всички приложения. Изчакайте няколко минути докато Андроид ги провери отново. Няма да получите потвърждение. Изисква Shuzuku.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Нулиране на проверените препратки</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Заявена повторна проверка</string>
 </resources>

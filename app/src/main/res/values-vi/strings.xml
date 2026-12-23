@@ -258,7 +258,6 @@
     <string name="tap_customization_dialog_title">Cấu hình %s</string>
     <string name="donate">Quyên tặng</string>
     <string name="permission_required_explainer">Một số tùy chọn đã nhập yêu cầu các quyền hiện không được cấp cho LinkSheet. Nhấn vào bên dưới để yêu cầu chúng.</string>
-    <string name="settings_shizuku__text_reset_app_link_verification">Nhấn vào đây để đặt lại trạng thái xác minh liên kết ứng dụng của tất cả các ứng dụng, sau đó đợi vài phút trong khi Android xác minh lại chúng. Bạn sẽ không nhận được xác nhận. Yêu cầu Shizuku.</string>
     <string name="resolve_embeds_explainer">Giải quyết các bản sao nhúng như fxtwitter.com vào máy chủ thực sự</string>
     <string name="experiments_explainer_3">Các thử nghiệm đang được phát triển tích cực và có thể không hoạt động chính xác hoặc hoàn toàn không hoạt động. Vui lòng không báo cáo lỗi trên Github. Nếu bạn muốn cung cấp phản hồi, hãy làm như vậy trên Discord.</string>
     <string name="donate_card_headline">Quyên tặng để hỗ trợ LinkSheet</string>
@@ -292,8 +291,6 @@
     <string name="clear_urls_version">Quy tắc ClearURLs</string>
     <string name="launch_onboarding_new">Ra mắt chương trình giới thiệu mới</string>
     <string name="launch_onboarding__now_explainer">Kiểm tra quy trình giới thiệu mới</string>
-    <string name="settings_shizuku__title_reset_app_link_verification">Đặt lại trạng thái xác minh liên kết ứng dụng</string>
-    <string name="settings_shizuku__toast_reset_app_link_verification">Đã yêu cầu xác minh lại</string>
     <string name="link_handle_failed">Đã xảy ra lỗi</string>
     <string name="link_handle_failed_text">LinkSheet không thể xử lý liên kết này vì nó có vẻ không đúng định dạng. Bạn có thể chỉnh sửa nó bên dưới, sau đó thử lại. Ngoài ra, bạn có thể tìm kiếm trên web.</string>
     <string name="link_handle_failed_text_field_label">Truy vấn</string>

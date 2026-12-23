@@ -19,4 +19,7 @@
     <string name="settings_shizuku__divider_settings">设置</string>
     <string name="settings_shizuku__title_auto_disable_link_handling">自动禁用链接处理</string>
     <string name="settings_shizuku__text_auto_disable_link_handling">自动禁用新安装应用的链接处理功能。</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">点击重置所有应用的链接验证状态，然后等几分钟让 Android 重新验证它们。不会显示确认信息。需要 Shizuku。</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">重置应用链接验证状态</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">已请求重新验证</string>
 </resources>

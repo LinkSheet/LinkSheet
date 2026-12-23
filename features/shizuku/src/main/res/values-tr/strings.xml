@@ -19,4 +19,7 @@
     <string name="settings_shizuku__divider_settings">Ayarlar</string>
     <string name="settings_shizuku__title_auto_disable_link_handling">Bağlantı işlemeyi otomatik devre dışı bırak</string>
     <string name="settings_shizuku__text_auto_disable_link_handling">Yeni yüklenen uygulamalar için bağlantı işlemeyi otomatik olarak devre dışı bırak.</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Bütün uygulamaların bağlantı onaylama durumunu sıfırlamak için buraya dokunun, sonra Android\'in yeniden onaylaması için birkaç dakika bekleyin. Bir onay almayacaksınız. Shizuku gerektirir.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Uygulama bağlantı onaylama durumunu sıfırla</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Yeniden onaylama istendi</string>
 </resources>

@@ -29,7 +29,7 @@
     <string name="settings_shizuku__title_signature_mismatch">マネージャーの署名が変更されました</string>
     <string name="settings_shizuku__text_signature_mismatch">選択したマネージャーの署名が、信頼済みの証明書と一致しなくなりました。現在インストールされているアプリを信頼するには、再度選択してください。</string>
     <string name="settings_shizuku__title_manager">Shizuku マネージャー</string>
-    <string name="settings_shizuku__title_reset_app_link_verification">アプリリンクの検証</string>
-    <string name="settings_shizuku__text_reset_app_link_verification">すべてのアプリのアプリリンクの検証状態をリセットし、再検証します。確認通知は表示されません。</string>
-    <string name="settings_shizuku__toast_reset_app_link_verification">再検証をリクエストしました</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">「確認済みのリンク」設定をリセット</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">ここをタップしてすべてのアプリのアプリリンク検証ステータスをリセットし、Android が再確認するまで数分間お待ちください。確認は届きません。Shizuku が必要です。</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">再確認を要求</string>
 </resources>

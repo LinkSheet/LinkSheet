@@ -7,4 +7,18 @@
     <string name="settings_scenario__title_new_scenario_dialog">新しいシナリオ</string>
     <string name="settings_scenario__text_placeholder_instance">シナリオ名</string>
     <string name="settings_scenario__divider_rules">ルール</string>
+    <string name="settings_scenario__title_add_block">ブロックを追加</string>
+    <string name="settings_scenario__divider_blocks">ブロック</string>
+    <string name="settings_scenario__block_add_condition">条件を追加</string>
+    <string name="settings_scenario__block_add_body">処理ブロックを追加</string>
+    <string name="settings_scenario__block_select_result">結果ブロックを選択</string>
+    <string name="settings_scenario__block_if">条件分岐ブロック</string>
+    <string name="settings_scenario__block_result">結果ブロック</string>
+    <string name="settings_scenario__block_set_state">状態設定ブロック</string>
+    <string name="settings_scenario__block_if_description">条件が満たされた場合にブロックを実行します</string>
+    <string name="settings_scenario__block_result_description">URL やインテントなどの結果を生成します</string>
+    <string name="settings_scenario__block_set_state_description">現在のリンクのフラグやアプリのロールを更新します</string>
+    <string name="settings_scenario__title_new_rule">新しいルール</string>
+    <string name="settings_scenario__label_rule_name">ルール名</string>
+    <string name="settings_scenario__error_create_rule">ルールを作成できませんでした</string>
 </resources>

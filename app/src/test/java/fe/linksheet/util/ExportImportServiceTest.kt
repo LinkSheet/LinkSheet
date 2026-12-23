@@ -3,7 +3,6 @@ package fe.linksheet.util
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.linksheet.api.SensitivePreference
-import fe.linksheet.module.preference.app.AppPreferences
 import fe.linksheet.module.preference.app.DefaultAppPreferenceRepository
 import fe.linksheet.testlib.core.BaseUnitTest
 import org.junit.runner.RunWith
@@ -23,7 +22,7 @@ internal class ExportImportServiceTest : BaseUnitTest {
     @OptIn(SensitivePreference::class)
     @org.junit.Test
     fun test() {
-        val set = AppPreferences.sensitivePreferences
+//        val set = AppPreferences.sensitivePreferences
 //        val preferences = repository.exportPreferences(set)
 //        println(preferences)
 //        println(Toml.encodeToString(preferences))

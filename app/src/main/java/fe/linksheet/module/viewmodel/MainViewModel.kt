@@ -68,7 +68,7 @@ class MainViewModel(
 
     val shizukuEnabled = experimentRepository.asViewModelState(Experiments.newShizuku)
     val newDefaultsDismissed =
-        appStateRepository.asViewModelState(AppStatePreferences.newDefaults_2025_12_15_InfoDismissed)
+        appStateRepository.asViewModelState(AppStatePreferences.newDefaults_2026_12_21_InfoDismissed)
 
     @OptIn(SensitivePreference::class)
     val telemetryLevel = preferenceRepository.asViewModelState(AppPreferences.analytics.telemetryLevel)

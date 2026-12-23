@@ -14,4 +14,5 @@
     <string name="enable_libredirect_explainer">Redirect links to privacy friendly frontends using experimental <annotation url-id="libredirect-github">LibRedirect</annotation> integration</string>
     <string name="settings_libredirect__title_add_instance">Add an instance</string>
     <string name="settings_libredirect__text_placeholder_instance">Instance</string>
+    <string name="settings_libredirect__text_invalid_url">Invalid URL!</string>
 </resources>

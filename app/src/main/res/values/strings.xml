@@ -439,9 +439,9 @@
     <string name="settings_app_config_rules__text_custom_rules">Custom rules</string>
     <string name="delete_log_dialog__title_delete_log">Delete session?</string>
     <string name="delete_log_dialog__subtitle_delete_info">Do you want to delete this log session? This can not be undone!</string>
-    <string name="generic__text_edit">Edit</string>
     <string name="generic__button_text_done">Done</string>
-    <string name="home__clipboard_card_source">From clipboard</string>
+    <string name="text_editor__text_source_clipboard">From clipboard</string>
+    <string name="text_editor__text_source_bottomsheet">From bottom sheet</string>
     <string name="settings__hint_search">Search</string>
     <string name="bottom_sheet__event_app_refusal">Target app refused to handle link!</string>
     <string name="settings_main_miui_compat__title_linksheet_auto_start_failure">Additional setup required</string>
@@ -458,7 +458,6 @@
     <string name="bottom_sheet__button_manual_redirect">Follow redirects</string>
     <string name="bottom_sheet__button_open_externally">Open externally</string>
     <string name="app_host_dialog__title_hosts">Default hosts</string>
-    <string name="generic__button_text_save">Save</string>
     <string name="app_host_dialog__text_no_hosts">No hosts have been set to open by default in this app!</string>
     <string name="generic__button_text_close">Close</string>
     <string name="settings_verified_link_handlers__text_browser">Browser</string>

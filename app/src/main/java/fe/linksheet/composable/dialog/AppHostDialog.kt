@@ -1,18 +1,8 @@
 package fe.linksheet.composable.dialog
 
 import android.os.Parcelable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyItemScope
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.WebAssetOff
 import androidx.compose.material3.Icon
@@ -87,7 +77,7 @@ fun AppHostDialog(
         confirmButton = {
             SaneAlertDialogTextButton(
                 content = textContent(
-                    id = if (hasHosts) R.string.generic__button_text_save
+                    id = if (hasHosts) CommonR.string.generic__button_text_save
                     else R.string.generic__button_text_close
                 ),
                 onClick = close

@@ -30,7 +30,7 @@ object Experiments : PreferenceDefinition(
     val enableAnalytics = boolean(key = "experiment_enable_analytics", default = false)
     val noBottomSheetStateSave = boolean(key = "experiment_no_bottom_sheet_state_save")
     val linkEngine = boolean(key = "experiment_link_engine")
-    val newVlh = boolean(key = "experiment_new_vlh", default = false)
+    val newVlh = boolean(key = "experiment_new_vlh", default = true)
     val mergeWithPreferred = boolean(key = "experiment_vlh_merge_with_preferred", default = false)
     val newShizuku = boolean(key = "experiment_new_shizuku")
     val scenario = boolean(key = "experiment_scenario")

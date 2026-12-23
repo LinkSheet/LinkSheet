@@ -1,6 +1,5 @@
 package fe.linksheet.activity.bottomsheet.content.success.url
 
-import android.content.ClipboardManager
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,7 +12,6 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.FastForward
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.rounded.DoubleArrow
 import androidx.compose.material.icons.rounded.Search
@@ -22,14 +20,13 @@ import androidx.compose.material3.ElevatedAssistChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.content.getSystemService
 import app.linksheet.compose.extension.toImageBitmap
+import app.linksheet.compose.preview.PreviewTheme
 import app.linksheet.feature.downloader.core.DownloadCheckResult
-import app.linksheet.feature.downloader.core.isDownloadable
 import app.linksheet.feature.libredirect.LibRedirectResult
 import app.linksheet.feature.profile.core.CrossProfile
 import coil3.ImageLoader
@@ -40,10 +37,11 @@ import fe.android.compose.text.DefaultContent.Companion.text
 import fe.android.compose.text.StringResourceContent.Companion.textContent
 import fe.android.compose.text.TextContent
 import fe.linksheet.R
-import fe.linksheet.activity.TextEditorActivity
-import fe.linksheet.activity.bottomsheet.*
+import fe.linksheet.activity.bottomsheet.AppInteraction
+import fe.linksheet.activity.bottomsheet.BottomSheetInteraction
+import fe.linksheet.activity.bottomsheet.BottomSheetStateController
+import fe.linksheet.activity.bottomsheet.ClickModifier
 import fe.linksheet.module.resolver.IntentResolveResult
-import fe.linksheet.util.intent.StandardIntents
 import me.saket.unfurl.UnfurlResult
 import app.linksheet.feature.downloader.R as DownloaderR
 
@@ -62,57 +60,35 @@ fun UrlBarWrapper(
     profiles: List<CrossProfile>?,
 ) {
     val uriString = result.uri.toString()
-    val context = LocalContext.current
 
     UrlBar(
         uri = uriString,
         imageLoader = imageLoader,
         profiles = profiles,
-        switchProfile = profiles?.isNotEmpty()?.if2 { crossProfile, url ->
-            controller.dispatch(SwitchProfileInteraction(url, crossProfile))
-        },
         unfurlResult = result.unfurlResult,
-        downloadable = result.downloadable,
-        libRedirected = if (enableIgnoreLibRedirectButton) result.libRedirectResult as? LibRedirectResult.Redirected else null,
-        canOpenExternally = enableOpenExternallyButton && result.customTab,
-        copyUri = { uri ->
-            controller.dispatch(CopyUrlInteraction(uri))
-        },
-        shareUri = { uri ->
-            controller.dispatch(ShareUrlInteraction(uri))
-        },
-        editUri = { text ->
-            val intent = Intent(context, TextEditorActivity::class.java)
-//            intent.addFlags(PendingIntent.FLAG_MUTABLE)
-            intent.putExtra(TextEditorActivity.EXTRA_TEXT, text)
-
-            val receiver = StandardIntents.createSelfIntent(null)
-//            val chooser = Intent.createChooser(intent, "test", pendingIntent.intentSender)
-//            startActivity(chooser)
-
-//            controller.startActivity(intent)
-
-//            controller.editorLauncher.launch(intent)
-            text
-        },
-        downloadUri = enableDownloader.if2 { uri, downloadResult ->
-            controller.dispatch(StartDownloadInteraction(uri, downloadResult))
-        },
-        ignoreLibRedirect = enableIgnoreLibRedirectButton.if2 { redirectedResult ->
-            controller.dispatch(IgnoreLibRedirectInteraction(redirectedResult))
-        },
-        openExternally = {
-            controller.dispatch(OpenExternallyInteraction(result.intent))
-        },
-        manualRedirect = enableManualRedirect.if2 { uri ->
-            controller.dispatch(ManualRedirectInteraction(uri))
-        },
-        manualDownload = enableManualDownload.if2 { uri ->
-            controller.dispatch(ManualDownloadInteraction(uri))
-        },
+        actions = UrlBarActions(
+            downloadable = when {
+                enableDownloader -> result.downloadable as? DownloadCheckResult.Downloadable
+                else -> null
+            },
+            libRedirect = when {
+                enableIgnoreLibRedirectButton -> result.libRedirectResult as? LibRedirectResult.Redirected
+                else -> null
+            },
+            openExternalIntent = if (enableOpenExternallyButton && result.customTab) result.intent else null,
+            manualRedirect = enableManualRedirect,
+            manualDownload = enableManualDownload,
+        ),
+        dispatch = controller.dispatch,
         onDoubleClick = enableUrlCardDoubleTap.if2 {
             if (result.app != null) {
-                controller.dispatch(PreferredAppChoiceButtonInteraction(result.app, ClickModifier.None, result.intent))
+                controller.dispatch(
+                    AppInteraction.PreferredAppChoiceButton(
+                        result.app,
+                        ClickModifier.None,
+                        result.intent
+                    )
+                )
             }
         }
     )
@@ -120,8 +96,17 @@ fun UrlBarWrapper(
 
 @Suppress("NOTHING_TO_INLINE")
 inline fun <T> Boolean.if2(fn: T): T? {
-    return if(this) fn else null
+    return if (this) fn else null
 }
+
+@Immutable
+data class UrlBarActions(
+    val downloadable: DownloadCheckResult.Downloadable? = null,
+    val libRedirect: LibRedirectResult.Redirected? = null,
+    val openExternalIntent: Intent? = null,
+    val manualRedirect: Boolean = false,
+    val manualDownload: Boolean = false,
+)
 
 @Composable
 fun UrlBar(
@@ -129,18 +114,8 @@ fun UrlBar(
     imageLoader: ImageLoader?,
     unfurlResult: UnfurlResult?,
     profiles: List<CrossProfile>?,
-    downloadable: DownloadCheckResult?,
-    libRedirected: LibRedirectResult.Redirected?,
-    canOpenExternally: Boolean,
-    copyUri: (String) -> Unit,
-    shareUri: (String) -> Unit,
-    editUri: (String) -> String,
-    switchProfile: ((CrossProfile, String) -> Unit)?,
-    downloadUri: ((String, DownloadCheckResult.Downloadable) -> Unit)? = null,
-    ignoreLibRedirect: ((LibRedirectResult.Redirected) -> Unit)? = null,
-    openExternally: () -> Unit,
-    manualRedirect: ((String) -> Unit)? = null,
-    manualDownload: ((String) -> Unit)? = null,
+    actions: UrlBarActions,
+    dispatch: (BottomSheetInteraction) -> Unit,
     onDoubleClick: (() -> Unit)? = null,
 ) {
     Column(
@@ -151,96 +126,88 @@ fun UrlBar(
             uri = uri,
             imageLoader = imageLoader,
             unfurlResult = unfurlResult,
-            onDoubleClick = onDoubleClick
+            onDoubleClick = onDoubleClick,
+            onEditClick = { dispatch(BottomSheetInteraction.Edit(uri)) }
         )
 
         LazyRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            item {
+            item(key = R.string.copy_url) {
                 UrlActionButton(
                     text = textContent(R.string.copy_url),
                     icon = Icons.Filled.ContentCopy.iconPainter,
-                    onClick = { copyUri(uri) }
+                    onClick = { dispatch(BottomSheetInteraction.CopyUrl(uri)) }
                 )
             }
 
-            item {
+            item(key = R.string.share) {
                 UrlActionButton(
                     text = textContent(R.string.share),
                     icon = Icons.Outlined.Share.iconPainter,
-                    onClick = { shareUri(uri) }
+                    onClick = { dispatch(BottomSheetInteraction.ShareUrl(uri)) }
                 )
             }
 
-            if (false) {
-                item {
-                    UrlActionButton(
-                        text = textContent(R.string.generic__text_edit),
-                        icon = Icons.Outlined.Edit.iconPainter,
-                        onClick = {
-                            editUri(uri)
-                        }
-                    )
-                }
-            }
-
-            if (downloadable?.isDownloadable() == true) {
-                item {
+            val downloadable = actions.downloadable
+            if (downloadable != null) {
+                item(key = R.string.download) {
                     UrlActionButton(
                         text = textContent(R.string.download),
                         icon = Icons.Filled.Download.iconPainter,
-                        onClick = { downloadUri!!(uri, downloadable as DownloadCheckResult.Downloadable) }
+                        onClick = { dispatch(BottomSheetInteraction.StartDownload(uri, downloadable)) }
                     )
                 }
-            } else if (manualDownload != null) {
-                item {
+            } else if (actions.manualDownload) {
+                item(key = DownloaderR.string.action_downloader__try_to_download) {
                     UrlActionButton(
                         text = textContent(DownloaderR.string.action_downloader__try_to_download),
                         icon = Icons.Rounded.Search.iconPainter,
-                        onClick = { manualDownload(uri) }
+                        onClick = { dispatch(BottomSheetInteraction.ManualDownload(uri)) }
                     )
                 }
             }
 
-            if (libRedirected != null) {
-                item {
+            val libRedirect = actions.libRedirect
+            if (libRedirect != null) {
+                item(key = R.string.ignore_libredirect) {
                     UrlActionButton(
                         text = textContent(R.string.ignore_libredirect),
                         icon = Icons.Filled.FastForward.iconPainter,
-                        onClick = { ignoreLibRedirect!!(libRedirected) }
+                        onClick = { dispatch(BottomSheetInteraction.IgnoreLibRedirect(libRedirect)) }
                     )
                 }
             }
 
-            if (manualRedirect != null) {
-                item {
+            if (actions.manualRedirect) {
+                item(key = R.string.bottom_sheet__button_manual_redirect) {
                     UrlActionButton(
                         text = textContent(R.string.bottom_sheet__button_manual_redirect),
                         icon = Icons.Rounded.DoubleArrow.iconPainter,
-                        onClick = { manualRedirect(uri) }
+                        onClick = { dispatch(BottomSheetInteraction.ManualRedirect(uri)) }
                     )
                 }
             }
 
-            if (canOpenExternally) {
-                item {
+            val openExternalIntent = actions.openExternalIntent
+            if (openExternalIntent != null) {
+                item(key = R.string.bottom_sheet__button_open_externally) {
                     UrlActionButton(
                         text = textContent(R.string.bottom_sheet__button_open_externally),
                         icon = Icons.AutoMirrored.Rounded.OpenInNew.iconPainter,
-                        onClick = openExternally
+                        onClick = { dispatch(BottomSheetInteraction.OpenExternally(openExternalIntent)) }
                     )
                 }
             }
 
-            if (switchProfile != null && profiles != null) {
+            if (profiles != null) {
                 for (target in profiles) {
                     item {
                         UrlActionButton(
                             text = text(target.switchLabel),
                             icon = bitmap(target.drawable.toImageBitmap()),
-                            onClick = { switchProfile(target, uri) }
+                            onClick = { dispatch(BottomSheetInteraction.SwitchProfile(uri, target)) }
                         )
                     }
                 }
@@ -272,27 +239,16 @@ private fun UrlActionButton(text: TextContent, icon: IconPainter, onClick: () ->
 @Preview(name = "UrlPreview", showBackground = true)
 @Composable
 private fun UrlBarPreview() {
-    val clipboardManager = LocalContext.current.getSystemService<ClipboardManager>()!!
-
-    UrlBar(
-        uri = "https://developer.android.com/jetpack/compose/text/configure-layout",
-        unfurlResult = null,
-        imageLoader = null,
-        downloadable = DownloadCheckResult.NonDownloadable,
-        libRedirected = null,
-        copyUri = { /*TODO*/ },
-        shareUri = { /*TODO*/ },
-        editUri = { it },
-        profiles = null,
-        switchProfile = null,
-        downloadUri = null,
-        ignoreLibRedirect = null,
-        manualRedirect = null,
-        onDoubleClick = null,
-        canOpenExternally = false,
-        openExternally = {
-
-        },
-        manualDownload = null,
-    )
+    PreviewTheme {
+        UrlBar(
+            uri = "https://developer.android.com/jetpack/compose/text/configure-layout",
+            unfurlResult = null,
+            imageLoader = null,
+            actions = UrlBarActions(),
+            dispatch = {},
+//            editUri = { it },
+            profiles = null,
+            onDoubleClick = null,
+        )
+    }
 }

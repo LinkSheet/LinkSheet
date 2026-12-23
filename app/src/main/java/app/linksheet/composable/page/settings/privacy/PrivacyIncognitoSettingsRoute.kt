@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -23,8 +24,8 @@ import app.linksheet.compose.list.item.PreferenceSwitchListItem
 import app.linksheet.compose.page.SaneScaffoldSettingsPage
 import app.linksheet.compose.preview.PreviewTheme
 import app.linksheet.module.viewmodel.privacy.PrivacyIncognitoSettingsViewModel
-import fe.android.compose.dialog.helper.confirm.ConfirmActionDialog
-import fe.android.compose.dialog.helper.confirm.rememberConfirmActionDialog
+import fe.android.compose.dialog.helper.result.ResultDialog
+import fe.android.compose.dialog.helper.result.rememberResultDialogState
 import fe.android.compose.feedback.FeedbackType
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.feedback.wrap
@@ -41,7 +42,8 @@ import fe.composekit.preference.collectAsStateWithLifecycle
 import fe.composekit.preference.fakeBooleanVM
 import fe.composekit.route.Route
 import fe.linksheet.R
-import fe.linksheet.extension.android.showToast
+import fe.linksheet.extension.android.showToastSuspending
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import app.linksheet.compose.R as CommonR
 
@@ -53,13 +55,15 @@ fun PrivacyIncognitoSettingsRoute(
     viewModel: PrivacyIncognitoSettingsViewModel = koinViewModel(),
 ) {
     val activity = LocalActivity.current
+    val scope = rememberCoroutineScope()
     PrivacyIncognitoSettingsRouteInternal(
         enabledPref = viewModel.enable,
         disableLogs = viewModel.disableLogs,
         disableLogPersistence = viewModel.disableLogPersistence,
         onDeleteClick = {
-            viewModel.clearAll().invokeOnCompletion {
-                activity?.showToast(
+            scope.launch {
+                viewModel.clearAll()
+                activity?.showToastSuspending(
                     R.string.settings_privacy_incognito__toast_text_deleted,
                     Toast.LENGTH_SHORT
                 )
@@ -79,16 +83,18 @@ fun PrivacyIncognitoSettingsRouteInternal(
     onBackPressed: () -> Unit,
 ) {
     val interaction = LocalHapticFeedbackInteraction.current
-    val confirmDeleteDialog = rememberConfirmActionDialog<Boolean>()
+    val confirmDeleteDialog = rememberResultDialogState<Unit>()
 
-    ConfirmActionDialog(
+    ResultDialog(
         state = confirmDeleteDialog,
-        onConfirm = { onDeleteClick() },
-        onDismiss = { _ -> }
-    ) { _ ->
+        onClose = { onDeleteClick() },
+        onDismiss = { }
+    ) {
         PrivacyIncognitoDeleteDataDialog(
             dismiss = interaction.wrap(FeedbackType.Decline, confirmDeleteDialog::dismiss),
-            confirm = interaction.wrap(FeedbackType.Confirm, confirmDeleteDialog::confirm),
+            confirm = interaction.wrap(FeedbackType.Confirm) {
+                confirmDeleteDialog.close(Unit)
+            },
         )
     }
 
@@ -149,7 +155,7 @@ fun PrivacyIncognitoSettingsRouteInternal(
                         contentAlignment = Alignment.Center
                     ) {
                         TextButton(
-                            onClick = { confirmDeleteDialog.open(true) },
+                            onClick = { confirmDeleteDialog.open() },
                             contentPadding = ButtonDefaults.contentPaddingFor(
                                 ButtonDefaults.MinHeight,
                                 hasStartIcon = true

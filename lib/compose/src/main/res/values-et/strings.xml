@@ -11,4 +11,6 @@
     <string name="generic__button_text_cancel">Katkesta</string>
     <string name="generic__button_text_confirm">Kinnita</string>
     <string name="generic__button_text_delete">Kustuta</string>
+    <string name="generic__text_edit">Muuda</string>
+    <string name="generic__button_text_save">Salvesta</string>
 </resources>

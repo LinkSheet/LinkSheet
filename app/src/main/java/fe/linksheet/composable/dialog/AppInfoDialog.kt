@@ -8,7 +8,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateMap
 import app.linksheet.feature.app.core.AppInfo
 import fe.android.compose.dialog.helper.input.InputResultDialog
 import fe.android.compose.dialog.helper.input.InputResultDialogState
-import fe.android.compose.dialog.helper.input.rememberInputResultDialog
+import fe.android.compose.dialog.helper.input.rememberInputResultDialogState
 import fe.android.compose.feedback.FeedbackType
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.feedback.wrap
@@ -21,10 +21,10 @@ fun rememberAppInfoDialog(
     onDismiss: (() -> Unit)? = null,
 ): InputResultDialogState<AppInfoDialogData, AppHostDialogResult> {
     val interaction = LocalHapticFeedbackInteraction.current
-    val state = rememberInputResultDialog<AppInfoDialogData, AppHostDialogResult>()
+    val state = rememberInputResultDialogState<AppInfoDialogData, AppHostDialogResult>()
 
     InputResultDialog(state = state, onClose = onClose, onDismiss = onDismiss) { data ->
-        val (info, _) = data
+        val (appInfo, _) = data
         val mutableStates = remember(data) { data.createState() }
         val states = remember(data) { mutableStates.toMap() }
 
@@ -33,7 +33,7 @@ fun rememberAppInfoDialog(
             hostState = mutableStates,
             onDismiss = interaction.wrap(FeedbackType.Decline, state::dismiss),
             close = {
-                state.close(AppHostDialogResult(info, states.createResult(mutableStates)))
+                state.close(AppHostDialogResult(appInfo, states.createResult(mutableStates)))
                 interaction.perform(FeedbackType.Confirm)
             }
         )

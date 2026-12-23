@@ -2,7 +2,6 @@ package fe.linksheet.activity
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,9 +26,11 @@ import app.linksheet.m3sheet.androidx.compose.material3_1_5_0_rc01.ComposeMateri
 import app.linksheet.mozilla.components.support.utils.toSafeIntent
 import fe.android.compose.extension.thenIf
 import fe.composekit.extension.setText
+import fe.composekit.intent.toDebugString
 import fe.composekit.mozilla.components.support.base.log.logger.Logger
 import fe.composekit.preference.collectAsStateWithLifecycle
 import fe.linksheet.R
+import fe.linksheet.Validator
 import fe.linksheet.activity.bottomsheet.*
 import fe.linksheet.activity.bottomsheet.compat.m3fix.M3FixModalBottomSheet
 import fe.linksheet.activity.bottomsheet.compat.m3fix.rememberM3FixModalBottomSheetState
@@ -37,6 +38,7 @@ import fe.linksheet.activity.bottomsheet.content.failure.FailureSheetContentWrap
 import fe.linksheet.activity.bottomsheet.content.pending.LoadingIndicatorWrapper
 import fe.linksheet.composable.ui.AppTheme
 import fe.linksheet.extension.android.showToast
+import fe.linksheet.extension.android.showToastSuspending
 import fe.linksheet.module.resolver.*
 import fe.linksheet.module.resolver.util.LaunchIntent
 import fe.linksheet.module.resolver.util.LaunchOtherProfileIntent
@@ -45,12 +47,10 @@ import fe.linksheet.module.viewmodel.BottomSheetState
 import fe.linksheet.module.viewmodel.BottomSheetViewModel
 import fe.linksheet.util.intent.Intents
 import fe.linksheet.util.intent.StandardIntents
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.component.KoinComponent
 import app.linksheet.compose.R as CommonR
@@ -64,19 +64,14 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
     private val viewModel by viewModel<BottomSheetViewModel>()
 
     private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        Log.d(BottomSheetActivity::class.simpleName, "Received result for $result")
-        // Apps may "refuse" to handle an intent and return back to LinkSheet instantly
-        // * Amazon does this for Prime links, which results in a new intent being passed to onNewIntent
-        // (and subsequently being written to latestNewIntent) and RESULT_CANCELED
-        // * Hermit also sends RESULT_CANCELED for some reason, but doesn't provide a new intent first, meaning we can
-        // still differentiate between a successful and a non-successful launch using the condition below
-        if (result.resultCode == RESULT_OK || viewModel.latestNewIntentFlow.value == null) {
+        logger.debug { "Received result code ${result.resultCode}; data=${result.data?.toDebugString()}" }
+        // Apps may "refuse" to handle an intent and return back to LinkSheet instantly, show a toast in that case
+        if (result.resultCode == RESULT_OK) {
             finish()
         } else {
             showToast(
                 textId = R.string.bottom_sheet__event_app_refusal,
                 duration = Toast.LENGTH_LONG,
-                uiThread = true
             )
         }
     }
@@ -171,7 +166,6 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
 
         val controller = remember {
             DefaultBottomSheetStateController(
-                editorLauncher = editorLauncher,
                 dispatch = { interaction ->
                     logger.debug("Received interaction $interaction")
                     handleInteraction(
@@ -325,12 +319,12 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
                 }
             }
 
-            is SwitchProfileInteraction -> {
+            is BottomSheetInteraction.SwitchProfile -> {
                 hideAndFinish(hideSheet)
-                viewModel.profileSwitcher.switchTo<BottomSheetActivity>(interaction.crossProfile, interaction.url, this)
+                viewModel.profileSwitcher.switchTo<BottomSheetActivity>(interaction.crossProfile, interaction.uri, this)
             }
 
-            is ManualRedirectInteraction -> {
+            is BottomSheetInteraction.ManualRedirect -> {
                 val intent = StandardIntents.createSelfIntent(
                     uri = interaction.uri.toUri(),
                     extras = Bundle().apply {
@@ -340,7 +334,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
                 onNewIntent(intent)
             }
 
-            is ManualDownloadInteraction -> {
+            is BottomSheetInteraction.ManualDownload -> {
                 val intent = StandardIntents.createSelfIntent(
                     uri = interaction.uri.toUri(),
                     extras = Bundle().apply {
@@ -350,7 +344,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
                 onNewIntent(intent)
             }
 
-            is IgnoreLibRedirectInteraction -> {
+            is BottomSheetInteraction.IgnoreLibRedirect -> {
                 val intent = StandardIntents.createSelfIntent(
                     uri = interaction.result.originalUri,
                     extras = Bundle().apply {
@@ -360,16 +354,16 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
                 onNewIntent(intent)
             }
 
-            is OpenExternallyInteraction -> {
+            is BottomSheetInteraction.OpenExternally -> {
                 val selfIntent = viewModel.selfIntentUseCase.buildOpenExternallyIntent(interaction.intent)
                 onNewIntent(selfIntent)
             }
 
-            is CopyUrlInteraction -> {
+            is BottomSheetInteraction.CopyUrl -> {
                 val clipboardLabel = resources.getString(CommonR.string.generic__text_url)
-                viewModel.clipboardManager.setText(clipboardLabel, interaction.url)
+                viewModel.clipboardManager.setText(clipboardLabel, interaction.uri)
                 if (viewModel.urlCopiedToast()) {
-                    lifecycleScope.launch { showToast(R.string.url_copied, Toast.LENGTH_SHORT) }
+                    showToast(R.string.url_copied, Toast.LENGTH_SHORT)
                 }
 
                 if (viewModel.hideAfterCopying()) {
@@ -377,10 +371,10 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
                 }
             }
 
-            is StartDownloadInteraction -> {
-                viewModel.startDownload(resources, interaction.url, interaction.downloadable)
+            is BottomSheetInteraction.StartDownload -> {
+                viewModel.startDownload(resources, interaction.uri, interaction.downloadable)
                 if (viewModel.downloadStartedToast()) {
-                    lifecycleScope.launch { showToast(R.string.download_started, Toast.LENGTH_SHORT) }
+                    showToast(R.string.download_started, Toast.LENGTH_SHORT)
                 }
 
                 if (viewModel.hideAfterCopying()) {
@@ -388,17 +382,19 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
                 }
             }
 
-            is ShareUrlInteraction -> {
+            is BottomSheetInteraction.ShareUrl -> {
                 hideAndFinish(hideSheet)
-                startActivity(Intent.createChooser(Intents.createShareUriIntent(interaction.url), null))
+                startActivity(Intent.createChooser(Intents.createShareUriIntent(interaction.uri), null))
             }
-        }
-    }
 
-    private suspend fun showToast(textId: Int, duration: Int = Toast.LENGTH_SHORT) {
-        val text = getString(textId)
-        withContext(Dispatchers.Main) {
-            Toast.makeText(this@BottomSheetActivity, text, duration).show()
+            is BottomSheetInteraction.Edit -> {
+                val intent = TextEditorActivity.buildIntent(
+                    interaction.uri,
+                    TextEditorActivity.ExtraSource.BottomSheet,
+                    Validator.WebUriTextValidator
+                )
+                editorLauncher.launch(intent)
+            }
         }
     }
 
@@ -409,6 +405,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
                 viewModel.profileSwitcher.switchTo<BottomSheetActivity>(intent.profile, intent.url, this)
             }
             is LaunchIntent -> {
+                logger.debug { "Trying to launch ${intent.intent.toDebugString()}" }
                 val result = launchHandler.start(intent.intent)
                 if (result !is LaunchFailure) return
 
@@ -421,7 +418,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
                     is LaunchResult.NotFound -> R.string.resolve_activity_failure
                 }
 
-                showToast(textId)
+                showToastSuspending(textId)
             }
         }
     }
@@ -429,8 +426,6 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
     override fun onStop() {
         super.onStop()
         logger.debug("onStop")
-
-        finish()
     }
 
     override fun onResume() {
@@ -444,6 +439,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
     }
 
     fun setInitialIntent(intent: Intent) {
+        logger.debug { "setInitialIntent: ${intent.toDebugString()}" }
         viewModel.tryEmitIntent(intent, null)
 
         val options = ResolveOptions(referrer, viewModel.getMetaData(this))
@@ -452,7 +448,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        logger.debug("onNewIntent: $intent")
+        logger.debug { "onNewIntent: ${intent.toDebugString()}" }
 
         viewModel.tryEmitIntent(null, intent)
 

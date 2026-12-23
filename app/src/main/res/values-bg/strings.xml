@@ -441,9 +441,9 @@
         <item quantity="one">%d включено</item>
         <item quantity="other">%d включени</item>
     </plurals>
-    <string name="generic__text_edit">Променяне</string>
+
     <string name="generic__button_text_done">Готово</string>
-    <string name="home__clipboard_card_source">От копираното</string>
+    <string name="text_editor__text_source_clipboard">От копираното</string>
     <string name="settings__hint_search">Търсене</string>
     <string name="bottom_sheet__event_app_refusal">Целевото приложение отказва да обработи препратката!</string>
     <string name="settings_main_miui_compat__button_linksheet_auto_start_allow">Искане на права</string>
@@ -458,7 +458,6 @@
     <string name="settings__subtitle_advanced"><![CDATA[Експерименти, резервно копие и възстановяване]]></string>
     <string name="bottom_sheet__button_manual_redirect">Последване на пренасочвания</string>
     <string name="app_host_dialog__title_hosts">Подразбирани хостове</string>
-    <string name="generic__button_text_save">Запазване</string>
     <string name="generic__button_text_close">Затваряне</string>
     <string name="app_host_dialog__text_no_hosts">Не са настроени хостове, които приложението да отваря по подразбиране!</string>
     <plurals name="settings_verified_link_handlers__text_app_host_default_host">

@@ -423,14 +423,12 @@
     <string name="settings_edit_rule__title_edit_rule">Édition de la règle</string>
     <string name="settings_app_config_rules__text_custom_rules">Règles personnalisées</string>
     <string name="delete_log_dialog__title_delete_log">Supprimer la session ?</string>
-    <string name="generic__text_edit">Éditer</string>
     <string name="generic__button_text_done">Fait</string>
-    <string name="home__clipboard_card_source">À partir du presse-papiers</string>
+    <string name="text_editor__text_source_clipboard">À partir du presse-papiers</string>
     <string name="bottom_sheet__event_app_refusal">L\'application cible a refusé de gérer le lien !</string>
     <string name="settings__hint_search">Rechercher</string>
     <string name="settings_main_miui_compat__title_linksheet_auto_start_failure">Configuration supplémentaire requise</string>
     <string name="app_host_dialog__title_hosts">Hôtes par défaut</string>
-    <string name="generic__button_text_save">Sauvegarder</string>
     <string name="app_host_dialog__text_no_hosts">Aucun hôte n\'a été défini pour s\'ouvrir par défaut dans cette application !</string>
     <string name="generic__button_text_close">Fermer</string>
     <string name="follow_only_known_trackers_explainer">Essayez de suivre les redirections uniquement lorsque l\'hôte est connu pour être un tracker/une redirection. Si l\'option « Suivre les redirections via un service externe » est activée, cette option sera toujours activée</string>

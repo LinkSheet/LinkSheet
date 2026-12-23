@@ -7,21 +7,26 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentPasteGo
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material3.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.net.toUri
+import app.linksheet.compose.preview.PreviewTheme
 import fe.android.compose.icon.iconPainter
 import fe.android.compose.text.DefaultContent.Companion.text
 import fe.android.compose.text.StringResourceContent.Companion.textContent
 import fe.composekit.component.card.AlertCard
+import fe.composekit.route.Route
 import fe.linksheet.R
 import fe.linksheet.activity.BottomSheetActivity
-import fe.composekit.route.Route
-import androidx.core.net.toUri
 import fe.linksheet.composable.page.home.TextEditorRoute
+import app.linksheet.compose.R as CommonR
 
 
 @Composable
@@ -50,7 +55,7 @@ fun OpenCopiedLink(uri: Uri, navigate: (Route) -> Unit) {
 fun EditExperiment(uriString: String, navigate: (Route) -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
         EditButton(
-            id = R.string.generic__text_edit,
+            id = CommonR.string.generic__text_edit,
             onClick = {
                 navigate(TextEditorRoute(uriString))
             }
@@ -82,7 +87,9 @@ fun EditButton(
 @Preview(apiLevel = 34)
 @Composable
 private fun OpenCopiedLinkPreview() {
-    OpenCopiedLink(uri = "https://google.com".toUri()) {
+    PreviewTheme {
+        OpenCopiedLink(uri = "https://google.com".toUri()) {
 
+        }
     }
 }

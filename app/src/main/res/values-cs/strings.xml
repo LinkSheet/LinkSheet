@@ -451,8 +451,8 @@
     <string name="settings_main_setup_success__title_linksheet_setup_success">LinkSheet je nastaven</string>
     <string name="settings_main_setup_success__text_linksheet_setup_success_info">LinkSheet je správně nastaven a připraven k provozu</string>
     <string name="version_name"><b>Verze:</b> <font face="monospace">%s</font></string>
-    <string name="home__clipboard_card_source">Ze schránky</string>
-    <string name="generic__text_edit">Upravit</string>
+    <string name="text_editor__text_source_clipboard">Ze schránky</string>
+
     <string name="generic__button_text_done">Hotovo</string>
     <string name="bottom_sheet__event_app_refusal">Cílová aplikace odmítla zpracovat odkaz!</string>
     <string name="settings__hint_search">Hledat</string>
@@ -467,7 +467,6 @@
     <string name="generic__button_dismiss">Zavřít</string>
     <string name="settings_main_experiment_news__title_experiment_state_updated">Změny chování</string>
     <string name="bottom_sheet__button_manual_redirect">Následovat přesměrování</string>
-    <string name="generic__button_text_save">Uložit</string>
     <string name="app_host_dialog__title_hosts">Výchozí hostitelé</string>
     <string name="generic__button_text_close">Zavřít</string>
     <string name="app_host_dialog__text_no_hosts">K výchozímu otevírání v této aplikaci nebyli nastaveni žádní hostitelé!</string>

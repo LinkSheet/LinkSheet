@@ -34,6 +34,7 @@ import app.linksheet.feature.shizuku.R
 import app.linksheet.feature.shizuku.navigation.ShizukuManagerRoute
 import app.linksheet.feature.shizuku.service.ShizukuStatus
 import app.linksheet.feature.shizuku.viewmodel.ShizukuSettingsViewModel
+import fe.android.compose.extension.enabled
 import fe.android.compose.icon.iconPainter
 import fe.android.compose.text.StringResourceContent.Companion.textContent
 import fe.composekit.component.CommonDefaults
@@ -191,6 +192,7 @@ private fun ShizukuSettingsRouteInternal(
 //            )
 
                 ShapeListItem(
+                    modifier = Modifier.enabled(enabled = enable),
                     baseModifier = CommonDefaults.BaseModifier,
                     headlineContent = textContent(R.string.settings_shizuku__title_reset_app_link_verification),
                     supportingContent = textContent(R.string.settings_shizuku__text_reset_app_link_verification),
@@ -200,6 +202,7 @@ private fun ShizukuSettingsRouteInternal(
                             contentAlignment = Alignment.Center
                         ) {
                             TextButton(
+                                enabled = enable,
                                 onClick = resetAppLinks,
                                 contentPadding = ButtonDefaults.contentPaddingFor(
                                     ButtonDefaults.MinHeight,

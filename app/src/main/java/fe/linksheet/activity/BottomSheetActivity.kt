@@ -66,14 +66,15 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
     private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         logger.debug { "Received result code ${result.resultCode}; data=${result.data?.toDebugString()}" }
         // Apps may "refuse" to handle an intent and return back to LinkSheet instantly, show a toast in that case
-        if (result.resultCode == RESULT_OK) {
-            finish()
-        } else {
-            showToast(
-                textId = R.string.bottom_sheet__event_app_refusal,
-                duration = Toast.LENGTH_LONG,
-            )
-        }
+        // TODO: Fix
+//        if (result.resultCode == RESULT_OK) {
+//            finish()
+//        } else {
+//            showToast(
+//                textId = R.string.bottom_sheet__event_app_refusal,
+//                duration = Toast.LENGTH_LONG,
+//            )
+//        }
     }
     private val launchHandler = LaunchHandler(launcher)
 
@@ -407,7 +408,10 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
             is LaunchIntent -> {
                 logger.debug { "Trying to launch ${intent.intent.toDebugString()}" }
                 val result = launchHandler.start(intent.intent)
-                if (result !is LaunchFailure) return
+                if (result !is LaunchFailure) {
+                    finish()
+                    return
+                }
 
                 logger.error("Launch failed: $result", result.ex)
                 val textId = when (result) {

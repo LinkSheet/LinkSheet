@@ -32,7 +32,7 @@ object Experiments : PreferenceDefinition(
     val linkEngine = boolean(key = "experiment_link_engine")
     val newVlh = boolean(key = "experiment_new_vlh", default = true)
     val mergeWithPreferred = boolean(key = "experiment_vlh_merge_with_preferred", default = false)
-    val newShizuku = boolean(key = "experiment_new_shizuku")
+    val newShizuku = boolean(key = "experiment_new_shizuku", default = true)
     val scenario = boolean(key = "experiment_scenario")
     val libRedirectCustomInstances = boolean(key = "libredirect_custom_instances", default = true)
     val parseTextUrlsToHttps = boolean(key = "experiment_intent_parse_urls_https_default", default = true)

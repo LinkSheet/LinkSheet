@@ -79,6 +79,7 @@ class NewDefaults20261029(private val preferenceRepository: AppPreferenceReposit
 object NewDefaults20261221 : AppStateUpdate {
     override fun execute(experimentsRepository: ExperimentRepository) {
         experimentsRepository.put(Experiments.newVlh, true)
+        experimentsRepository.put(Experiments.newShizuku, true)
         experimentsRepository.put(Experiments.libRedirectCustomInstances, true)
     }
 }

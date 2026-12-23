@@ -49,7 +49,6 @@ import app.linksheet.compose.R as CommonR
 
 private val editorPadding = 16.dp
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TextEditorPage(
     source: TextSource = TextSource.ClipboardCard,
@@ -97,7 +96,6 @@ fun TextEditorPage(
 const val EDITOR_APP_BAR_DONE_TEST_TAG = "editor_app_bar__done_test_tag"
 const val EDITOR_APP_BAR_CANCEL_TEST_TAG = "editor_app_bar__cancel_test_tag"
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EditorAppBar(
     enabled: Boolean,

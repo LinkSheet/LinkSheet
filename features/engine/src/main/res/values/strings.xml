@@ -7,4 +7,18 @@
     <string name="settings_scenario__title_new_scenario_dialog">New scenario</string>
     <string name="settings_scenario__text_placeholder_instance">Scenario name</string>
     <string name="settings_scenario__divider_rules">Rules</string>
+    <string name="settings_scenario__title_add_block">Add block</string>
+    <string name="settings_scenario__divider_blocks">Blocks</string>
+    <string name="settings_scenario__block_add_condition">Add condition</string>
+    <string name="settings_scenario__block_add_body">Add body block</string>
+    <string name="settings_scenario__block_select_result">Select result block</string>
+    <string name="settings_scenario__block_if">If block</string>
+    <string name="settings_scenario__block_result">Result block</string>
+    <string name="settings_scenario__block_set_state">Set state block</string>
+    <string name="settings_scenario__block_if_description">Run blocks when a condition is met</string>
+    <string name="settings_scenario__block_result_description">Produce a result, such as a URL or an intent</string>
+    <string name="settings_scenario__block_set_state_description">Update flags or app roles for the current link</string>
+    <string name="settings_scenario__title_new_rule">New rule</string>
+    <string name="settings_scenario__label_rule_name">Rule name</string>
+    <string name="settings_scenario__error_create_rule">Could not create rule</string>
 </resources>

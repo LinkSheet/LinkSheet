@@ -33,8 +33,8 @@ import fe.linksheet.module.viewmodel.base.BaseViewModel
 import fe.linksheet.usecase.ChangelogUseCase
 import fe.linksheet.usecase.ClipboardUseCase
 import fe.std.coroutines.RefreshableStateFlow
+import fe.std.coroutines.asStateFlow
 import fe.std.result.isSuccess
-import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.launch
 
 
@@ -95,8 +95,10 @@ class MainViewModel(
         return result
     }
 
-    private val _defaultBrowser = { intentHandler.isSelfDefaultBrowser() }.asFlow()
-    val defaultBrowser = _defaultBrowser
+    private val _defaultBrowser = RefreshableStateFlow {
+        intentHandler.isSelfDefaultBrowser()
+    }
+    val defaultBrowser = _defaultBrowser.asStateFlow()
 
     fun launchIntent(activity: Activity?, intent: SettingsIntent): Boolean {
         if (activity == null) return false

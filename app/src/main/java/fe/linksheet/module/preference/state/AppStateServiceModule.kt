@@ -43,6 +43,7 @@ internal class AppStateService(
         AppStatePreferences.newDefaults.`2025-12-15` to NewDefaults20251215(preferenceRepository),
         AppStatePreferences.newDefaults.`2026-04-27` to NewDefaults20260427,
         AppStatePreferences.newDefaults.`2026-10-29` to NewDefaults20261029(preferenceRepository),
+        AppStatePreferences.newDefaults.`2026-12-21` to NewDefaults20261221,
     )
 
     override suspend fun onAppInitialized(owner: LifecycleOwner) {
@@ -60,7 +61,7 @@ internal class AppStateService(
         val requiredUpdates = updates.filterKeys { !appStateRepository.hasStoredValue(it) }
         logger.info("Updates required: ${requiredUpdates.size}")
 
-        for ((preference, update) in requiredUpdates) {
+        for ([preference, update] in requiredUpdates) {
             logger.info("Running update for ${preference.key}")
             update.execute(experimentsRepository)
             appStateRepository.put(preference, now)

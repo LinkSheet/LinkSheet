@@ -13,4 +13,6 @@
     <string name="generic__button_text_cancel">Откажи</string>
     <string name="generic__button_text_confirm">Потврди</string>
     <string name="generic__button_text_delete">Избриши</string>
+    <string name="generic__text_edit">Измени</string>
+    <string name="generic__button_text_save">Сачувај</string>
 </resources>

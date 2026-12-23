@@ -14,18 +14,26 @@ fun Activity.tryStartActivity(intent: Intent): IResult<Unit> {
     return tryCatch { startActivity(intent) }
 }
 
-suspend fun Context.showToast(
+suspend fun Context.showToastSuspending(
     @StringRes textId: Int,
     duration: Int = Toast.LENGTH_SHORT
-) = withContext(Dispatchers.Main) {
-    Toast.makeText(this@showToast, getString(textId), duration).show()
+) {
+    withContext(Dispatchers.Main) {
+        Toast.makeText(this@showToastSuspending, getString(textId), duration).show()
+    }
+}
+
+suspend fun Activity.showToastSuspending(@StringRes textId: Int, duration: Int = Toast.LENGTH_SHORT) {
+    (this as Context).showToastSuspending(textId = textId, duration = duration)
 }
 
 fun Activity.showToast(
     @StringRes textId: Int,
     duration: Int = Toast.LENGTH_SHORT,
     uiThread: Boolean = false,
-) = showToast(getString(textId), duration, uiThread)
+) {
+    showToast(getString(textId), duration, uiThread)
+}
 
 fun Activity.showToast(
     text: String,

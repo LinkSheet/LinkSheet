@@ -1,12 +1,10 @@
 package fe.linksheet.activity.bottomsheet.content.success.url
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,6 +15,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -26,6 +25,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.linksheet.compose.preview.TestImageLoader
+import app.linksheet.compose.theme.HkGroteskFontFamily
 import coil3.ColorImage
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
@@ -33,12 +33,11 @@ import coil3.compose.AsyncImagePainter
 import coil3.compose.LocalPlatformContext
 import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
-import app.linksheet.compose.theme.HkGroteskFontFamily
 import io.github.fornewid.placeholder.foundation.PlaceholderHighlight
 import io.github.fornewid.placeholder.material3.placeholder
 import io.github.fornewid.placeholder.material3.shimmer
 import me.saket.unfurl.UnfurlResult
-import kotlin.io.encoding.ExperimentalEncodingApi
+import app.linksheet.compose.R as CommonR
 
 @Composable
 fun UrlCard(
@@ -46,6 +45,7 @@ fun UrlCard(
     unfurlResult: UnfurlResult?,
     imageLoader: ImageLoader?,
     onDoubleClick: (() -> Unit)? = null,
+    onEditClick: () -> Unit
 ) {
     val data = when (unfurlResult) {
         null -> null
@@ -56,7 +56,8 @@ fun UrlCard(
         uri = uri,
         data = data,
         imageLoader = imageLoader,
-        onDoubleClick = onDoubleClick
+        onDoubleClick = onDoubleClick,
+        onEditClick = onEditClick
     )
 }
 
@@ -66,13 +67,13 @@ data class UrlCardData(
     val thumbnail: Any?,
 )
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun UrlCard(
     uri: String,
     data: UrlCardData? = null,
     imageLoader: ImageLoader? = null,
     onDoubleClick: (() -> Unit)? = null,
+    onEditClick: () -> Unit
 ) {
     val context = LocalContext.current
     var showFullUrl by remember { mutableStateOf(false) }
@@ -99,57 +100,7 @@ fun UrlCard(
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             if (data?.thumbnail != null) {
-//                    var thumbnail by remember { mutableStateOf(true) }
-
-//                    if (thumbnail) {
-//                        AsyncImage(
-//                            model = ImageRequest.Builder(context).data(thumbnailUrl)
-//                                .size(height = Dimension(200), width = Dimension.Undefined)
-//                                .scale(Scale.FIT).build(),
-//                            onError = {
-//                                thumbnail = false
-//                            },
-//                            contentDescription = "",
-//                            modifier = Modifier.clip(CardDefaults.shape).border(1.dp, Color.Red),
-//                            contentScale = ContentScale.FillWidth
-//                        )
-//                    }
-
-//                    AsyncImage(model = , contentDescription = , imageLoader = )
-//
-                SubcomposeAsyncImage(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 200.dp)
-                        .testTag("thumbnail"),
-                    model = data.thumbnail.toString(),
-                    imageLoader = imageLoader,
-                    alignment = Alignment.Center,
-                    contentScale = ContentScale.FillWidth,
-                    contentDescription = ""
-                ) {
-                    val state by painter.state.collectAsState()
-                    when (state) {
-                        is AsyncImagePainter.State.Success -> {
-                            SubcomposeAsyncImageContent(modifier = Modifier.clip(CardDefaults.shape))
-                        }
-
-                        is AsyncImagePainter.State.Empty, is AsyncImagePainter.State.Loading -> {
-                            Spacer(
-                                modifier = Modifier
-                                    .requiredHeight(200.dp)
-                                    .clip(CardDefaults.shape)
-                                    .placeholder(
-                                        visible = true,
-                                        highlight = PlaceholderHighlight.shimmer(),
-                                    )
-                            )
-                        }
-
-                        is AsyncImagePainter.State.Error -> {
-                        }
-                    }
-                }
+                UrlCardThumbnail(imageLoader = imageLoader, thumbnail = data.thumbnail)
             }
 
             Row(
@@ -164,32 +115,15 @@ fun UrlCard(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 if (data?.favicon != null) {
-//                        AsyncImage(
-//                            model = ImageRequest.Builder(context).data(faviconUrl).size(16).build(),
-//                            contentDescription = "",
-//                            modifier = Modifier.border(1.dp, Color.Green),
-//                        )
-
-                    SubcomposeAsyncImage(
-                        modifier = Modifier
-                            .size(16.dp)
-                            .testTag("favicon"),
-                        // favicon has type Any -> unfurler passed HttpUrl -> call toString to ensure coil can handle it
-                        model = data.favicon.toString(),
-                        imageLoader = imageLoader,
-                        contentDescription = ""
-                    ) {
-                        val state by painter.state.collectAsState()
-                        if (state is AsyncImagePainter.State.Success) {
-                            SubcomposeAsyncImageContent(
-                                modifier = Modifier.size(16.dp),
-                                contentScale = ContentScale.FillHeight
-                            )
-                        }
-                    }
+                    UrlCardFavicon(imageLoader = imageLoader, favicon = data.favicon)
                 }
 
-                Column(verticalArrangement = Arrangement.Center) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    verticalArrangement = Arrangement.Center
+                ) {
                     if (data?.title != null) {
                         Text(
                             text = data.title,
@@ -207,7 +141,75 @@ fun UrlCard(
                         fontSize = 14.sp,
                     )
                 }
+
+                CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+                    // TODO: Checkout if we should reduce this button's size
+                    FilledTonalIconButton(onClick = onEditClick) {
+                        Icon(
+                            imageVector = Icons.Outlined.Edit,
+                            contentDescription = stringResource(id = CommonR.string.generic__text_edit)
+                        )
+                    }
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun UrlCardThumbnail(imageLoader: ImageLoader, thumbnail: Any) {
+    SubcomposeAsyncImage(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(max = 200.dp)
+            .testTag("thumbnail"),
+        model = thumbnail.toString(),
+        imageLoader = imageLoader,
+        alignment = Alignment.Center,
+        contentScale = ContentScale.FillWidth,
+        contentDescription = ""
+    ) {
+        val state by painter.state.collectAsState()
+        when (state) {
+            is AsyncImagePainter.State.Success -> {
+                SubcomposeAsyncImageContent(modifier = Modifier.clip(CardDefaults.shape))
+            }
+
+            is AsyncImagePainter.State.Empty, is AsyncImagePainter.State.Loading -> {
+                Spacer(
+                    modifier = Modifier
+                        .requiredHeight(200.dp)
+                        .clip(CardDefaults.shape)
+                        .placeholder(
+                            visible = true,
+                            highlight = PlaceholderHighlight.shimmer(),
+                        )
+                )
+            }
+
+            is AsyncImagePainter.State.Error -> {
+            }
+        }
+    }
+}
+
+@Composable
+private fun UrlCardFavicon(imageLoader: ImageLoader, favicon: Any) {
+    SubcomposeAsyncImage(
+        modifier = Modifier
+            .size(16.dp)
+            .testTag("favicon"),
+        // favicon has type Any -> unfurler passed HttpUrl -> call toString to ensure coil can handle it
+        model = favicon.toString(),
+        imageLoader = imageLoader,
+        contentDescription = ""
+    ) {
+        val state by painter.state.collectAsState()
+        if (state is AsyncImagePainter.State.Success) {
+            SubcomposeAsyncImageContent(
+                modifier = Modifier.size(16.dp),
+                contentScale = ContentScale.FillHeight
+            )
         }
     }
 }
@@ -218,7 +220,6 @@ class UrlCardPreviewData(
 )
 
 private class UrlCardPreviewProvider : PreviewParameterProvider<UrlCardPreviewData> {
-    @OptIn(ExperimentalEncodingApi::class)
     override val values: Sequence<UrlCardPreviewData> = sequenceOf(
         UrlCardPreviewData(
             url = "https://www.youtube.com/watch?v=EwpDg9hfZeY",
@@ -243,7 +244,6 @@ private class UrlCardPreviewProvider : PreviewParameterProvider<UrlCardPreviewDa
     )
 }
 
-@OptIn(ExperimentalEncodingApi::class)
 @Composable
 @Preview
 private fun UrlCardPreview(@PreviewParameter(UrlCardPreviewProvider::class) data: UrlCardPreviewData) {
@@ -254,6 +254,7 @@ private fun UrlCardPreview(@PreviewParameter(UrlCardPreviewProvider::class) data
     UrlCard(
         uri = data.url,
         data = data.data,
-        imageLoader = imageLoader
+        imageLoader = imageLoader,
+        onEditClick = {}
     )
 }

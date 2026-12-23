@@ -3,19 +3,8 @@ package fe.linksheet.composable.page.settings.about
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material.icons.outlined.Build
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Forum
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Security
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -23,8 +12,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import app.linksheet.compose.page.SaneScaffoldSettingsPage
-import fe.android.compose.dialog.helper.confirm.ConfirmActionDialog
-import fe.android.compose.dialog.helper.confirm.rememberConfirmActionDialog
+import fe.android.compose.dialog.helper.result.ResultDialog
+import fe.android.compose.dialog.helper.result.rememberResultDialogState
 import fe.android.compose.feedback.FeedbackType
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.icon.iconPainter
@@ -91,14 +80,14 @@ fun AboutSettingsRoute(
 
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
-    val state = rememberConfirmActionDialog<String>()
+    val state = rememberResultDialogState<Unit>()
 
-    ConfirmActionDialog(
+    ResultDialog(
         state = state,
-        onConfirm = { input -> },
-        onDismiss = { input -> }
-    ) { input ->
-        VersionDialog(dismiss = state::dismiss, confirm = state::confirm)
+        onClose = { input -> },
+        onDismiss = { }
+    ) {
+        VersionDialog(dismiss = state::dismiss)
     }
 
     SaneScaffoldSettingsPage(headline = stringResource(id = R.string.about), onBackPressed = onBackPressed) {

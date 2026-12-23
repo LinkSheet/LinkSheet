@@ -28,6 +28,7 @@ plugins {
     id("com.gitlab.grrfe.android-build-plugin")
     id("de.mannodermaus.android-junit")
     id("de.infix.testBalloon")
+    id("com.jraska.module.graph.assertion") version "2.9.1"
 }
 
 val appName = "LinkSheet"

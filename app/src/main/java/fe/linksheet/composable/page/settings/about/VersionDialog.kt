@@ -15,7 +15,6 @@ import app.linksheet.compose.extension.toImageBitmap
 @Composable
 internal fun VersionDialog(
     dismiss: () -> Unit,
-    confirm: () -> Unit
 ) {
     val context = LocalContext.current
     val icon = remember {

@@ -33,7 +33,7 @@ import fe.linksheet.composable.page.home.card.compat.MiuiCompatCardWrapper
 import fe.linksheet.composable.page.home.card.news.ChangelogCard
 import fe.linksheet.composable.page.home.card.news.ExperimentUpdatedCard
 import fe.linksheet.composable.page.home.card.status.StatusCardWrapper
-import fe.linksheet.extension.android.showToast
+import fe.linksheet.extension.android.showToastSuspending
 import fe.linksheet.module.viewmodel.MainViewModel
 import fe.linksheet.navigation.settingsRoute
 import fe.linksheet.usecase.ClipboardState
@@ -42,7 +42,6 @@ import fe.linksheet.util.buildconfig.LinkSheetAppConfig
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinActivityViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainRoute(
     navController: NavHostController,
@@ -60,9 +59,8 @@ fun MainRoute(
         initialValue = false
     )
 
-    val defaultBrowser by viewModel.defaultBrowser.collectAsStateWithLifecycle(
-        minActiveState = Lifecycle.State.RESUMED,
-        initialValue = true
+    val defaultBrowser by viewModel.defaultBrowser.collectRefreshableAsStateWithLifecycle(
+        minActiveState = Lifecycle.State.RESUMED
     )
 
     val activity = LocalActivity.current
@@ -131,7 +129,7 @@ fun MainRoute(
                     onClick = {
                         coroutineScope.launch {
                             if (!viewModel.updateMiuiAutoStartAppOp(activity)) {
-                                activity?.showToast(
+                                activity?.showToastSuspending(
                                     textId = R.string.settings_main_miui_compat__text_request_failed,
                                     duration = Toast.LENGTH_LONG
                                 )

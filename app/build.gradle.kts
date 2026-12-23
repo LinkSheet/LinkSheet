@@ -283,6 +283,7 @@ dependencies {
     implementation(project(":lib-scaffold"))
     implementation(project(":test-fake"))
 
+    testImplementation("app.cash.turbine:turbine:1.2.1")
     testImplementation(project(":test-core"))
     testImplementation(project(":test-koin"))
     androidTestImplementation(project(":test-koin"))

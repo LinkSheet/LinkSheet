@@ -2,43 +2,48 @@ package fe.linksheet.usecase
 
 import android.content.ClipboardManager
 import android.net.Uri
-import app.linksheet.api.preference.AppPreferenceRepository
 import fe.composekit.extension.getFirstText
 import fe.composekit.extension.setText
 import fe.composekit.mozilla.components.support.base.log.logger.Logger
-import fe.composekit.preference.asFlow
-import fe.linksheet.module.preference.app.AppPreferences
+import fe.linksheet.util.intent.parser.IntentParser
 import fe.linksheet.web.UriUtil
 import fe.std.coroutines.RefreshableStateFlow
 import fe.std.coroutines.asStateFlow
-import kotlinx.coroutines.CoroutineDispatcher
+import fe.std.result.getOrNull
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 
 class ClipboardUseCase(
-    private val repository: AppPreferenceRepository,
+    private val isPermittedFlow: StateFlow<Boolean>,
+    private val extractUrl: () -> Boolean,
+    private val parseTextUrlsToHttps: () -> Boolean,
     private val clipboardManager: ClipboardManager,
     private val coroutineScope: CoroutineScope,
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : AutoCloseable {
+) {
     private val logger = Logger("ClipboardUseCase")
-    private val isPermittedFlow = repository.asFlow(AppPreferences.homeClipboardCard)
     private val _contentFlow = RefreshableStateFlow { readClipboard() }
     val contentFlow = _contentFlow.asStateFlow()
 
-    private val listener = ClipboardManager.OnPrimaryClipChangedListener {
-        coroutineScope.launch {
-            contentFlow.refresh()
+    private fun observeClipboardChanges(): Flow<Unit> {
+        return callbackFlow {
+            val listener = ClipboardManager.OnPrimaryClipChangedListener { trySend(Unit) }
+            clipboardManager.addPrimaryClipChangedListener(listener)
+            awaitClose {
+                clipboardManager.removePrimaryClipChangedListener(listener)
+            }
         }
     }
 
     fun init() {
         logger.debug("init")
-        clipboardManager.addPrimaryClipChangedListener(listener)
+        val changeFlow = observeClipboardChanges()
         coroutineScope.launch {
-            isPermittedFlow.collect {
-                logger.debug("Permission changed to $it, refreshing")
+            merge(changeFlow, isPermittedFlow).collect {
                 contentFlow.refresh()
             }
         }
@@ -68,11 +73,11 @@ class ClipboardUseCase(
     }
 
     private fun tryParseUriString(uriStr: String): Uri? {
+        if (extractUrl()) {
+            val result = IntentParser.parseText(uriStr, parseTextUrlsToHttps())
+            return result.getOrNull()
+        }
         return UriUtil.parseWebUriStrict(uriStr)
-    }
-
-    override fun close() {
-        clipboardManager.removePrimaryClipChangedListener(listener)
     }
 }
 

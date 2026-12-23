@@ -553,4 +553,5 @@
     <string name="settings_privacy_incognito_delete_dialog__subtitle_delete_data">この操作は元に戻せません！</string>
     <string name="onboarding_2_enable_shizuku">Shizuku を有効にする</string>
     <string name="onboarding_2_select_manager">Shizuku マネージャーを選択</string>
+    <string name="text_editor__text_source_bottomsheet">ボトムシートから</string>
 </resources>

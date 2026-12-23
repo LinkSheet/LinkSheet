@@ -42,7 +42,10 @@ fun MiuiCompatCard(navigate: (Route) -> Unit, onClick: () -> Unit) {
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Button(
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error,
+                    contentColor = MaterialTheme.colorScheme.onError
+                ),
                 onClick = onClick
             ) {
                 Text(text = stringResource(id = R.string.settings_main_miui_compat__button_linksheet_auto_start_allow))

@@ -19,4 +19,7 @@
     <string name="settings_shizuku__divider_settings">Pengaturan</string>
     <string name="settings_shizuku__text_auto_disable_link_handling">Nonaktifkan otomatis penanganan tautan untuk aplikasi yang baru diinstal.</string>
     <string name="settings_shizuku__title_auto_disable_link_handling">Otomatis nonaktifkan penanganan tautan</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Ketuk di sini untuk mereset status verifikasi tautan aplikasi dari semua aplikasi, lalu tunggu beberapa menit sementara Android memverifikasi ulang. Anda tidak akan menerima konfirmasi. Memerlukan Shizuku.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Reset status verifikasi tautan aplikasi</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Permintaan verifikasi ulang telah diajukan</string>
 </resources>

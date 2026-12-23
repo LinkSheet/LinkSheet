@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="shizuku_integration">Shizuku 整合</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">輕觸以重設所有應用程式的連結驗證狀態。輕觸後 Android 將重新驗證連結，這將花上幾分鐘，並且在完成時不會發出確認訊息。這項作業需要 Shizuku。</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">重設應用程式連結驗證狀態</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">已要求重新驗證</string>
 </resources>

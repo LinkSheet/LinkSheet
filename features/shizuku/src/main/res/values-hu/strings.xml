@@ -5,4 +5,7 @@
     <string name="shizuku_integration_no_permission_explainer">Koppintson ide a Shizuku engedélykéréséhez.</string>
     <string name="shizuku_integration_not_setup_explainer">Bár nem feltétlenül szükséges a LinkSheet működéséhez, a Shizuku használata ajánlott. A telepítéshez koppints ide.</string>
     <string name="shizuku_integration">Shizuku integráció</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Koppintson ide az összes alkalmazás alkalmazáshivatkozás-ellenőrzés állapotának visszaállításához, majd várjon néhány percet, amíg az Android újra ellenőrzi őket. Nem fog visszaigazolást kapni. Shizuku kell hozzá.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Állítsa vissza az alkalmazáshivatkozás-ellenőrzés állapotát</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Újbóli ellenőrzés kérve</string>
 </resources>

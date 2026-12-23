@@ -5,4 +5,7 @@
     <string name="shizuku_integration_no_permission_explainer">Додирните овде да бисте затражили Shizuku дозволу.</string>
     <string name="shizuku_integration_not_setup_explainer">Иако није стриктно неопходно да би LinkSheet радио, препоручује се Shizuku. Додирните овде да бисте га инсталирали.</string>
     <string name="shizuku_integration">Shizuku интеграција</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Додирните овде да бисте ресетовали статус верификације линка апликације за све апликације, а затим сачекајте неколико минута док их Android поново верификује. Нећете добити потврду. Захтева Shizuku.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Ресетуј статус верификације линка апликације</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Поновна верификација неопходна</string>
 </resources>

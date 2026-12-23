@@ -5,4 +5,7 @@
     <string name="shizuku_integration_no_permission_explainer">انقر هنا لطلب إذن شيزوكو.</string>
     <string name="shizuku_integration_not_setup_explainer">في حين أنه ليس ضروريًا تمامًا لعمل ورقة الروابط ، يوصى باستخدام شيزوكو. اضغط هنا لتثبيته.</string>
     <string name="shizuku_integration">دمج شيزوكو</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">انقر هنا لإعادة تعيين حالة التحقق من رابط التطبيق لجميع التطبيقات، ثم انتظر بضع دقائق بينما يقوم Android بإعادة التحقق منها. لن تتلقى تأكيدًا. يتطلب Shizuku.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">إعادة تعيين حالة التحقق من رابط التطبيق</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">تم طلب إعادة التحقق</string>
 </resources>

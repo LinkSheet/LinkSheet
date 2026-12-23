@@ -310,7 +310,6 @@
     <string name="settings_verified_link_handlers__text_browser">Navigateur</string>
     <string name="tap_customization_dialog_title_long_tap">Long tapotement</string>
     <string name="link_handle_failed_text">LinkSheet ne peut pas gérer ce lien car il semble incorrect. Vous pouvez le modifier ci-dessous, puis réessayer. Vous pouvez également effectuer une recherche sur le Web.</string>
-    <string name="settings_shizuku__text_reset_app_link_verification">Tapez ici pour réinitialiser le statut de vérification du lien avec l\'application pour toutes les applications, puis attendez quelques minutes pendant qu\'Android les revérifie. Vous ne recevrez pas de confirmation. Nécessite Shizuku.</string>
     <string name="settings_main_setup_success__button_change_browser">Navigateur par défaut</string>
     <plurals name="settings_verified_link_handlers__text_app_host_info">
         <item quantity="one">%d hôte : %s</item>
@@ -357,8 +356,6 @@
     <string name="retry">Réessayer</string>
     <string name="something_went_wrong">Un problème s\'est produit, veuillez réessayer.</string>
     <string name="resolve_activity_failure">Impossible de résoudre l\'activité !</string>
-    <string name="settings_shizuku__title_reset_app_link_verification">Réinitialiser le statut de vérification du lien de l\'application</string>
-    <string name="settings_shizuku__toast_reset_app_link_verification">Re-vérification demandée</string>
     <string name="customization">Personnalisation</string>
     <string name="settings__title_shortcuts">Raccourcis</string>
     <string name="settings_shortcuts__title_default_browser">Navigateur par défaut</string>

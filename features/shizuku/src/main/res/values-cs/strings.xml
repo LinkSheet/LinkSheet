@@ -5,4 +5,7 @@
     <string name="shizuku_integration_no_permission_explainer">Klepněte sem pro vyžádání oprávnění Shizuku.</string>
     <string name="shizuku_integration_not_setup_explainer">Přestože není pro fungování LinkSheetu nezbytně nutný, je doporučeno používat službu Shizuku. Klepnutím sem ji nainstalujete.</string>
     <string name="shizuku_integration">Integrace Shizuku</string>
+    <string name="settings_shizuku__text_reset_app_link_verification">Klepněte sem pro resetování statusu ověřených odkazů u všech aplikací, poté počkejte několik minut, než je systém Android znovu ověří. Potvrzení neobdržíte. Vyžaduje Shizuku.</string>
+    <string name="settings_shizuku__title_reset_app_link_verification">Resetovat status ověřených odkazů aplikací</string>
+    <string name="settings_shizuku__toast_reset_app_link_verification">Vyžádáno opětovné ověření</string>
 </resources>

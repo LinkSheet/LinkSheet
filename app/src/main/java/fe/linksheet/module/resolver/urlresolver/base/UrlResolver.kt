@@ -160,7 +160,7 @@ class UrlResolver(
 
             val result = task.getForInputUrl(uriString)
             if (result != null) {
-                val (_, url) = result
+                val [_, url] = result
                 val cachedUrl = url ?: return null
 
                 logger.debug { "From local cache: $cachedUrl" }

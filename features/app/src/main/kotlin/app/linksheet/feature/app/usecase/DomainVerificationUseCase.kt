@@ -72,7 +72,7 @@ class DomainVerificationUseCase(
         val stateVerified = mutableListOf<String>()
 
         if (verificationState is VerificationState) {
-            for ((domain, state) in verificationState.hostToStateMap) {
+            for ([domain, state] in verificationState.hostToStateMap) {
                 when (state) {
                     DomainVerificationUserState.DOMAIN_STATE_NONE -> stateNone.add(domain)
                     DomainVerificationUserState.DOMAIN_STATE_SELECTED -> stateSelected.add(domain)

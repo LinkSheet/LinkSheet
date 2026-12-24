@@ -77,7 +77,7 @@ sealed class LogEntry(
             val splitLine = line.split(" ")
             if (splitLine.size != 5) return null
 
-            val (type, unixMillis, prefix, message, redactedMessage) = splitLine
+            val [type, unixMillis, prefix, message, redactedMessage] = splitLine
             return DefaultLogEntry(
                 type,
                 unixMillis.toLong(),

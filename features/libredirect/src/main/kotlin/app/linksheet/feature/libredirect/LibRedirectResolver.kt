@@ -54,7 +54,7 @@ class LibRedirectResolver(
         if (service == null || !stateRepository.isEnabled(service.key)) return LibRedirectResult.NotRedirected
 
         val savedDefault = defaultRepository.getByServiceKey(service.key).firstOrNull()
-        val (frontendKey, instanceUrl) = getFrontendAndInstance(service, savedDefault)
+        val [frontendKey, instanceUrl] = getFrontendAndInstance(service, savedDefault)
 
         val redirected = when {
             jsEngine -> redirectZipline(url, frontendKey, instanceUrl)

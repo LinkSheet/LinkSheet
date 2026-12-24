@@ -30,7 +30,7 @@ fun <T> ConnectedToggleButtonFlowRow(
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        for ((index, item) in items.withIndex()) {
+        for ([index, item] in items.withIndex()) {
             ToggleButton(
                 modifier = Modifier.semantics { role = Role.RadioButton },
                 checked = item == current,

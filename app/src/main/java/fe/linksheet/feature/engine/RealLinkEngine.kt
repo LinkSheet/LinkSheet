@@ -90,7 +90,7 @@ class RealLinkEngine(
     }
 
     private fun Map<Scenario, List<ExpressionRule>>.toEngineScenarios(settings: IntentResolverSettings): List<EngineScenario> {
-        return map { (scenario, expressions) ->
+        return map { [scenario, expressions] ->
             val rules = expressions.map { it.toRule() }
             scenario.toEngineScenario(settings, rules)
         }

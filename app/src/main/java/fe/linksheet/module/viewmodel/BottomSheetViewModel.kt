@@ -170,7 +170,7 @@ class BottomSheetViewModel(
         get() = component?.let { it.packageName to it } ?: (`package` to null)
 
     private suspend fun persistSelectedIntent(intent: Intent, always: Boolean) {
-        val (packageName, component) = intent.pkgCmp
+        val [packageName, component] = intent.pkgCmp
 
         if (packageName == null && component == null) {
             logger.error("Passed intent does neither have a package, nor a component, can't persist")

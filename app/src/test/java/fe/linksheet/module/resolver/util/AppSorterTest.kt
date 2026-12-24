@@ -46,14 +46,14 @@ class AppSorterTest : BaseUnitTest {
 
     @org.junit.Test
     fun `returnLastChosen true, alwaysPreferred false`() {
-        val (_, filtered) = sorter.sort(appList, app, emptyMap(), false)
+        val [_, filtered] = sorter.sort(appList, app, emptyMap(), false)
         assertThat(filtered).isNull()
     }
 
     @org.junit.Test
     fun `alwaysPreferred true`() {
         fun runTest(returnLastChosen: Boolean): ActivityAppInfo? {
-            val (_, filtered) = sorter.sort(appList, appAlwaysPreferred, emptyMap(), returnLastChosen)
+            val [_, filtered] = sorter.sort(appList, appAlwaysPreferred, emptyMap(), returnLastChosen)
             return filtered
         }
 

@@ -118,7 +118,7 @@ class LinkEngine(
             if (beforeStepResult is SkipStep) continue
 
             emitEvent(stepStart)
-            val (hasNewUrl, resultUrl) = runStep(context, step, mutUrl)
+            val [hasNewUrl, resultUrl] = runStep(context, step, mutUrl)
 
             val stepEnd = StepEnd(depth, step, url, hasNewUrl, resultUrl)
             val afterStepResult =

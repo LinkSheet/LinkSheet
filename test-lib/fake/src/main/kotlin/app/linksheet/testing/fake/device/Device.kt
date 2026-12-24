@@ -27,7 +27,7 @@ fun parseTestBuildProperties(buildProperties: String): Map<String, String> {
             var mutLine = line.trim()
             if (mutLine.isBlank() || mutLine.startsWith("#") || !mutLine.contains("=")) continue
 
-            val (name, value) = mutLine.split("=")
+            val [name, value] = mutLine.split("=")
             put(name, value)
         }
     }

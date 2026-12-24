@@ -35,7 +35,7 @@ import kotlinx.parcelize.RawValue
 import app.linksheet.compose.R as CommonR
 
 fun Map<String, Boolean>.createResult(selectedStates: Map<String, Boolean>): List<HostState> {
-    return mapNotNull { (host, initialState) ->
+    return mapNotNull { [host, initialState] ->
         val currentState = selectedStates[host] ?: return@mapNotNull  null
         HostState(host, initialState, currentState)
     }

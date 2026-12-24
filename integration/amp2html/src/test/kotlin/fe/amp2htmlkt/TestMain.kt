@@ -18,7 +18,7 @@ class TestMain {
 //            "https://amp.cnn.com/cnn/2023/06/19/europe/titanic-shipwreck-vessel-missing-intl/index.html" to "https://www.cnn.com/2023/06/19/europe/titanic-shipwreck-vessel-missing-intl/index.html"
         )
 
-        map.forEach { (ampUrl, expectedCanonical) ->
+        map.forEach { [ampUrl, expectedCanonical] ->
             val ampUri = URI.create(ampUrl)
             val foundCanonical = request.get(ampUrl).getGZIPOrDefaultStream()?.use {
                 Amp2Html.getNonAmpLink(it, ampUri.host)

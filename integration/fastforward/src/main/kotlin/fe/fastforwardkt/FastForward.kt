@@ -321,7 +321,7 @@ object FastForward {
     }
 
     fun getRuleRedirect(url: String, debugWriter: PrintStream? = null): String? {
-        FastForwardRules.rules.map { (key, regexes) ->
+        FastForwardRules.rules.map { [key, regexes] ->
             val rule = Rules.rulesCached[key]
             if (rule != null) {
                 regexes.forEach { regex ->

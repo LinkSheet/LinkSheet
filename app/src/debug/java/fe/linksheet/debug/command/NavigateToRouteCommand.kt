@@ -81,7 +81,7 @@ object NavigateToRouteCommand : DebugCommand<NavigateToRouteCommand>(
         }
         val kclass = classResult.value
         val arguments = destination.arguments
-        for ((key, navArg) in arguments) {
+        for ([key, navArg] in arguments) {
             if (!argBundle.containsKey(key) && !navArg.isNullable && !navArg.isDefaultValuePresent) {
                 logger.error("Argument '$key' is missing")
                 return null

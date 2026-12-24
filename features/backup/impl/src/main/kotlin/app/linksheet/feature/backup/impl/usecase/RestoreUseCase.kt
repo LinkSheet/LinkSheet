@@ -61,7 +61,7 @@ class RestoreUseCase internal constructor(
 
             is BackupSchemaV1 -> {
                 if (data.preferences != null) {
-                    for ((name, prefs) in data.preferences) {
+                    for ([name, prefs] in data.preferences) {
                         val holder = configuration.preferenceBackups.firstOrNull { it.type.name == name } ?: continue
                         entries.addAll(importPreferences(holder, prefs, settings))
                     }
@@ -82,7 +82,7 @@ class RestoreUseCase internal constructor(
                         }
                     }
 
-                    for ((holder, models) in map) {
+                    for ([holder, models] in map) {
                         if (holder == null) continue
                         val results = holder.repository.importModels(settings, models) ?: continue
                         for ((entity, model, id) in results) {
@@ -163,7 +163,7 @@ class RestoreUseCase internal constructor(
         }
 
         holder.repository.suspendingEdit {
-            for ((preference, newValue) in mappedPreferences) {
+            for ([preference, newValue] in mappedPreferences) {
                 val result = updateOne(preference, newValue)
                 entries.add(result)
             }

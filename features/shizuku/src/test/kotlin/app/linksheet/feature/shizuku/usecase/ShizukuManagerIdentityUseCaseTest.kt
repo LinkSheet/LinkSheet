@@ -153,7 +153,7 @@ internal class ShizukuManagerIdentityUseCaseTestSuiteImpl : RobolectricTestSuite
                 selection.copy(certs = listOf(pinB.value)),
         )
 
-        for ((signatureModel, expected) in signatureModels) {
+        for ([signatureModel, expected] in signatureModels) {
             val useCase = ShizukuManagerIdentityUseCase(getSignatureInfo = { signatureModel })
             assertThat(useCase.createShizukuManager(packageName)).isEqualTo(expected)
         }
@@ -166,7 +166,7 @@ internal class ShizukuManagerIdentityUseCaseTestSuiteImpl : RobolectricTestSuite
                 selection.copy(certs = listOf(pinA.value, pinB.value), multipleSigners = true),
         )
 
-        for ((signatureModel, expected) in signatureModels) {
+        for ([signatureModel, expected] in signatureModels) {
             val useCase = ShizukuManagerIdentityUseCase(getSignatureInfo = { signatureModel })
             assertThat(useCase.createShizukuManager(packageName)).isEqualTo(expected)
         }

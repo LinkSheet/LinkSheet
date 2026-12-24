@@ -34,7 +34,7 @@ fun WhitelistedBrowsersSettingsRoute(
         appListModel = viewModel.appListModel,
         onBackPressed = onBackPressed
     ) { item, padding, shape ->
-        val (isWhitelisted, isSourcePackageNameOnly) = remember(whitelisted, item) {
+        val [isWhitelisted, isSourcePackageNameOnly] = remember(whitelisted, item) {
             whitelisted?.mapBrowserState(item) ?: FalsePair
         }
         CheckboxListItem(

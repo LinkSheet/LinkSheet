@@ -70,7 +70,7 @@ class FollowRedirectsLocalSource(private val client: HttpClient) : FollowRedirec
     }
 
     private fun RefreshHeader.isValid(): String? {
-        val (delay, refreshUrl) = this
+        val [delay, refreshUrl] = this
         if (delay != 0) return null
         // Check if parsable
         parseUrl(refreshUrl) ?: return null

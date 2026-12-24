@@ -99,7 +99,7 @@ object Experiments : PreferenceDefinition(
     fun getActive(repository: ExperimentRepository): List<String> {
         val active = mutableListOf<String>()
 
-        for ((key, pref) in all) {
+        for ([key, pref] in all) {
             if (pref is Preference.Boolean && repository.get(pref)) active.add(key)
         }
 

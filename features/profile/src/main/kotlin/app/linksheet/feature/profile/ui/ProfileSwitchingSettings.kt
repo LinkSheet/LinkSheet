@@ -156,8 +156,8 @@ private fun ProfileSwitchingSettingsRouteInternal(
 
                 group(
                     list = userProfileInfo.otherHandles,
-                    key = { (handle, _) -> handle }
-                ) { (_, crossProfile), padding, shape ->
+                    key = { [handle, _] -> handle }
+                ) { [_, crossProfile], padding, shape ->
                     OtherProfiles(
                         shape = shape,
                         padding = padding,

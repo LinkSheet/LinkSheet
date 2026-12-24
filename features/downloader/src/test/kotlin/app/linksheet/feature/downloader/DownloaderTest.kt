@@ -64,7 +64,7 @@ internal class DownloaderTest : BaseUnitTest {
             DownloadCheckResult.MimeTypeDetectionFailed to "https://test.com/yeet",
             DownloadCheckResult.MimeTypeDetectionFailed to "https://test.com/yeet.",
             DownloadCheckResult.MimeTypeDetectionFailed to "https://test.com/.yeet",
-        ).forEach { (expected, inputUrl) ->
+        ).forEach { [expected, inputUrl] ->
             assertEquals(expected, downloader.checkIsNonHtmlFileEnding(inputUrl.toStdUrlOrThrow()))
         }
 
@@ -75,7 +75,7 @@ internal class DownloaderTest : BaseUnitTest {
         mapOf(
             "test.jpg" to "https://test.com/test.jpg",
             "test.yeet.jpg" to "https://test.com/test.yeet.jpg",
-        ).forEach { (expectedFile, inputUrl) ->
+        ).forEach { [expectedFile, inputUrl] ->
             val downloadable = downloader.checkIsNonHtmlFileEnding(inputUrl.toStdUrlOrThrow())
             assertIs<DownloadCheckResult.Downloadable>(downloadable)
             assertEquals(expectedFile, downloadable.fileName)

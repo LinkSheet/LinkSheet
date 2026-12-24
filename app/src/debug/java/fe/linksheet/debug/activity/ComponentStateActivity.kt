@@ -79,7 +79,7 @@ private fun ComponentStateScreen(context: Context) {
         Button(onClick = { scope.launch { stateFlow.refresh() }}) {
             Text(text = "Refresh")
         }
-        for ((flag, key) in settingFlags) {
+        for ([flag, key] in settingFlags) {
             Button(onClick = {
                 context.packageManager.setComponentEnabledSetting(
                     searchComponent,

@@ -5,7 +5,7 @@ import kotlin.collections.contains
 
 class MarkdownTable {
     fun create(rows: List<SqlRow>): String {
-        val (widths, uniqueColumns) = getWidth(rows)
+        val [widths, uniqueColumns] = getWidth(rows)
         val table = createTable(uniqueColumns, rows, widths)
 
         return table
@@ -18,7 +18,7 @@ class MarkdownTable {
         val header = StringBuilder()
         val header2 = StringBuilder()
         var i = 0
-        for ((name, column) in columns) {
+        for ([name, column] in columns) {
             val width = widths[name] ?: 0
             val paddedName = name.padEnd(width)
             val divider = "-".repeat(width)
@@ -43,7 +43,7 @@ class MarkdownTable {
     private fun StringBuilder.appendRow(uniqueColumns: Map<String, Column<*>>, row: SqlRow, widths: Map<String, Int>) {
         var i = 0
 
-        for ((name, _) in uniqueColumns) {
+        for ([name, _] in uniqueColumns) {
             val width = widths[name] ?: 0
             val column = row.columns[name]
             val value = column?.value?.toString() ?: ""
@@ -68,7 +68,7 @@ class MarkdownTable {
         rows: List<SqlRow>,
         widths: Map<String, Int>,
     ): String {
-        val (header, header2) = createTableHeader(uniqueColumns, widths)
+        val [header, header2] = createTableHeader(uniqueColumns, widths)
         return buildString {
             for ((row, _, isFirst, isLast) in rows.withElementInfo()) {
                 if (isFirst) {
@@ -86,7 +86,7 @@ class MarkdownTable {
         val widths = mutableMapOf<String, Int>()
         val uniqueColumns = mutableMapOf<String, Column<*>>()
         for (row in rows) {
-            for ((name, column) in row.columns) {
+            for ([name, column] in row.columns) {
                 val str = column.value.toString()
                 var existing = widths[name]
                 if (existing == null) {

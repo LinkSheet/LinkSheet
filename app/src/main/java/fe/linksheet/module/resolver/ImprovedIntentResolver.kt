@@ -310,7 +310,7 @@ class ImprovedIntentResolver(
         )
 
         emitEvent(ResolveEvent.SortingApps)
-        val (sorted, filtered) = appSorter.sort(
+        val [sorted, filtered] = appSorter.sort(
             appList,
             app,
             lastUsedApps,
@@ -411,7 +411,7 @@ class ImprovedIntentResolver(
         val lastUsedApps = repository.getLastUsedForHostGroupedByPackage(uri)
             ?: return@withContext emptyMap()
 
-        val (result, delete) = packageLauncherService.hasLauncher(lastUsedApps.keys)
+        val [result, delete] = packageLauncherService.hasLauncher(lastUsedApps.keys)
         if (delete.isNotEmpty()) repository.delete(delete)
 
         lastUsedApps.filter { it.key in result }.toMap()

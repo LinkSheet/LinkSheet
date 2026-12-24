@@ -44,7 +44,7 @@ class ClearURLsLinkModifier(
             url = url.toString(),
             settings = ClearUrlSettings(skipUnchanged = skipUnchanged())
         )
-        result?.let { (url, operations) ->
+        result?.let { [url, operations] ->
             ClearURLsModifyOutput(
                 url.toStdUrlOrThrow(),
                 operations

@@ -88,7 +88,7 @@ class VerifiedLinkHandlersViewModel(
                 val realAppPackages = realApps.mapToSet { it.packageName }
                 val compatApps = _preferredApps.firstOrNull()?.let { preferredAppMap ->
                     preferredAppMap.filter { it.key !in realAppPackages }
-                        .mapNotNull { (pkg, hosts) ->
+                        .mapNotNull { [pkg, hosts] ->
                             compatHelper.toDomainVerificationAppInfo(pkg, hosts)
                         }
                 }

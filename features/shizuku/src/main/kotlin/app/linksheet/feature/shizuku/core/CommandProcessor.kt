@@ -25,7 +25,7 @@ class CommandProcessor(
     fun init() = scope.launch {
         allowed.combine(userServiceFlow) { allowed, userService -> allowed to userService }
             .distinctUntilChanged()
-            .collect { (allowed, service) ->
+            .collect { [allowed, service] ->
                 logger.debug { "commandProcessor collect($allowed, $service)" }
                 updateActive(allowed, service)
             }

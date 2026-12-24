@@ -72,7 +72,7 @@ object TestPackageQueryManager : KoinComponent {
         if (hostToStateMap == null) return false
 
         // https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/services/core/java/com/android/server/pm/verify/domain/DomainVerificationService.java;l=1918
-        for ((domain, _) in hostToStateMap) {
+        for ([domain, _] in hostToStateMap) {
             if (domain.startsWith("*.") && host.endsWith(domain.substring(2))) {
                 return true
             }
@@ -124,7 +124,7 @@ object TestPackageQueryManager : KoinComponent {
             }
 
             if (matches.isNotEmpty()) {
-                val (filter, match) = matches.maxBy { (_, match) -> match }
+                val [filter, match] = matches.maxBy { [_, match] -> match }
 
 
 

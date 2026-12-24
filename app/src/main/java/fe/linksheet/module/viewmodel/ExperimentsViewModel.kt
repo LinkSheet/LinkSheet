@@ -29,7 +29,7 @@ class ExperimentsViewModel(
 
     fun resetAll() {
         for (experiment in visibleExperiments) {
-            for ((key, def) in experiment.defaultValues) {
+            for ([key, def] in experiment.defaultValues) {
                 stateMap[key]!!.invoke(def)
             }
         }

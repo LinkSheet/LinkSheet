@@ -170,7 +170,7 @@ class LinkEngineIntentResolver(
             return@scope IntentResolveResult.NoScenarioFound
         }
 
-        val (_, result) = scenario.run(startUrl, context)
+        val [_, result] = scenario.run(startUrl, context)
         if (result is IntentEngineResult) {
             return@scope IntentResolveResult.IntentResult(result.intent)
         }
@@ -224,7 +224,7 @@ class LinkEngineIntentResolver(
         )
 
         emitEvent(ResolveEvent.SortingApps)
-        val (sorted, filtered) = appSorter.sort(
+        val [sorted, filtered] = appSorter.sort(
             appList = appList,
             lastChosen = app,
             historyMap = lastUsedApps,
@@ -296,7 +296,7 @@ class LinkEngineIntentResolver(
         val lastUsedApps = repository.getLastUsedForHostGroupedByPackage(uri)
             ?: return@withContext emptyMap()
 
-        val (result, delete) = packageLauncherService.hasLauncher(lastUsedApps.keys)
+        val [result, delete] = packageLauncherService.hasLauncher(lastUsedApps.keys)
         if (delete.isNotEmpty()) repository.delete(delete)
 
         lastUsedApps.filter { it.key in result }.toMap()

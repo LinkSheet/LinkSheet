@@ -58,7 +58,7 @@ class LibRedirectServiceSettingsViewModel(
         transform: Pair<ServiceSettings, LibRedirectDefault?>,
         handleSideEffect: ProduceSideEffect<LibRedirectDefault>
     ): SelectedFrontend {
-        val (settings, stored) = transform
+        val [settings, stored] = transform
 //        userInstanceRepository.getByServiceAndFrontendOrNull(serviceKey)
 
         if (stored == null) {

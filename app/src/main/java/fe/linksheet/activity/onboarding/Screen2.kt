@@ -30,15 +30,15 @@ import fe.composekit.preference.collectAsStateWithLifecycle
 import fe.linksheet.R
 
 
-internal fun ShizukuStatus.stringRes(enabled: Boolean): Int = when {
-    !installed -> R.string.onboarding_2_install_shizuku
-    !validSignature -> R.string.onboarding_2_select_manager
-    !enabled -> R.string.onboarding_2_enable_shizuku
-    !running -> R.string.onboarding_2_start_shizuku
-    !permission -> R.string.onboarding_2_request_shizuku_permission
-    else -> R.string.onboarding_2_shizuku_enabled
+internal fun ShizukuStatus.stringRes(enabled: Boolean): Int {
+    return when (this) {
+        is ShizukuStatus.SelectedManagerNotInstalled -> R.string.onboarding_2_install_shizuku
+        is ShizukuStatus.SelectedHasIncorrectSignature -> R.string.onboarding_2_select_manager
+        is ShizukuStatus.RuntimeStatus if !running -> R.string.onboarding_2_start_shizuku
+        is ShizukuStatus.RuntimeStatus if permission == false -> R.string.onboarding_2_request_shizuku_permission
+        else -> if (enabled) R.string.onboarding_2_enable_shizuku else R.string.onboarding_2_shizuku_enabled
+    }
 }
-
 
 @Composable
 fun Screen2(
@@ -124,13 +124,12 @@ fun Screen2(
                             modifier = Modifier.height(50.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                             onClick = {
-                                when {
-                                    !status.installed -> useCase.openShizukuWeb(activity)
-                                    !status.validSignature -> showManagerPicker = true
-                                    !enabled -> enableShizuku(true)
-                                    !status.running -> useCase.startManager(activity)
-                                    !status.permission -> useCase.requestPermission()
-                                    else -> onNextClick()
+                                when(status) {
+                                    is ShizukuStatus.SelectedManagerNotInstalled -> useCase.openShizukuWeb(activity)
+                                    is ShizukuStatus.SelectedHasIncorrectSignature -> showManagerPicker = true
+                                    is ShizukuStatus.RuntimeStatus if !(status as ShizukuStatus.RuntimeStatus).running -> useCase.startManager(activity)
+                                    is ShizukuStatus.RuntimeStatus if (status as ShizukuStatus.RuntimeStatus).permission == false -> useCase.requestPermission()
+                                    else -> if(!enabled) enableShizuku(true) else onNextClick()
                                 }
                             }
                         ) {

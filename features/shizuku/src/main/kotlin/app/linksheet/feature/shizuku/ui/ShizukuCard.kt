@@ -13,6 +13,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.linksheet.feature.shizuku.R
 import app.linksheet.feature.shizuku.service.ShizukuStatus
+import app.linksheet.feature.shizuku.service.allOk
 import app.linksheet.feature.shizuku.usecase.ShizukuStatusUseCase
 import fe.android.compose.icon.iconPainter
 import fe.android.compose.text.StringResourceContent.Companion.textContent
@@ -49,11 +50,12 @@ private fun ShizukuCardInternal(
 ) {
     AlertCard(
         onClick = {
-            when {
-                !status.installed -> openWeb()
-                !status.validSignature -> selectManager()
-                !status.running -> openManager()
-                !status.permission -> requestPermission()
+            when (status) {
+                is ShizukuStatus.SelectedManagerNotInstalled -> openWeb()
+                is ShizukuStatus.SelectedHasIncorrectSignature -> selectManager()
+                is ShizukuStatus.RuntimeStatus if !status.running -> openManager()
+                is ShizukuStatus.RuntimeStatus if status.permission == false -> requestPermission()
+                else -> {}
             }
         },
         colors = CardDefaults.cardColors(
@@ -68,10 +70,10 @@ private fun ShizukuCardInternal(
 }
 
 internal val ShizukuStatus.stringRes: Int
-    get() = when {
-        !installed -> R.string.shizuku_integration_not_setup_explainer
-        !validSignature -> R.string.settings_shizuku__text_signature_mismatch
-        !running -> R.string.shizuku_not_running_explainer
-        !permission -> R.string.shizuku_integration_no_permission_explainer
+    get() = when(this) {
+        is ShizukuStatus.SelectedManagerNotInstalled -> R.string.shizuku_integration_not_setup_explainer
+        is ShizukuStatus.SelectedHasIncorrectSignature-> R.string.settings_shizuku__text_signature_mismatch
+        is ShizukuStatus.RuntimeStatus if !running -> R.string.shizuku_not_running_explainer
+        is ShizukuStatus.RuntimeStatus if permission == false -> R.string.shizuku_integration_no_permission_explainer
         else -> R.string.shizuku_integration_enabled_explainer
     }

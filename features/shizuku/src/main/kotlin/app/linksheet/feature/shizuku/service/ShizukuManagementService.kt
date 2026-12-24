@@ -11,8 +11,8 @@ import androidx.lifecycle.lifecycleScope
 import app.linksheet.api.eventbus.BroadcastEventBus
 import app.linksheet.api.eventbus.IntentEventHandler
 import app.linksheet.feature.shizuku.IShizukuUserService
-import app.linksheet.feature.shizuku.core.AutoDisableHandler
 import app.linksheet.feature.shizuku.core.AppLinkTarget
+import app.linksheet.feature.shizuku.core.AutoDisableHandler
 import app.linksheet.feature.shizuku.core.CommandProcessor
 import app.linksheet.feature.shizuku.core.ShizukuPackageManager
 import app.linksheet.feature.shizuku.preference.ShizukuManager
@@ -153,20 +153,21 @@ class ShizukuManagementService(
 
     private fun computeShizukuStatus(): ShizukuStatus {
         val managerIdentity = managerIdentity ?: return ShizukuStatus.Unknown
-        if (managerIdentity is ShizukuManagerIdentity.NotSelected || managerIdentity is ShizukuManagerIdentity.NotInstalled) {
-            return ShizukuStatus(installed = false, validSignature = false, running = false, permission = false)
+        if (managerIdentity is ShizukuManagerIdentity.NotSelected) {
+            return ShizukuStatus.NoManagerSelected
+        }
+        if (managerIdentity is ShizukuManagerIdentity.NotInstalled) {
+            return ShizukuStatus.SelectedManagerNotInstalled
         }
         if (managerIdentity is ShizukuManagerIdentity.CertMismatch) {
-            return ShizukuStatus(installed = true, validSignature = false, running = false, permission = false)
+            return ShizukuStatus.SelectedHasIncorrectSignature
         }
 
         val running = isShizukuRunning()
-        return ShizukuStatus(
-            installed = true,
-            validSignature = true,
-            running = running,
-            permission = if (running) checkPermission() else false
-        )
+        if(!running) {
+            return ShizukuStatus.RuntimeStatus(running = false, permission = null)
+        }
+        return ShizukuStatus.RuntimeStatus(running = true, permission = checkPermission())
     }
 
     fun requestPermission() {

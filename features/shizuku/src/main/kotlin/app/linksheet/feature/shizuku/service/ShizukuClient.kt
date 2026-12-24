@@ -65,14 +65,14 @@ class ShizukuClient(
             else -> false
         }
 
-        val transition = reduceShizukuClientState(
+        (val nextState, val effects) = reduceShizukuClientState(
             state = bindingState,
             event = event,
             allowed = allowed,
             permissionGranted = permissionGranted,
         ) ?: return
-        bindingState = transition.nextState
-        for (effect in transition.effects) {
+        bindingState = nextState
+        for (effect in effects) {
             execute(effect)
         }
     }
@@ -88,10 +88,14 @@ class ShizukuClient(
             }
 
             Effect.Unbind -> {
-                val result = wrappedShizuku.unbindUserService(serviceArgs, this)
-                if (result.isFailure()) {
-                    logger.error("Failed to unbind Shizuku user service", result.exception)
+                val pingBinderResult = wrappedShizuku.pingBinder()
+                if (pingBinderResult.getOrNull() == true) {
+                    val unbindResult = wrappedShizuku.unbindUserService(serviceArgs, this)
+                    if (unbindResult.isFailure()) {
+                        logger.error("Failed to unbind Shizuku user service", unbindResult.exception)
+                    }
                 }
+
                 userServiceFlow.tryEmit(null)
             }
             Effect.RefreshStatus -> requestStatusRefresh()

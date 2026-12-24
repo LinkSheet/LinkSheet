@@ -14,6 +14,7 @@ import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,6 +47,7 @@ import fe.composekit.component.list.column.SaneLazyColumnDefaults
 import fe.composekit.component.list.column.group.horizontalDividerItem
 import fe.composekit.component.list.column.group.spacerItem
 import fe.composekit.component.list.column.shape.ShapeListItem
+import fe.composekit.component.list.item.EnabledContent
 import fe.composekit.component.list.item.toEnabledContentSet
 import fe.composekit.core.AndroidVersion
 import fe.composekit.layout.column.SaneLazyListScope
@@ -72,6 +74,7 @@ fun ShizukuSettingsRoute(
     )
     val selectedManagerAppInfo by viewModel.managerAppInfo.collectAsStateWithLifecycle()
 
+    // TODO: Having status and selectedManagerAppInfo makes it possible to produce inconsistent states, should be refactored somehow
     ShizukuSettingsRouteInternal(
         onBackPressed = onBackPressed,
         status = status,
@@ -109,13 +112,18 @@ private fun ShizukuSettingsRouteInternal(
     autoDisableLinkHandlingPref: BooleanVmPref,
     selectedManagerAppInfo: AppInfo?,
 ) {
-    val enable by enableShizukuPref.collectAsStateWithLifecycle()
+    val shizukuEnabled by enableShizukuPref.collectAsStateWithLifecycle()
+    val canUseSettings = remember(shizukuEnabled) {
+        status is ShizukuStatus.RuntimeStatus && status.running && status.permission == true
+    }
+
     SaneScaffoldSettingsPage(
         headline = stringResource(id = R.string.settings_shizuku__title_shizuku),
         onBackPressed = onBackPressed
     ) {
         item(key = R.string.settings_shizuku__title_enable_manager, contentType = ContentType.SingleGroupItem) {
             PreferenceDividedSwitchListItem(
+                enabled = if (selectedManagerAppInfo == null) EnabledContent.Main.set else EnabledContent.all,
                 statePreference = enableShizukuPref,
                 headlineContent = textContent(R.string.settings_shizuku__title_enable_manager),
                 supportingContent = when (selectedManagerAppInfo) {
@@ -131,7 +139,7 @@ private fun ShizukuSettingsRouteInternal(
 
         item {
             AnimatedVisibility(
-                visible = enable,
+                visible = shizukuEnabled && status !is ShizukuStatus.NoManagerSelected,
                 enter = expandVertically(
                     animationSpec = tween(180),
                     expandFrom = Alignment.Top
@@ -141,11 +149,11 @@ private fun ShizukuSettingsRouteInternal(
                 ),
             ) {
                 Box(modifier = Modifier.padding(top = SaneLazyColumnDefaults.DividerHeight)) {
-                    when {
-                        !status.installed -> NotInstalled(openWeb = openWeb)
-                        !status.validSignature -> SignatureMismatch(selectManager = selectManager)
-                        !status.running -> NotRunning(openManager = openManager)
-                        !status.permission -> NoPermission(requestPermission = requestPermission)
+                    when (status) {
+                        is ShizukuStatus.SelectedManagerNotInstalled -> NotInstalled(openWeb = openWeb)
+                        is ShizukuStatus.SelectedHasIncorrectSignature -> SignatureMismatch(selectManager = selectManager)
+                        is ShizukuStatus.RuntimeStatus if !status.running -> NotRunning(openManager = openManager)
+                        is ShizukuStatus.RuntimeStatus if status.permission == false -> NoPermission(requestPermission = requestPermission)
                         else -> Running(openManager = openManager)
                     }
                 }
@@ -170,7 +178,7 @@ private fun ShizukuSettingsRouteInternal(
                 contentType = ContentType.SingleGroupItem
             ) {
                 PreferenceSwitchListItem(
-                    enabled = enable.toEnabledContentSet(),
+                    enabled = canUseSettings.toEnabledContentSet(),
                     statePreference = autoDisableLinkHandlingPref,
                     headlineContent = textContent(R.string.settings_shizuku__title_auto_disable_link_handling),
                     supportingContent = textContent(R.string.settings_shizuku__text_auto_disable_link_handling),
@@ -192,7 +200,7 @@ private fun ShizukuSettingsRouteInternal(
 //            )
 
                 ShapeListItem(
-                    modifier = Modifier.enabled(enabled = enable),
+                    modifier = Modifier.enabled(enabled = canUseSettings),
                     baseModifier = CommonDefaults.BaseModifier,
                     headlineContent = textContent(R.string.settings_shizuku__title_reset_app_link_verification),
                     supportingContent = textContent(R.string.settings_shizuku__text_reset_app_link_verification),
@@ -202,7 +210,7 @@ private fun ShizukuSettingsRouteInternal(
                             contentAlignment = Alignment.Center
                         ) {
                             TextButton(
-                                enabled = enable,
+                                enabled = canUseSettings,
                                 onClick = resetAppLinks,
                                 contentPadding = ButtonDefaults.contentPaddingFor(
                                     ButtonDefaults.MinHeight,
@@ -374,40 +382,33 @@ private fun ShizukuRouteInternalPreview() {
 
 @Preview
 @Composable
+private fun ShizukuRouteNoManagerSelectedPreview() {
+    ShizukuPreviewBase(status = ShizukuStatus.NoManagerSelected)
+}
+
+@Preview
+@Composable
 private fun ShizukuRouteNotInstalledPreview() {
-    ShizukuPreviewBase(
-        status = ShizukuStatus(
-            installed = false,
-            validSignature = false,
-            permission = false,
-            running = false
-        )
-    )
+    ShizukuPreviewBase(status = ShizukuStatus.SelectedManagerNotInstalled)
 }
 
 @Preview
 @Composable
 private fun ShizukuRouteNoPermissionPreview() {
-    ShizukuPreviewBase(
-        status = ShizukuStatus(installed = true, validSignature = true, permission = false, running = true)
-    )
+    ShizukuPreviewBase(status = ShizukuStatus.RuntimeStatus(running = true, permission = false))
 }
 
 @Preview
 @Composable
 private fun ShizukuRouteNotRunningPreview() {
-    ShizukuPreviewBase(
-        status = ShizukuStatus(installed = true, validSignature = true, permission = true, running = false)
-    )
+    ShizukuPreviewBase(status = ShizukuStatus.RuntimeStatus(running = false, permission = false))
 }
 
 @Preview
 @Preview(uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun ShizukuRouteContentPreview() {
-    ShizukuPreviewBase(
-        status = ShizukuStatus(installed = true, validSignature = true, permission = true, running = true)
-    )
+    ShizukuPreviewBase(status = ShizukuStatus.RuntimeStatus(running = true, permission = true))
 }
 
 @Composable

@@ -41,7 +41,7 @@ inline fun <K, V> LazyListScope.items(
     key: (K) -> Any,
     contentType: (K) -> Any? = { null },
     crossinline itemContent: @Composable LazyItemScope.(K, V) -> Unit,
-) = items.forEach { (k, v) ->
+) = items.forEach { [k, v] ->
     item(key.invoke(k), contentType.invoke(k)) {
         itemContent(k, v)
     }

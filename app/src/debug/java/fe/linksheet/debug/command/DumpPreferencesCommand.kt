@@ -57,7 +57,7 @@ object DumpPreferencesCommand : DebugCommand<DumpPreferencesCommand>(
             if(actualPreferences.isEmpty()) continue
             logger.info("Dumping $title:")
 
-            for ((key, preference) in actualPreferences) {
+            for ([key, preference] in actualPreferences) {
                 val value = repo.getAnyAsString(preference)
                 logger.info("\t$key=$value (default=${preference.default})")
             }

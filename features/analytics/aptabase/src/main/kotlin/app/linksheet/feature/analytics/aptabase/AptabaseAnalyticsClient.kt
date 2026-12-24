@@ -11,8 +11,8 @@ import app.linksheet.feature.analytics.service.AnalyticsClient
 import app.linksheet.feature.analytics.service.AnalyticsEvent
 import app.linksheet.feature.analytics.service.TelemetryIdentityData
 import app.linksheet.lib.http.TaggedRequest
-import fe.composekit.mozilla.components.support.base.log.logger.Logger
 import fe.android.lifecycle.koin.extension.service
+import fe.composekit.mozilla.components.support.base.log.logger.Logger
 import fe.httpkt.ext.isHttpSuccess
 import fe.httpkt.ext.readToString
 import fe.httpkt.json.JsonBody
@@ -68,17 +68,14 @@ internal class AptabaseAnalyticsClient(
         apiKey?.let { addHeader("App-Key", apiKey) }
     }
 
-    private val baseUrl: String
-    private val apiEvent: String
-    private val apiEvents: String
+    private val apiEventsUrl: String?
 
     init {
-        val parts = apiKey?.split("-").takeIf { it?.size == 3 }
-        val region = parts?.get(1)
-        baseUrl = HOSTS[region] ?: throw Exception("The Aptabase App Key $apiKey is invalid!")
-
-        apiEvent = "$baseUrl/api/v0/event"
-        apiEvents = "$baseUrl/api/v0/events"
+        val parts = apiKey
+            ?.split("-")
+            .takeIf { it?.size == 3 }
+        val baseUrl = parts?.get(1)?.let { HOSTS[it] }
+        apiEventsUrl = "$baseUrl/api/v0/events"
     }
 
     private var identityDataFlow = MutableStateFlow<Pair<TelemetryIdentityData, EnvironmentInfo>?>(null)
@@ -93,7 +90,7 @@ internal class AptabaseAnalyticsClient(
         data: Pair<TelemetryIdentityData, EnvironmentInfo>,
         event: AnalyticsEvent
     ): AptabaseEvent {
-        val (identityData, environmentInfo) = data
+        val [identityData, environmentInfo] = data
         val timestamp = event.unixMillis
             .unixMillisAtZone()
             .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
@@ -108,9 +105,12 @@ internal class AptabaseAnalyticsClient(
 
     @Throws(IOException::class)
     override suspend fun sendEvents(events: List<AnalyticsEvent>): Boolean {
+        if (apiEventsUrl == null) {
+            return false
+        }
         val data = identityDataFlow.filterNotNull().firstOrNull() ?: return false
         val aptabaseEvents = events.map { buildEvent(data, it) }
-        val con = request.post(apiEvents, body = JsonBody(aptabaseEvents))
+        val con = request.post(apiEventsUrl, body = JsonBody(aptabaseEvents))
 
         logger.info("Handled events ${events.joinToString(separator = ",") { it.name }}: ${con.responseCode} (${con.readToString()})")
         return con.isHttpSuccess()

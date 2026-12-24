@@ -28,7 +28,7 @@ class InAppBrowserHandlerTest : BaseUnitTest {
 
     @org.junit.Test
     fun `shouldAllowCustomTab returns false`() = runTest {
-        for ((pkg, disabled) in packagesToStateMap) {
+        for ([pkg, disabled] in packagesToStateMap) {
             val result = handler.shouldAllowCustomTab(
                 pkg?.let { AndroidAppPackage(it) },
                 InAppBrowserHandler.InAppBrowserMode.AlwaysDisableInAppBrowser
@@ -39,7 +39,7 @@ class InAppBrowserHandlerTest : BaseUnitTest {
 
     @org.junit.Test
     fun `shouldAllowCustomTab returns true`() = runTest {
-        for ((pkg, disabled) in packagesToStateMap) {
+        for ([pkg, disabled] in packagesToStateMap) {
             val result = handler.shouldAllowCustomTab(
                 pkg?.let { AndroidAppPackage(it) },
                 InAppBrowserHandler.InAppBrowserMode.UseAppSettings
@@ -50,7 +50,7 @@ class InAppBrowserHandlerTest : BaseUnitTest {
 
     @org.junit.Test
     fun `shouldAllowCustomTab for returns expected`() = runTest {
-        for ((pkg, disabled) in packagesToStateMap) {
+        for ([pkg, disabled] in packagesToStateMap) {
             val expected = !disabled
             val result = handler.shouldAllowCustomTab(
                 pkg?.let { AndroidAppPackage(it) },

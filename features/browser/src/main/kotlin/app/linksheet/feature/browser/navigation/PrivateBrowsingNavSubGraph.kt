@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.browser.navigation
 
 import androidx.annotation.Keep
@@ -11,7 +9,6 @@ import app.linksheet.feature.browser.ui.PrivateBrowsingSettings
 import fe.composekit.route.NavSubGraph
 import fe.composekit.route.Route
 import kotlinx.serialization.Serializable
-import kotlin.uuid.ExperimentalUuidApi
 
 @Serializable
 object PrivateBrowsingNavSubGraph: NavSubGraph<PrivateBrowsingNavSubGraph, PrivateBrowsingRoute>, Route {

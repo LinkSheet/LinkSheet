@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.engine.database.repository
 
 import app.linksheet.feature.engine.database.dao.ExpressionRuleDao
@@ -13,7 +11,6 @@ import app.linksheet.feature.engine.eval.BundleSerializer
 import app.linksheet.feature.engine.eval.ExpressionBundle
 import app.linksheet.feature.engine.eval.ExpressionStringifier
 import kotlinx.coroutines.flow.Flow
-import kotlin.uuid.ExperimentalUuidApi
 
 class ScenarioRepository internal constructor(
     private val scenarioDao: ScenarioDao,

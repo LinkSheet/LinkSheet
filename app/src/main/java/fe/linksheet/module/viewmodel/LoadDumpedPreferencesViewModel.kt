@@ -21,7 +21,7 @@ class LoadDumpedPreferencesViewModel(
         }
 
         preferenceRepository.edit {
-            lines.forEach { (key, value) ->
+            lines.forEach { [key, value] ->
                 val preference = AppPreferences.all[key]
                 if (preference != null) {
                     try {

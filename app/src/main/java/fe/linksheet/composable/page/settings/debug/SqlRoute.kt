@@ -87,7 +87,7 @@ private fun SqlRouteInternal(
 @Composable
 private fun SqlRow(row: SqlRow) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        for ((name, column) in row.columns) {
+        for ([name, column] in row.columns) {
             Text(text = "${column.value}", fontSize = 10.sp, fontFamily = FontFamily.Monospace)
         }
     }

@@ -48,7 +48,7 @@ class Verification(val module: Module? = null, extraTypes: List<KClass<*>> = emp
 
         // index duplication
         val allIndex = allModules.flatMap { it.mappings.toList() }
-        allIndex.forEach { (k,v) ->
+        allIndex.forEach { [k,v] ->
             val last = allIndex.last { it.first == k }
             if (last.second != v){
                 println("\n+ definition override detected on index '$k' - from ${v.beanDefinition} over ${last.second.beanDefinition}")

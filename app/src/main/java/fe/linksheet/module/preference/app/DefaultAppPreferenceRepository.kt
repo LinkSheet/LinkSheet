@@ -31,7 +31,7 @@ class DefaultAppPreferenceRepository(val context: Context) : AppPreferenceReposi
 
     fun refreshPostImport(mappedPreferences: List<Pair<Preference<*, *>, String>>): List<UsageStatsPermission> {
         // Refresh must be delayed to until after the editor has been closed
-        return mappedPreferences.mapNotNull { (preference) ->
+        return mappedPreferences.mapNotNull { [preference] ->
             // Forces refresh by reading new value from the preference file; In the future, maybe this should be updating
             // newValue to the RepositoryState instance directly, but that would require converting the
             // string value to the appropriate state type

@@ -29,7 +29,7 @@ object Migration18to19 : Migration(18, 19) {
             }
         }
 
-        for ((shortUrl, resolvedUrl) in map) {
+        for ([shortUrl, resolvedUrl] in map) {
             execSQL("""INSERT INTO `_new_resolved_redirect` VALUES ('$shortUrl', '$resolvedUrl')""")
         }
 

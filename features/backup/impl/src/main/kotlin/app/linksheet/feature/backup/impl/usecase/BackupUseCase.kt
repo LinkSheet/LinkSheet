@@ -32,7 +32,7 @@ class BackupUseCase internal constructor(
         val map = exportPreferences(set)
         val databaseItems = configuration.databaseBackups.filter { it.type in set }.flatMap { it.repository.exportAll() }
 
-        val preferences = map.map { (holder, prefs) -> holder.type.name to prefs }.toMap()
+        val preferences = map.map { [holder, prefs] -> holder.type.name to prefs }.toMap()
         val data = BackupSchemaV1(preferences, databaseItems)
 
         configuration.json.encodeToString(BackupSchema.serializer(), data)

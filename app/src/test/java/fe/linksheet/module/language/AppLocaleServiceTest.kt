@@ -103,7 +103,7 @@ internal class AppLocaleServiceTest : BaseUnitTest {
         .row(Locale.ENGLISH, Locale.ENGLISH)
         .row(EN_US, Locale.ENGLISH)
         .row(ZH_CN_HANS, Locale("zh", "CN"))
-        .test2<Pair<Locale, Locale>, Boolean> { (systemLocale, appLocale) ->
+        .test2<Pair<Locale, Locale>, Boolean> { [systemLocale, appLocale] ->
             AppLocaleService.isEquivalent(systemLocale, appLocale)
         }
         .forAll { systemLocale, appLocale ->

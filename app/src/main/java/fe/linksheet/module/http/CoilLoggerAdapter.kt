@@ -17,7 +17,7 @@ class CoilLoggerAdapter(
     ) {
         when (level) {
             Logger.Level.Verbose -> logger.info("$tag $message", throwable)
-            Logger.Level.Debug -> logger.debug("$tag $message", throwable)
+            Logger.Level.Debug -> logger.debug(throwable = throwable) { "$tag $message" }
             Logger.Level.Info -> logger.info("$tag $message", throwable)
             Logger.Level.Warn -> logger.warn("$tag $message", throwable)
             Logger.Level.Error -> logger.error("$tag $message", throwable)

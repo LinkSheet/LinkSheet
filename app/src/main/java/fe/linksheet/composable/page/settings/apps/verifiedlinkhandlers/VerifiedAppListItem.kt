@@ -155,9 +155,9 @@ private fun buildHostStateText(sum: Int, vararg states: Pair<DefaultAltStringRes
 
     var hasSingleState: Boolean
     val strings = states
-        .filter { (_, hosts) -> hosts.isNotEmpty() }
+        .filter { [_, hosts] -> hosts.isNotEmpty() }
         .also { hasSingleState = it.size == 1 }
-        .map { (res, hosts) -> res.format(resources, hasSingleState, hosts) }
+        .map { [res, hosts] -> res.format(resources, hasSingleState, hosts) }
 
     if (hasSingleState) {
         return strings.single()

@@ -80,7 +80,7 @@ class LinkEngineIntentResolver(
 
     private fun emitEvent(event: ResolveEvent) {
         _events.tryEmit(event)
-        logger.debug(event.toString())
+        logger.debug { event.toString() }
     }
 
     private fun emitEventIf(predicate: Boolean, event: ResolveEvent) {
@@ -90,7 +90,7 @@ class LinkEngineIntentResolver(
 
     private fun emitInteraction(interaction: ResolverInteraction) {
         _interactions.tryEmit(interaction)
-        logger.debug("Emitted interaction $interaction")
+        logger.debug { "Emitted interaction $interaction" }
     }
 
     private fun clearInteraction() = emitInteraction(ResolverInteraction.Clear)
@@ -170,7 +170,7 @@ class LinkEngineIntentResolver(
             return@scope IntentResolveResult.NoScenarioFound
         }
 
-        val (_, result) = scenario.run(startUrl, context)
+        val [_, result] = scenario.run(startUrl, context)
         if (result is IntentEngineResult) {
             return@scope IntentResolveResult.IntentResult(result.intent)
         }
@@ -224,7 +224,7 @@ class LinkEngineIntentResolver(
         )
 
         emitEvent(ResolveEvent.SortingApps)
-        val (sorted, filtered) = appSorter.sort(
+        val [sorted, filtered] = appSorter.sort(
             appList = appList,
             lastChosen = app,
             historyMap = lastUsedApps,
@@ -296,7 +296,7 @@ class LinkEngineIntentResolver(
         val lastUsedApps = repository.getLastUsedForHostGroupedByPackage(uri)
             ?: return@withContext emptyMap()
 
-        val (result, delete) = packageLauncherService.hasLauncher(lastUsedApps.keys)
+        val [result, delete] = packageLauncherService.hasLauncher(lastUsedApps.keys)
         if (delete.isNotEmpty()) repository.delete(delete)
 
         lastUsedApps.filter { it.key in result }.toMap()

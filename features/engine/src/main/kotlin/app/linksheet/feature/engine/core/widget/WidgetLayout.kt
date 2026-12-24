@@ -14,17 +14,17 @@ class WidgetLayout(
         val mutApps = apps.toMutableMap()
         val widgets = mutableListOf<Widget>()
 
-        val (singleSlot, multiSlot) = config.partition { it is SingleSlotWidgetConfig }
+        val [singleSlot, multiSlot] = config.partition { it is SingleSlotWidgetConfig }
         for (widget in singleSlot.sortedBy { it.position }) {
             if (widget !is SingleSlotWidgetConfig) continue
-            val (widget, info) = handle(widget, apps) ?: continue
+            val [widget, info] = handle(widget, apps) ?: continue
             mutApps.remove(info)
             widgets.add(widget)
         }
 
         for (widget in multiSlot.sortedBy { it.position }) {
             if (widget !is MultiSlotWidgetConfig) continue
-            val (widget, infos) = handle(widget, apps)
+            val [widget, infos] = handle(widget, apps)
             for (info in infos) {
                 mutApps.remove(info)
             }

@@ -19,7 +19,7 @@ object RefreshParser {
     }
 
     internal fun matchRefreshContent(content: String): RefreshHeader? {
-        val (_, time, url) = refreshContentRegex.matchEntire(content)?.groupValues ?: return null
+        val [_, time, url] = refreshContentRegex.matchEntire(content)?.groupValues ?: return null
         val intTime = time.toIntOrNull() ?: return null
 
         return intTime to unquoteContent(url)

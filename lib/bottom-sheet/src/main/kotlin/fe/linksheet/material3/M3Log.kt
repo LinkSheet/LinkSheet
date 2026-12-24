@@ -8,11 +8,11 @@ object M3Log {
 
     fun d(tag: String, msg: String) {
         if (!enabled) return
-        logger.debug(msg)
+        logger.debug { msg }
     }
     fun d(msg: String) {
         if (!enabled) return
-        logger.debug(msg)
+        logger.debug { msg }
     }
 
     fun setEnabled(it: Boolean) {

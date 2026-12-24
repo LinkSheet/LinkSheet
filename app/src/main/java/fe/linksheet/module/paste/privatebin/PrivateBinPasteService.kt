@@ -120,7 +120,7 @@ class PrivateBinPasteService(val config: PrivateBinConfig) : PasteService<Privat
 
         val pasteKey = Base64.encode(CryptoUtil.generateKey("AES", config.aesSize).encoded)
 
-        val (metadata, encryptedMessage) = encrypt(
+        val [metadata, encryptedMessage] = encrypt(
             pasteKey = pasteKey,
             tagLength = config.tagLength,
             kdfIterations = config.kdfIterations,
@@ -150,11 +150,11 @@ class PrivateBinPasteService(val config: PrivateBinConfig) : PasteService<Privat
         password: String,
         config: PrivateBinConfig
     ): Result<PrivateBinPaste> {
-        val (pasteKey, payload) = createPayload(message, password, config)
+        val [pasteKey, payload] = createPayload(message, password, config)
 
         val con = request.post(config.baseUrl, body = JsonBody(payload))
         return parseResponse(con).map { response ->
-            val (id, deleteToken) = response
+            val [id, deleteToken] = response
 
             val key = Base58.encode(pasteKey.encodeToByteArray())
             val pasteUrl = "${config.baseUrl}/?$id#$key"

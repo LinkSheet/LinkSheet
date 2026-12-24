@@ -52,7 +52,7 @@ internal class AnalyticsService(
     }
 
     override suspend fun onAppInitialized(owner: LifecycleOwner) {
-        logger.debug("onAppInitialized Received")
+        logger.debug { "onAppInitialized Received" }
         val hasMadeChoice = !showInfoDialog()
         val initialLevel = if (hasMadeChoice) level() else null
         val eventQueue = BatchedEventQueue(client, coroutineScope, logger, initialLevel, networkState)
@@ -60,7 +60,7 @@ internal class AnalyticsService(
     }
 
     override suspend fun onResume() {
-        logger.debug("Resume received, starting processor")
+        logger.debug { "Resume received, starting processor" }
         awaitQueue()?.start()
     }
 
@@ -69,7 +69,7 @@ internal class AnalyticsService(
     }
 
     override suspend fun enqueue(event: AnalyticsEvent?): Boolean {
-        logger.debug("enqueue")
+        logger.debug { "enqueue" }
         if (!analyticsSupported) return false
         val queue = awaitQueue()
         return queue?.enqueue(event) == true

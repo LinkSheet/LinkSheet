@@ -18,7 +18,7 @@ public object ResolverV1 : Resolver<ConfigV1> {
         val path = url.pathString
         if (service.ignorePattern?.matches(path) == true) return null
 
-        val (_, relevantPath) = isMatch(service, path) ?: return null
+        val [_, relevantPath] = isMatch(service, path) ?: return null
         return "${url.scheme}://${service.domain}$relevantPath"
     }
 

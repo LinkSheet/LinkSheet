@@ -77,7 +77,7 @@ internal class RealProfileSwitcher(
         var myUserHandle: UserHandleHidden? = null
         val otherHandles = mutableListOf<Pair<Int, CrossProfile?>>()
 
-        for ((_, hiddenUserHandle) in profiles) {
+        for ([_, hiddenUserHandle] in profiles) {
             if (hiddenUserHandle.identifier == myUserId) {
                 myUserHandle = hiddenUserHandle
             } else {

@@ -40,7 +40,7 @@ internal class HostPublicityTest : BaseUnitTest {
 
     @org.junit.Test
     fun test() {
-        for ((hostname, expected) in data) {
+        for ([hostname, expected] in data) {
             val actual = HostUtil.getHostType(Uri.parse("http://$hostname/dummy"))
             assertEquals(expected, actual, message = hostname)
         }

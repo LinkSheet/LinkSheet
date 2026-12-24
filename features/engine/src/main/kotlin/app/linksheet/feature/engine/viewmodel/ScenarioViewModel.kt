@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.engine.viewmodel
 
 import android.app.Application
@@ -13,7 +11,6 @@ import app.linksheet.feature.engine.eval.BundleSerializer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import kotlin.uuid.ExperimentalUuidApi
 
 class ScenarioViewModel(
     private val context: Application,

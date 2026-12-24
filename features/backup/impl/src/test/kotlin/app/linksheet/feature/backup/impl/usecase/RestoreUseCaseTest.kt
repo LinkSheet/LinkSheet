@@ -77,7 +77,7 @@ internal class RestoreUseCaseTest : BaseUnitTest {
             }
           ]
         }"""
-        val (useCase, repository, definition) = testSetup()
+        val [useCase, repository, definition] = testSetup()
         repository.put(definition.all["PREFERENCE_VALUE_SET_NON_DEFAULT"] as Preference.Boolean, true)
         repository.put(definition.all["PREFERENCE_VALUE_SET_DEFAULT"] as Preference.Boolean, false)
 
@@ -113,7 +113,7 @@ internal class RestoreUseCaseTest : BaseUnitTest {
             }
           ]
         }"""
-        val (useCase, repository, definition) = testSetup()
+        val [useCase, repository, definition] = testSetup()
         repository.put(definition.all["PREFERENCE_VALUE_SET_NON_DEFAULT"] as Preference.Boolean, true)
 
         val result = baseTest(useCase , input, ImportSettings(RestoreMode.Replace))
@@ -139,7 +139,7 @@ internal class RestoreUseCaseTest : BaseUnitTest {
             }
           ]
         }"""
-        val (useCase, repository, definition) = testSetup()
+        val [useCase, repository, definition] = testSetup()
         repository.put(definition.all["PREFERENCE_VALUE_SET_NON_DEFAULT"] as Preference.Boolean, true)
 
         val result = baseTest(useCase , input, ImportSettings(RestoreMode.Merge))

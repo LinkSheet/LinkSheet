@@ -187,7 +187,7 @@ private class MarkdownPreviewParameterProvider : PreviewParameterProvider<Pair<S
 
 @Composable
 private fun MarkdownViewerPreviewBase(preview: Pair<String, String>) {
-    val (title, markdown) = preview
+    val [title, markdown] = preview
 
     PreviewTheme {
         MarkdownViewer(

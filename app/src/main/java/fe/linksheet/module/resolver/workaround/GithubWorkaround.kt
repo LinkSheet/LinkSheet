@@ -19,6 +19,6 @@ object GithubWorkaround {
         return uri
             ?.let { latestReleasesRegex.matchEntire(it.toString()) }
             ?.groupValues
-            ?.let { (_, releasesPath) -> releasesPath.toUri() }
+            ?.let { [_, releasesPath] -> releasesPath.toUri() }
     }
 }

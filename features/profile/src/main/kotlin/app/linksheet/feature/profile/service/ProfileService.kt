@@ -18,7 +18,7 @@ class ProfileService(
     override suspend fun onAppInitialized(owner: LifecycleOwner) {
         owner.lifecycleScope.launch {
             sendTarget.collect {
-                logger.debug("Updating forward profile state $it")
+                logger.debug { "Updating forward profile state $it" }
                 metaDataHandler.setForwardProfileActivities(it)
             }
         }

@@ -17,7 +17,7 @@ class RealSystemProperties : SystemProperties {
         }
 
         fun String.parseLine(): Pair<String, String>? {
-            val (wrappedKey, wrappedValue) = split(":").takeIf { it.size >= 2 } ?: return null
+            val [wrappedKey, wrappedValue] = split(":").takeIf { it.size >= 2 } ?: return null
 
             val key = wrappedKey.unwrap() ?: return null
             val value = wrappedValue.unwrap() ?: return null
@@ -27,7 +27,7 @@ class RealSystemProperties : SystemProperties {
 
         return buildMap {
             launchProcess("getprop", invokeOnEmpty = false, config = AndroidStartConfig) {
-                it.parseLine()?.let { (key, value) -> put(key, value) }
+                it.parseLine()?.let { [key, value] -> put(key, value) }
             }
         }
     }

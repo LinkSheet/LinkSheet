@@ -143,8 +143,8 @@ class HtmlMetadataParser {
 
     internal fun parseSizeAndFindLargest(map: Map<String, String>): String? {
         val largestTag = map
-            .mapValues { (_, sizes) -> parseSize(sizes) }
-            .maxByOrNull { (_, sizes) -> sizes ?: 0 }
+            .mapValues { [_, sizes] -> parseSize(sizes) }
+            .maxByOrNull { [_, sizes] -> sizes ?: 0 }
 
         return largestTag?.key
     }

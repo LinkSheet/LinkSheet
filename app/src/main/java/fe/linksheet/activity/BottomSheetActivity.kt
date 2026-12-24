@@ -100,7 +100,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
         ComposeMaterial3Flags.isModalBottomSheetStateRestorationFixEnabled = false
 
         window.decorView.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
-            logger.debug("Activity window size: ${view.width}x${view.height}")
+            logger.debug { "Activity window size: ${view.width}x${view.height}" }
         }
 
         lifecycleScope.launch {
@@ -140,7 +140,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
 
         LaunchedEffect(key1 = resolveResult) {
             val expand = resolveResult != BottomSheetState.Pending
-            logger.debug("Resolve result: $resolveResult, will expand=$expand")
+            logger.debug { "Resolve result: $resolveResult, will expand=$expand" }
             if (expand) {
                 // Need to do this in a separate effect as otherwise the preview image seems to mess up the layout-ing
                 if (viewModel.expandFully.value) {
@@ -152,9 +152,10 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
         }
 
         LaunchedEffect(key1 = interaction) {
-            logger.debug("Interaction=$interaction, isClear=${interaction == ResolverInteraction.Clear}, " +
-                        "isInitialized=${interaction == ResolverInteraction.Initialized}"
-            )
+            logger.debug {
+                "Interaction=$interaction, isClear=${interaction == ResolverInteraction.Clear}, " +
+                    "isInitialized=${interaction == ResolverInteraction.Initialized}"
+            }
             if (resolveResult == BottomSheetState.Pending && interaction != ResolverInteraction.Initialized) {
                 // Request resize on interaction change to accommodate interaction UI
                 sheetState.expand()
@@ -162,13 +163,13 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
         }
 
         LaunchedEffect(key1 = event) {
-            logger.debug("Latest event: $event")
+            logger.debug { "Latest event: $event" }
         }
 
         val controller = remember {
             DefaultBottomSheetStateController(
                 dispatch = { interaction ->
-                    logger.debug("Received interaction $interaction")
+                    logger.debug { "Received interaction $interaction" }
                     handleInteraction(
                         interaction = interaction,
                         resolveResult = resolveResult,
@@ -194,7 +195,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
                 .debugBorder(debug, 1.dp, Color.Red)
                 .thenIf(bottomSheetLog) { modifier ->
                     modifier.onPlaced {
-                        logger.debug("Bottom sheet placed; size=${it.size}, parent coords=${it.parentCoordinates?.size}")
+                        logger.debug { "Bottom sheet placed; size=${it.size}, parent coords=${it.parentCoordinates?.size}" }
                     }
                 },
             debug = debug,
@@ -213,7 +214,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
             sheetContent = { modifier ->
                 if (bottomSheetLog) {
                     SideEffect {
-                        logger.debug("Sheet content for result=$resolveResult, event=$event, interaction=$interaction")
+                        logger.debug { "Sheet content for result=$resolveResult, event=$event, interaction=$interaction" }
                     }
                 }
                 SheetContent(
@@ -429,17 +430,17 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
 
     override fun onStop() {
         super.onStop()
-        logger.debug("onStop")
+        logger.debug { "onStop" }
     }
 
     override fun onResume() {
         super.onResume()
-        logger.debug("onResume")
+        logger.debug { "onResume" }
     }
 
     override fun onPause() {
         super.onPause()
-        logger.debug("onPause")
+        logger.debug { "onPause" }
     }
 
     fun setInitialIntent(intent: Intent) {

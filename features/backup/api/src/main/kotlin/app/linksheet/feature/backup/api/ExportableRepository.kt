@@ -28,7 +28,7 @@ interface ExportableRepository<Entity, Model : ExportModel> {
         }
 
         return items.indices.map { i ->
-            val (entity, id) = inserts[i]
+            val [entity, id] = inserts[i]
             ImportResult(entity, items[i], id)
         }
     }

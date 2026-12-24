@@ -32,10 +32,8 @@ import fe.linksheet.module.resolver.util.AppSorter
 import io.ktor.client.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
-import kotlin.uuid.ExperimentalUuidApi
 
 @Suppress("FunctionName")
-@OptIn(ExperimentalUuidApi::class)
 fun DefaultLinkEngineIntentResolver(
     context: Context,
     client: HttpClient,

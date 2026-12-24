@@ -138,12 +138,12 @@ class UrlResolver(
 //        val uriLogContext = logger.createContext(uriString, HashProcessor.UrlProcessor)
 
         if (!allowDarknets && darknet != null) {
-            logger.debug("$uriString is a darknet url, but darknets are not allowed, skipping")
+            logger.debug { "$uriString is a darknet url, but darknets are not allowed, skipping" }
             return null
         }
 
         if (!allowLocalNetwork && !isPublicHost) {
-            logger.debug("${uriString} is not a public url, but local networks are not allowed, skipping")
+            logger.debug { "$uriString is not a public url, but local networks are not allowed, skipping" }
             return null
         }
 
@@ -153,17 +153,17 @@ class UrlResolver(
                 if (cacheData != null) {
                     val resolved = cacheData.resolved ?: uriString
 
-                    logger.debug("From local cache: $resolved")
+                    logger.debug { "From local cache: $resolved" }
                     return ResolveResultType.Resolved.LocalCache(resolved).success()
                 }
             }
 
             val result = task.getForInputUrl(uriString)
             if (result != null) {
-                val (_, url) = result
+                val [_, url] = result
                 val cachedUrl = url ?: return null
 
-                logger.debug("From local cache: $cachedUrl")
+                logger.debug { "From local cache: $cachedUrl" }
                 return ResolveResultType.Resolved.LocalCache(cachedUrl).success()
             }
         }
@@ -200,12 +200,12 @@ class UrlResolver(
         isPublicHost: Boolean,
     ): Boolean {
         if (darknet != null) {
-            logger.debug("$uriString is a darknet url, but external services are enabled, skipping")
+            logger.debug { "$uriString is a darknet url, but external services are enabled, skipping" }
             return false
         }
 
         if (!isPublicHost) {
-            logger.debug("$uriString is not publicly accessible, falling back to local resolving")
+            logger.debug { "$uriString is not publicly accessible, falling back to local resolving" }
             return false
         }
 
@@ -222,7 +222,7 @@ class UrlResolver(
         timeout: Int,
     ): Result<ResolveResultType> {
         if (externalService && canResolveExternally(uriString, darknet, isPublicHost)) {
-            logger.debug("Attempting to resolve $uriString via external service..")
+            logger.debug { "Attempting to resolve $uriString via external service.." }
             val remoteTask = when (resolveType) {
                 ResolveType.Amp2Html -> RemoteTask.Amp2Html
                 ResolveType.FollowRedirects -> RemoteTask.Redirector
@@ -244,7 +244,7 @@ class UrlResolver(
             return Result.failure(Exception("No task found"))
         }
 
-        logger.debug("Using local service for $uriString")
+        logger.debug { "Using local service for $uriString" }
         val result = localTask.request.resolveLocal(uriString, timeout)
         if (result.isFailure) logger.error("Local service resolve failed", result.exceptionOrNull())
 

@@ -10,7 +10,7 @@ class SettingsController(
         val builtInInstances = useCase.loadBuiltInInstances().associate { it.frontendKey to it.hosts.toSet() }
 
         val service = createService(serviceKey) ?: return null
-        val (states, defaultFrontendState) = loadInstances(service, builtInInstances)
+        val [states, defaultFrontendState] = loadInstances(service, builtInInstances)
         val fallback = defaultFrontendState?.let { createDefault(it) }
 
         return ServiceSettings(service, fallback, states, defaultFrontendState)

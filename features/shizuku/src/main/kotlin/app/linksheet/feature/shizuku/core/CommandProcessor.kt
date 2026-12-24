@@ -25,8 +25,8 @@ class CommandProcessor(
     fun init() = scope.launch {
         allowed.combine(userServiceFlow) { allowed, userService -> allowed to userService }
             .distinctUntilChanged()
-            .collect { (allowed, service) ->
-                logger.debug("commandProcessor collect($allowed, $service)")
+            .collect { [allowed, service] ->
+                logger.debug { "commandProcessor collect($allowed, $service)" }
                 updateActive(allowed, service)
             }
     }
@@ -46,7 +46,7 @@ class CommandProcessor(
     private suspend fun process(userService: IShizukuUserService) {
         while (currentCoroutineContext().isActive) {
             val cmd = commandQueue.receive()
-            logger.debug("received cmd $cmd")
+            logger.debug { "received cmd $cmd" }
             cmd.execute(userService)
         }
     }

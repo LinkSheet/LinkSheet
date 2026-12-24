@@ -25,7 +25,6 @@ object NavigateToRouteCommand : DebugCommand<NavigateToRouteCommand>(
 ) {
     private val app by inject<LinkSheetApp>()
 
-    @OptIn(InternalSerializationApi::class)
     @SuppressLint("RestrictedApi")
     override fun handle(context: Context, intent: Intent) {
         val extras = requireNotNull(intent.extras) { "Extras must not be null" }
@@ -81,7 +80,7 @@ object NavigateToRouteCommand : DebugCommand<NavigateToRouteCommand>(
         }
         val kclass = classResult.value
         val arguments = destination.arguments
-        for ((key, navArg) in arguments) {
+        for ([key, navArg] in arguments) {
             if (!argBundle.containsKey(key) && !navArg.isNullable && !navArg.isDefaultValuePresent) {
                 logger.error("Argument '$key' is missing")
                 return null

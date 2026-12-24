@@ -24,7 +24,7 @@ class RemoteConfigService(
     }
 
     private fun setRemoteConfig(enabled: Boolean) {
-        logger.debug("Updating remote config work state: $enabled")
+        logger.debug { "Updating remote config work state: $enabled" }
         if (enabled) {
             workManager.enqueueUniquePeriodicWork(
                 RemoteAssetFetcherWorker.TAG,

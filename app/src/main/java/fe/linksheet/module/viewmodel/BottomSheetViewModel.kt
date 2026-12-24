@@ -108,6 +108,10 @@ class BottomSheetViewModel(
     val events = intentResolver.events
     val interactions = intentResolver.interactions
 
+    init {
+        logger.debug { "init" }
+    }
+
     private val _resolveResultFlow = MutableStateFlow<BottomSheetState>(BottomSheetState.Pending)
     val resolveResultFlow = _resolveResultFlow.asStateFlow()
 
@@ -141,9 +145,9 @@ class BottomSheetViewModel(
     }
 
     private suspend fun buildBottomSheetState(resolveResult: IntentResolveResult): BottomSheetState {
-        return when(resolveResult) {
+        return when (resolveResult) {
             is IntentResolveResult.Default -> {
-                val infoState= buildPrivateBrowsingInfoState(resolveResult)
+                val infoState = buildPrivateBrowsingInfoState(resolveResult)
                 BottomSheetState.Default(resolveResult, infoState)
             }
             is IntentResolveResult.IntentParseFailed -> BottomSheetState.IntentParseFailed(resolveResult)
@@ -181,7 +185,7 @@ class BottomSheetViewModel(
             always = always
         )
 
-        logger.debug("Inserting $app")
+        logger.debug { "Inserting $app" }
 
         runCatching {
             withContext(Dispatchers.IO) {
@@ -197,7 +201,7 @@ class BottomSheetViewModel(
             lastUsed = System.currentTimeMillis()
         )
 
-        logger.debug("Inserting $historyEntry")
+        logger.debug { "Inserting $historyEntry" }
 
         withContext(Dispatchers.IO) {
             appSelectionHistoryRepository.insert(historyEntry)

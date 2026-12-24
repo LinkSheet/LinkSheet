@@ -182,7 +182,7 @@ class ShizukuManagementService(
     }
 
     private fun handleFeatureEnabled(client: ShizukuClient?, enable: Boolean): ShizukuClient? {
-        logger.debug("Setting $shizukuProviderComponent state to $enable")
+        logger.debug { "Setting $shizukuProviderComponent state to $enable" }
         if (enable) {
             setComponentEnabledSetting(
                 shizukuProviderComponent,

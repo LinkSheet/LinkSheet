@@ -57,7 +57,7 @@ class ShizukuClient(
     }
 
     private fun processEvent(event: ClientEvent) {
-        logger.debug("processEvent: $event, closed=$closed")
+        logger.debug { "processEvent: $event, closed=$closed" }
         val allowed = isBindingAllowed()
         val permissionGranted = when (event) {
             ClientEvent.BinderReceived, is ClientEvent.BindingDied -> allowed && checkPermission()

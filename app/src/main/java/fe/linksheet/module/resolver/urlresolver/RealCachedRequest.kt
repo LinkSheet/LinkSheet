@@ -37,12 +37,12 @@ class RealCachedRequest(private val request: Request) : CachedRequest {
     ): HttpURLConnection {
         val value = get(url)
         return if (value == null) {
-            logger.debug("No cached response found for $type $url, sending request..")
+            logger.debug { "No cached response found for $type $url, sending request.." }
             val answer = defaultValue()
             put(url, answer)
             answer
         } else {
-            logger.debug("Cached response found for $type $url!")
+            logger.debug { "Cached response found for $type $url!" }
             value
         }
     }

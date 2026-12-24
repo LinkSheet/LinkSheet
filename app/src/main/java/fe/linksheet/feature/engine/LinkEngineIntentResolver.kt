@@ -80,7 +80,7 @@ class LinkEngineIntentResolver(
 
     private fun emitEvent(event: ResolveEvent) {
         _events.tryEmit(event)
-        logger.debug(event.toString())
+        logger.debug { event.toString() }
     }
 
     private fun emitEventIf(predicate: Boolean, event: ResolveEvent) {
@@ -90,7 +90,7 @@ class LinkEngineIntentResolver(
 
     private fun emitInteraction(interaction: ResolverInteraction) {
         _interactions.tryEmit(interaction)
-        logger.debug("Emitted interaction $interaction")
+        logger.debug { "Emitted interaction $interaction" }
     }
 
     private fun clearInteraction() = emitInteraction(ResolverInteraction.Clear)

@@ -1,10 +1,10 @@
 package fe.linksheet.debug.module.debug
 
-import android.util.Log
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.lifecycle.LifecycleCoroutineScope
 import app.linksheet.compose.debug.DebugPreferenceProvider
 import app.linksheet.m3sheet.androidx.compose.material3_1_5_0_rc01.ComposeMaterial3Flags
+import fe.composekit.mozilla.components.support.base.log.logger.Logger
 import fe.composekit.preference.asFlow
 import fe.linksheet.debug.module.preference.DebugPreferenceRepository
 import fe.linksheet.debug.module.preference.DebugPreferences
@@ -18,6 +18,8 @@ class RealDebugPreferenceProvider(
     repository: DebugPreferenceRepository,
     lifecycleScope: LifecycleCoroutineScope
 ) : DebugPreferenceProvider {
+
+    private val logger = Logger("RealDebugPreferenceProvider")
 
     override val drawBorders = repository.asFlow(DebugPreferences.drawBorders)
     override val bottomSheetLog = repository.asFlow(DebugPreferences.bottomSheetLog)
@@ -50,12 +52,12 @@ class RealDebugPreferenceProvider(
         flagProperty: KMutableProperty0<Boolean>
     ) {
         var flag by flagProperty
-        Log.d("RealDebugPreferenceProvider", "Setting initial value of $flagProperty to ${flow.value}")
+        logger.debug { "Setting initial value of ${flagProperty.name} to ${flow.value}" }
         flag = flow.value
 
         lifecycleScope.launch {
             flow.collect { enabled ->
-                Log.d("RealDebugPreferenceProvider", "Setting value of $flagProperty to $enabled")
+                logger.debug { "Setting value of ${flagProperty.name} to $enabled" }
                 flag = enabled
             }
         }

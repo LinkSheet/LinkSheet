@@ -40,7 +40,7 @@ class ClipboardUseCase(
     }
 
     fun init() {
-        logger.debug("init")
+        logger.debug { "init" }
         val changeFlow = observeClipboardChanges()
         coroutineScope.launch {
             merge(changeFlow, isPermittedFlow).collect {
@@ -61,7 +61,7 @@ class ClipboardUseCase(
     }
 
     fun refresh() = coroutineScope.launch {
-        logger.debug("Received manual refresh request, refreshing")
+        logger.debug { "Received manual refresh request, refreshing" }
         contentFlow.refresh()
     }
 

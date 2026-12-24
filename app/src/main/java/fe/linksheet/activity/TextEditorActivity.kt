@@ -68,7 +68,7 @@ class TextEditorActivity : BaseComponentActivity(), KoinComponent {
                     initialText = initialText,
                     onDone = { text ->
                         val data = buildIntent { putExtra(EXTRA_TEXT, text) }
-                        logger.debug("onDone: $text, $data")
+                        logger.debug { "onDone: $text, $data" }
 
                         setResult(RESULT_OK, data)
                         finish()

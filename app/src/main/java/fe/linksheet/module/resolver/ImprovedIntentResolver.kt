@@ -91,7 +91,7 @@ class ImprovedIntentResolver(
 
     private fun emitEvent(event: ResolveEvent) {
         _events.tryEmit(event)
-        logger.debug(event.toString())
+        logger.debug { event.toString() }
     }
 
     private fun emitEventIf(predicate: Boolean, event: ResolveEvent) {
@@ -101,7 +101,7 @@ class ImprovedIntentResolver(
 
     private fun emitInteraction(interaction: ResolverInteraction) {
         _interactions.tryEmit(interaction)
-        logger.debug("Emitted interaction $interaction")
+        logger.debug { "Emitted interaction $interaction" }
     }
 
     private fun clearInteraction() = emitInteraction(ResolverInteraction.Clear)
@@ -127,7 +127,7 @@ class ImprovedIntentResolver(
         initState(ResolveEvent.Initialized, ResolverInteraction.Initialized)
         val canAccessInternet = networkStateService.isNetworkConnected
 
-        logger.debug("Referrer=${options.referrer}")
+        logger.debug { "Referrer=${options.referrer}" }
         val referringPackage = AndroidPackageUri.get(Scheme.AppScheme, options.referrer)
         val isReferrerBrowser =
             privateBrowsingService.isKnownBrowser(referringPackage?.packageName) != null
@@ -385,7 +385,7 @@ class ImprovedIntentResolver(
         val deferred = async { block() }
 
         val cancelable = ResolverInteraction.Cancelable(event) {
-            logger.debug("Cancelling $deferred")
+            logger.debug { "Cancelling $deferred" }
             deferred.cancel()
         }
 
@@ -615,14 +615,14 @@ class ImprovedIntentResolver(
         followRedirectsAllowLocalNetwork: Boolean,
         followRedirectsAggressive: Boolean
     ): Uri? = withContext(dispatcher) {
-        logger.debug("Executing runRedirectResolver on ${Thread.currentThread().name}")
+        logger.debug { "Executing runRedirectResolver on ${Thread.currentThread().name}" }
         currentCoroutineContext().ensureActive()
         resolveModuleStatus.resolveIfEnabled(
             enabled = followRedirects,
             resolveModule = ResolveModule.Redirect,
             uri = uri
         ) { uriToResolve ->
-            logger.debug("Inside redirect func, on ${Thread.currentThread().name}")
+            logger.debug { "Inside redirect func, on ${Thread.currentThread().name}" }
 
             val resolvePredicate: ResolvePredicate = { uri ->
                 (!followRedirectsExternalService && !followOnlyKnownTrackers) || FastForward.isTracker(
@@ -657,7 +657,7 @@ class ImprovedIntentResolver(
         amp2HtmlAllowDarknets: Boolean,
         amp2HtmlAllowLocalNetwork: Boolean
     ): Uri? = withContext(dispatcher) {
-        logger.debug("Executing runAmp2HtmlResolver on ${Thread.currentThread().name}")
+        logger.debug { "Executing runAmp2HtmlResolver on ${Thread.currentThread().name}" }
 
         currentCoroutineContext().ensureActive()
         resolveModuleStatus.resolveIfEnabled(
@@ -665,7 +665,7 @@ class ImprovedIntentResolver(
             resolveModule = ResolveModule.Amp2Html,
             uri = uri
         ) { uriToResolve ->
-            logger.debug("Inside amp2html func, on ${Thread.currentThread().name}")
+            logger.debug { "Inside amp2html func, on ${Thread.currentThread().name}" }
 
             resolver.resolve(
                 uriToResolve,

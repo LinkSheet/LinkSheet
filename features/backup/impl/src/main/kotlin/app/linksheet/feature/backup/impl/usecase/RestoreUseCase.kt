@@ -88,7 +88,7 @@ class RestoreUseCase internal constructor(
                         for ((entity, model, id) in results) {
                             val entry = when (id) {
                                 -1L -> {
-                                    logger.debug("Couldn't insert '$model' as it already exists")
+                                    logger.debug { "Couldn't insert '$model' as it already exists" }
                                     DatabaseRestoreEntry(model, RestoreResult.Skipped)
                                 }
 
@@ -119,7 +119,7 @@ class RestoreUseCase internal constructor(
                     (settings.mode == RestoreMode.Merge && !hasStoredValue) ||
                     settings.mode == RestoreMode.EraseRestore
             if (!canSet) {
-                logger.debug("Can't set '${preference.key}' as mode is '${settings.mode}' and has stored value is '${hasStoredValue}'")
+                logger.debug { "Can't set '${preference.key}' as mode is '${settings.mode}' and has stored value is '${hasStoredValue}'" }
                 return PreferenceRestoreEntry(
                     holder.repository,
                     preference,

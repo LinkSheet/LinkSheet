@@ -48,29 +48,29 @@ class BatchedEventQueue(
     }
 
     fun startWith(newLevel: TelemetryLevel?) {
-        logger.debug("Starting client, currentLevel: $currentLevel, newLevel: $newLevel")
+        logger.debug { "Starting client, currentLevel: $currentLevel, newLevel: $newLevel" }
         currentLevel = newLevel
 
         coroutineScope.launch { start() }
     }
 
     suspend fun start() {
-        logger.debug("Active processor: $job, cancelling")
+        logger.debug { "Active processor: $job, cancelling" }
 
         job?.cancelAndJoin()
 
-        logger.debug("Creating event processor with level $currentLevel")
+        logger.debug { "Creating event processor with level $currentLevel" }
         job = createEventProcessor(currentLevel)
     }
 
     suspend fun stop() {
-        logger.debug("Stop received, cancelling processor")
+        logger.debug { "Stop received, cancelling processor" }
 
         job?.cancelAndJoin()
-        logger.debug("Cancelled, have ${batchedEvents.size} batched events")
+        logger.debug { "Cancelled, have ${batchedEvents.size} batched events" }
 
         val chunks = batchedEvents.chunked(MAX_CHUNK_SIZE)
-        logger.debug("Split batched events into ${chunks.size} chunks")
+        logger.debug { "Split batched events into ${chunks.size} chunks" }
 
         for (chunk in chunks) {
             send(chunk)
@@ -81,27 +81,27 @@ class BatchedEventQueue(
 
     @OptIn(DelicateCoroutinesApi::class)
     private suspend fun processEvents() {
-        logger.debug("Process event loop started")
+        logger.debug { "Process event loop started" }
         var lastSend = -1L
 
         while (!eventQueue.isClosedForReceive && currentCoroutineContext().isActive) {
             batchedEvents.clear()
 
             val firstEvent = eventQueue.receive()
-            logger.debug("Received $firstEvent (first)")
+            logger.debug { "Received $firstEvent (first)" }
             batchedEvents.add(firstEvent)
 
             val timeoutExceeded = withTimeoutOrNull(BATCHING_TIMEOUT_MILLIS) {
                 repeat(CHUNK_SIZE - 1) {
                     val additionalEvent = eventQueue.receive()
-                    logger.debug("Received $additionalEvent (additional)")
+                    logger.debug { "Received $additionalEvent (additional)" }
                     batchedEvents.add(additionalEvent)
                 }
 
                 false
             } ?: true
 
-            logger.debug("Batched ${batchedEvents.size} events, timeout exceeded: $timeoutExceeded")
+            logger.debug { "Batched ${batchedEvents.size} events, timeout exceeded: $timeoutExceeded" }
 
             if (!timeoutExceeded && lastSend != -1L) {
                 val diff = System.currentTimeMillis() - lastSend
@@ -111,7 +111,7 @@ class BatchedEventQueue(
                 }
             }
 
-            logger.debug("Sending events (${batchedEvents.size}, timeout: $timeoutExceeded)")
+            logger.debug { "Sending events (${batchedEvents.size}, timeout: $timeoutExceeded)" }
             send(batchedEvents)
 
             lastSend = System.currentTimeMillis()
@@ -124,15 +124,15 @@ class BatchedEventQueue(
     ) = withContext(dispatcher) {
         if (events.isEmpty()) return@withContext false
 
-        logger.debug("Awaiting internet access..")
+        logger.debug { "Awaiting internet access.." }
         networkState.awaitNetworkConnection()
-        logger.debug("Internet connection available")
+        logger.debug { "Internet connection available" }
 
         for (i in 0 until SEND_TRIES) {
-            logger.debug("Trying to send events (attemptNo: ${i + 1})")
+            logger.debug { "Trying to send events (attemptNo: ${i + 1})" }
             runCatching {
                 val success = client.sendEvents(events)
-                logger.debug("Send result: $success")
+                logger.debug { "Send result: $success" }
                 if (success) {
                     return@withContext true
                 }
@@ -153,7 +153,7 @@ class BatchedEventQueue(
         if (currentLevel?.canSendEvent(event) == false) return false
 
         val result = eventQueue.trySend(event)
-        logger.debug("Enqueuing $event: ${result.isSuccess}")
+        logger.debug { "Enqueuing $event: ${result.isSuccess}" }
 
         return result.isSuccess
     }

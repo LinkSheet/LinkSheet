@@ -1,18 +1,14 @@
 package app.linksheet
 
-import android.util.Log
+import fe.composekit.mozilla.components.support.base.log.logger.Logger
 
 object M3Log {
+    private val logger = Logger("M3Log")
     private var enabled = false
 
-    fun d(tag: String, msg: String) {
+    fun d(throwable: Throwable? = null, block: () -> String) {
         if (!enabled) return
-        Log.d(tag, msg)
-    }
-
-    fun d(msg: String) {
-        if (!enabled) return
-        Log.d("M3Log", msg)
+        logger.debug(throwable =throwable, block= block)
     }
 
     fun setEnabled(it: Boolean) {

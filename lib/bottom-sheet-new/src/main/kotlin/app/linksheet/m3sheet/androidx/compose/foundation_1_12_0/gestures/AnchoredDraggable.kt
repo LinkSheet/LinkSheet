@@ -598,9 +598,9 @@ class AnchoredDraggableState<T>(
     ) {
         if (anchors != newAnchors) {
             //<editor-fold desc="b/331418947">
-            M3Log.d("AnchoredDraggableState.updateAnchors, anchors != newAnchors :: $anchors != $newAnchors")
+            M3Log.d { "AnchoredDraggableState.updateAnchors, anchors != newAnchors :: $anchors != $newAnchors" }
             val bypassSnap = newAnchors.minPosition() < anchors.minPosition()
-            M3Log.d("AnchoredDraggableState.updateAnchors, new anchor minimum moved upward :: " + bypassSnap)
+            M3Log.d { "AnchoredDraggableState.updateAnchors, new anchor minimum moved upward :: $bypassSnap" }
             //</editor-fold>
             anchors = newAnchors
 

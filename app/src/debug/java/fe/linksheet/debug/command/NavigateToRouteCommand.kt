@@ -25,7 +25,6 @@ object NavigateToRouteCommand : DebugCommand<NavigateToRouteCommand>(
 ) {
     private val app by inject<LinkSheetApp>()
 
-    @OptIn(InternalSerializationApi::class)
     @SuppressLint("RestrictedApi")
     override fun handle(context: Context, intent: Intent) {
         val extras = requireNotNull(intent.extras) { "Extras must not be null" }

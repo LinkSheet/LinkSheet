@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.engine.database.dao
 
 import androidx.room3.Dao
@@ -8,8 +6,6 @@ import app.linksheet.api.database.BaseDao
 import app.linksheet.api.database.UserDataDao
 import app.linksheet.feature.engine.database.entity.Scenario
 import kotlinx.coroutines.flow.Flow
-import kotlin.uuid.ExperimentalUuidApi
-
 
 @Dao
 interface ScenarioDao : BaseDao<Scenario>, UserDataDao {

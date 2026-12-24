@@ -1,11 +1,8 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.engine.database.entity
 
 import androidx.compose.runtime.Immutable
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
-import kotlin.uuid.ExperimentalUuidApi
 
 @Immutable
 @Entity(tableName = Scenario.TABLE_NAME)

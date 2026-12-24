@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.profile.navigation
 
 import androidx.annotation.Keep
@@ -11,7 +9,6 @@ import fe.composekit.core.AndroidVersion
 import fe.composekit.route.Nav
 import fe.composekit.route.Route
 import kotlinx.serialization.Serializable
-import kotlin.uuid.ExperimentalUuidApi
 
 @Serializable
 object ProfileNav : Nav {

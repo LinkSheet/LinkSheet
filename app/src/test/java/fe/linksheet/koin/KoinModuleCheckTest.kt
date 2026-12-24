@@ -127,9 +127,8 @@ import org.koin.core.annotation.KoinExperimentalAPI
 import org.robolectric.annotation.Config
 import kotlin.time.Clock
 import kotlin.time.Duration
-import kotlin.time.ExperimentalTime
 
-@OptIn(KoinExperimentalAPI::class, ExperimentalTime::class)
+@OptIn(KoinExperimentalAPI::class)
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [Build.VERSION_CODES.BAKLAVA])
 internal class KoinModuleCheckTest : BaseUnitTest {

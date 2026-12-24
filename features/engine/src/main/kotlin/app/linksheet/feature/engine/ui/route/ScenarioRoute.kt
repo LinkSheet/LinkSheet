@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.engine.ui.route
 
 import androidx.compose.foundation.layout.PaddingValues
@@ -40,7 +38,6 @@ import fe.composekit.component.list.item.ContentPosition
 import fe.composekit.layout.column.group
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
-import kotlin.uuid.ExperimentalUuidApi
 import app.linksheet.compose.R as CommonR
 
 @Composable

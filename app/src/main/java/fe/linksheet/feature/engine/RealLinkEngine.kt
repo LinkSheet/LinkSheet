@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package fe.linksheet.feature.engine
 
 import android.content.Context
@@ -43,7 +41,6 @@ import io.ktor.client.*
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
-import kotlin.uuid.ExperimentalUuidApi
 
 class RealLinkEngine(
     private val context: Context,

@@ -1,10 +1,7 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.wiki.navigation
 
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import app.linksheet.compose.util.animatedComposable
@@ -13,7 +10,6 @@ import app.linksheet.feature.wiki.ui.MarkdownViewerWrapper
 import fe.composekit.route.Nav
 import fe.composekit.route.Route
 import kotlinx.serialization.Serializable
-import kotlin.uuid.ExperimentalUuidApi
 
 @Serializable
 object WikiNav : Nav {

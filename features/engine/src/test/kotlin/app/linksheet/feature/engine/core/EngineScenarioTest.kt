@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.engine.core
 
 import app.linksheet.feature.engine.core.rule.EmptyLinkEngine
@@ -11,7 +9,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
-import kotlin.uuid.ExperimentalUuidApi
 
 //@RunWith(AndroidJUnit4::class)
 //@Config(sdk = [Build.VERSION_CODES.BAKLAVA])

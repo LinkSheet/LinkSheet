@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalUuidApi::class)
-
 package app.linksheet.feature.engine.navigation
 
 import androidx.annotation.Keep
@@ -17,7 +15,6 @@ import fe.composekit.route.NavSubGraph
 import fe.composekit.route.Route
 import fe.composekit.route.RouteNavItemNew
 import kotlinx.serialization.Serializable
-import kotlin.uuid.ExperimentalUuidApi
 
 @Keep
 @Serializable

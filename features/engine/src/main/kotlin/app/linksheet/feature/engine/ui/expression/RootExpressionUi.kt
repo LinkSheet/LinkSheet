@@ -10,20 +10,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.InputChipDefaults
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
@@ -38,28 +29,7 @@ import androidx.compose.ui.unit.dp
 import app.linksheet.compose.preview.PreviewTheme
 import app.linksheet.feature.engine.eval.BundleSerializer
 import app.linksheet.feature.engine.eval.KnownTokens
-import app.linksheet.feature.engine.eval.expression.BlockExpression
-import app.linksheet.feature.engine.eval.expression.ComponentNameExpression
-import app.linksheet.feature.engine.eval.expression.ConstantExpression
-import app.linksheet.feature.engine.eval.expression.EngineResultExpression
-import app.linksheet.feature.engine.eval.expression.EngineRunContextExpression
-import app.linksheet.feature.engine.eval.expression.EqualsExpression
-import app.linksheet.feature.engine.eval.expression.Expression
-import app.linksheet.feature.engine.eval.expression.ForwardOtherProfileResultExpression
-import app.linksheet.feature.engine.eval.expression.IfExpression
-import app.linksheet.feature.engine.eval.expression.InjectTokenExpression
-import app.linksheet.feature.engine.eval.expression.IntentComponentNameExpression
-import app.linksheet.feature.engine.eval.expression.IntentEngineResultExpression
-import app.linksheet.feature.engine.eval.expression.IntentExpression
-import app.linksheet.feature.engine.eval.expression.LeftRightExpression
-import app.linksheet.feature.engine.eval.expression.NotExpression
-import app.linksheet.feature.engine.eval.expression.RegexExpression
-import app.linksheet.feature.engine.eval.expression.RegexMatchEntireExpression
-import app.linksheet.feature.engine.eval.expression.RegexOperationExpression
-import app.linksheet.feature.engine.eval.expression.StringOperationExpression
-import app.linksheet.feature.engine.eval.expression.UrlOperationExpression
-import app.linksheet.feature.engine.eval.expression.UrlStringExpression
-import app.linksheet.feature.engine.eval.expression.UrlToAndroidUriExpression
+import app.linksheet.feature.engine.eval.expression.*
 import app.linksheet.feature.engine.ui.Text12Monospace
 import app.linksheet.feature.engine.ui.expression.intent.RootIntentExpressionUi
 import app.linksheet.feature.engine.ui.expression.regex.RootRegexOperationExpressionUi
@@ -80,6 +50,8 @@ fun <T> RootExpressionUi(modifier: Modifier = Modifier, expression: Expression<T
             is UrlOperationExpression -> RootUrlExpressionUi(expression)
             is LeftRightExpression<*> -> RootLeftRightExpressionUi(expression)
             is EngineResultExpression -> EngineResultExpressionUi(expression)
+            is AllOfExpression -> {}
+            is AnyOfExpression -> {}
         }
     }
 }

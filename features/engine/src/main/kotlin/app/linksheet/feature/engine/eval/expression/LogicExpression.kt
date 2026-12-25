@@ -25,6 +25,21 @@ class AndExpression(
 
 @Keep
 @Serializable
+@SerialName(OpCodes.ALL_OF)
+class AllOfExpression(
+    @ProtoNumber(1)
+    val expressions: Array<Expression<Boolean>>,
+) : Expression<Boolean> {
+    override fun eval(ctx: EvalContext): Boolean {
+        for (expression in expressions) {
+            if (!expression.eval(ctx)) return false
+        }
+        return true
+    }
+}
+
+@Keep
+@Serializable
 @SerialName(OpCodes.OR)
 class OrExpression(
     @ProtoNumber(1)
@@ -34,6 +49,21 @@ class OrExpression(
 ) : LeftRightExpression<Boolean> {
     override fun eval(ctx: EvalContext): Boolean {
         return left.eval(ctx) || right.eval(ctx)
+    }
+}
+
+@Keep
+@Serializable
+@SerialName(OpCodes.ANY_OF)
+class AnyOfExpression(
+    @ProtoNumber(1)
+    val expressions: Array<Expression<Boolean>>,
+) : Expression<Boolean> {
+    override fun eval(ctx: EvalContext): Boolean {
+        for (expression in expressions) {
+            if (expression.eval(ctx)) return true
+        }
+        return false
     }
 }
 

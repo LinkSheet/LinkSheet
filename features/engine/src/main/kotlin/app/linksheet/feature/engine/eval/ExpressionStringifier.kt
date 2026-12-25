@@ -140,6 +140,14 @@ open class ExpressionStringifier() {
                     is AndExpression -> "$left && $right"
                 }
             }
+            is AllOfExpression -> {
+                val str = expression.expressions.joinToString { stringify(it) }
+                "allOf($str)"
+            }
+            is AnyOfExpression -> {
+                val str = expression.expressions.joinToString { stringify(it) }
+                "anyOf($str)"
+            }
         }
     }
 

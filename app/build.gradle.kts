@@ -412,7 +412,7 @@ dependencies {
     implementation("app.cash.zipline:zipline-loader-android:_")
 
     implementation("me.saket.unfurl:unfurl:_")
-    implementation("com.github.nanihadesuka.LazyColumnScrollbar:lazycolumnscrollbar:_")
+    implementation("com.github.1fexd.LazyColumnScrollbar:lazycolumnscrollbar:_")
 
     implementation("org.jsoup:jsoup:_")
 

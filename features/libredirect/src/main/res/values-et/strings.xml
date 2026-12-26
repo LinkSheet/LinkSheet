@@ -14,4 +14,5 @@
     <string name="enable_libredirect_explainer">Suuna lingid privaatsussõbralike teenuste kaudu, kasutades selleks katselist <annotation url-id="libredirect-github">LibRedirecti</annotation> lõimingut</string>
     <string name="settings_libredirect__title_add_instance">Lisa server</string>
     <string name="settings_libredirect__text_placeholder_instance">Teenuse server</string>
+    <string name="settings_libredirect__text_invalid_url">Vigane võrguaadress!</string>
 </resources>

@@ -332,10 +332,8 @@ dependencies {
     implementation(Koin.compose)
     implementation(Koin.workManager)
 
-    implementation("io.coil-kt.coil3:coil-compose:_")
     implementation("io.coil-kt.coil3:coil-core:_")
     implementation("io.coil-kt.coil3:coil-compose:_")
-    implementation("io.coil-kt.coil3:coil-network-okhttp:_")
     implementation("io.coil-kt.coil3:coil-network-okhttp:_")
     implementation("io.coil-kt.coil3:coil-network-ktor3:_")
     implementation("io.coil-kt.coil3:coil-svg:_")

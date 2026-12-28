@@ -1,9 +1,9 @@
 package app.linksheet.feature.app.core
 
 import android.content.pm.ComponentInfo
+import android.graphics.drawable.Drawable
 import android.os.Parcelable
 import androidx.compose.runtime.Immutable
-import fe.android.compose.icon.IconPainter
 import fe.composekit.extension.componentName
 import fe.kotlin.extension.iterable.mapToSet
 import fe.kotlin.util.applyIf
@@ -82,7 +82,8 @@ class ActivityAppInfo(
 class AppInfo(
     override val packageName: String,
     override val label: String,
-    @IgnoredOnParcel override val icon: IconPainter? = null,
+    @IgnoredOnParcel
+    override val loadIcon: (() -> Drawable)? = null,
     override val flags: Int,
     override val installTime: Long? = null,
 ) : Parcelable, IAppInfo {
@@ -97,7 +98,7 @@ interface IAppInfo {
     val label: String
 
     @IgnoredOnParcel
-    val icon: IconPainter?
+    val loadIcon: (() -> Drawable)?
     val flags: Int
     val installTime: Long?
 

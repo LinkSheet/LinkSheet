@@ -48,6 +48,7 @@ import fe.droidkit.koin.androidApplicationContext
 import fe.gson.GlobalGsonModule
 import fe.gson.context.GlobalGsonContext
 import fe.linksheet.activity.CrashHandlerActivity
+import fe.linksheet.module.ImageModule
 import fe.linksheet.module.clock.ClockModule
 import fe.linksheet.module.database.DatabaseModule
 import fe.linksheet.module.http.HttpModule
@@ -158,6 +159,7 @@ open class LinkSheetApp : Application(), DependencyProvider {
             DatabaseModule,
             RepositoryModule,
             HttpModule,
+            ImageModule,
             DownloaderFeatureModule,
             RemoteConfigFeatureModule,
             UrlResolverModule,

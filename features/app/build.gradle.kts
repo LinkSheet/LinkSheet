@@ -44,13 +44,15 @@ dependencies {
 
     implementation(Grrfe.std.core)
     implementation(Grrfe.std.result.core)
+    implementation("io.insert-koin:koin-compose:4.2.2")
 
     implementation(_1fexd.composeKit.core)
     implementation(_1fexd.composeKit.compose.core)
     implementation(_1fexd.composeKit.compose.component)
     implementation(_1fexd.composeKit.koin)
     implementation("com.github.linksheet.flavors:core:_")
-
+    implementation("io.coil-kt.coil3:coil-core:_")
+    implementation("io.coil-kt.coil3:coil-compose:_")
     implementation(Grrfe.gsonExt.core)
     implementation("io.github.reandroid:ARSCLib:_")
     implementation(AndroidX.core.ktx)

@@ -6,24 +6,16 @@ import app.linksheet.api.CachedRequest
 import app.linksheet.lib.http.DefaultHeaders
 import app.linksheet.lib.http.TaggedRequest
 import app.linksheet.util.buildconfig.StaticBuildInfo
-import coil3.ImageLoader
-import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import fe.httpkt.Request
 import fe.linksheet.module.resolver.urlresolver.RealCachedRequest
-import io.ktor.client.HttpClient
+import io.ktor.client.*
 import io.ktor.client.engine.okhttp.OkHttp
-import io.ktor.client.plugins.HttpTimeout
-import io.ktor.client.plugins.HttpTimeoutConfig
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.client.plugins.logging.LogLevel
-import io.ktor.client.plugins.logging.Logging
-import io.ktor.serialization.gson.gson
+import io.ktor.client.plugins.*
+import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.client.plugins.logging.*
+import io.ktor.serialization.gson.*
 import me.saket.unfurl.Unfurler
-import okhttp3.Cache
-import okhttp3.Call
-import okhttp3.EventListener
-import okhttp3.OkHttpClient
-import okhttp3.Protocol
+import okhttp3.*
 import org.koin.dsl.module
 import java.net.InetSocketAddress
 import java.net.Proxy
@@ -79,18 +71,7 @@ val HttpModule = module {
             }
         }
     }
-    single<ImageLoader> {
-        val context = get<Context>()
-        val okHttp = get<OkHttpClient>()
-        // There's probably a better way to do this
-        val logger = if (StaticBuildInfo.IsDebug) CoilLoggerAdapter() else null
-        ImageLoader.Builder(context)
-            .components {
-                add(OkHttpNetworkFetcherFactory(callFactory = okHttp))
-            }
-            .logger(logger)
-            .build()
-    }
+
     single<Unfurler> { Unfurler(httpClient = get()) }
     single<CachedRequest> { RealCachedRequest(get()) }
 }

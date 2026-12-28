@@ -3,6 +3,7 @@
 package fe.linksheet.composable.page.settings.apps.verifiedlinkhandlers
 
 import android.content.res.Resources
+import android.graphics.drawable.BitmapDrawable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,6 +18,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -31,7 +33,6 @@ import app.linksheet.feature.app.core.AppInfo
 import app.linksheet.feature.app.core.DomainVerificationAppInfo
 import app.linksheet.feature.app.core.LinkHandling
 import fe.android.compose.content.rememberOptionalContent
-import fe.android.compose.icon.BitmapIconPainter
 import fe.android.compose.icon.iconPainter
 import fe.android.compose.text.ComposableTextContent.Companion.content
 import fe.android.compose.text.DefaultContent.Companion.text
@@ -172,8 +173,14 @@ private fun buildHostStateText(sum: Int, vararg states: Pair<DefaultAltStringRes
 
 private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<List<DomainVerificationAppInfo>> {
     companion object {
-        val icon by lazy {
-            BitmapIconPainter.bitmap(drawBitmap(Size(24f, 24f), Density(1f), LayoutDirection.Ltr) { drawCircle(Color.Red) })
+        val icon = {
+            BitmapDrawable(
+                drawBitmap(
+                    Size(24f, 24f),
+                    Density(1f),
+                    LayoutDirection.Ltr
+                ) { drawCircle(Color.Red) }.asAndroidBitmap()
+            )
         }
     }
 
@@ -183,7 +190,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Allowed,
@@ -195,7 +202,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Allowed,
@@ -207,7 +214,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Allowed,
@@ -219,7 +226,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Allowed,
@@ -231,7 +238,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Allowed,
@@ -243,7 +250,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Disallowed,
@@ -257,7 +264,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Unsupported,
@@ -269,7 +276,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Unsupported,
@@ -283,7 +290,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Unsupported,
@@ -295,7 +302,7 @@ private class DomainVerificationAppInfoProvider() : PreviewParameterProvider<Lis
                 appInfo = AppInfo(
                     packageName = "fe.linksheet",
                     label = "LinkSheet",
-                    icon = icon,
+                    loadIcon = icon,
                     flags = 0
                 ),
                 linkHandling = LinkHandling.Browser,
@@ -347,7 +354,7 @@ private fun VerifiedAppListItemSinglePreview() {
             appInfo = AppInfo(
                 packageName = "fe.linksheet",
                 label = "LinkSheet",
-                icon = DomainVerificationAppInfoProvider.icon,
+                loadIcon = DomainVerificationAppInfoProvider.icon,
                 flags = 0
             ),
             linkHandling = LinkHandling.Allowed,

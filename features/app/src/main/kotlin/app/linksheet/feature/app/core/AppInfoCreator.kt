@@ -2,7 +2,6 @@ package app.linksheet.feature.app.core
 
 import android.content.pm.ApplicationInfo
 import android.content.pm.ResolveInfo
-import fe.android.compose.icon.BitmapIconPainter
 import fe.composekit.extension.info
 
 class AppInfoCreator(
@@ -27,12 +26,11 @@ class AppInfoCreator(
     fun toAppInfo(applicationInfo: ApplicationInfo, installTime: Long?): AppInfo {
         val launcher = packageLauncherService.getLauncherOrNull(applicationInfo.packageName)
         val appLabel = packageLabelService.findBestLabel(applicationInfo, launcher)
-        val icon = packageIconLoader.loadApplicationIcon(applicationInfo)
 
         return AppInfo(
             packageName = applicationInfo.packageName,
             label = appLabel,
-            icon = BitmapIconPainter.drawable(icon),
+            loadIcon = { packageIconLoader.loadApplicationIcon(applicationInfo) },
             flags = applicationInfo.flags,
             installTime = installTime
         )

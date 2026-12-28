@@ -2,15 +2,8 @@
 
 package fe.linksheet.composable.page.settings.apps.verifiedlinkhandlers
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.padding
+import android.graphics.drawable.BitmapDrawable
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -19,32 +12,14 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.Save
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -62,7 +37,6 @@ import app.linksheet.feature.app.core.DomainVerificationAppInfo
 import app.linksheet.feature.app.core.LinkHandling
 import app.linksheet.testing.fake.PackageInfoFakes
 import app.linksheet.testing.fake.toDomainVerificationAppInfo
-import fe.android.compose.icon.BitmapIconPainter
 import fe.android.compose.icon.IconPainter
 import fe.android.compose.text.DefaultContent.Companion.text
 import fe.android.compose.text.ProvideContentColorOptionsStyleText
@@ -333,14 +307,14 @@ private fun RowScope.VlhButton(
 @Preview
 @Composable
 private fun VlhAppRouteInternalPreview() {
-    val icon = drawBitmap(Size(24f, 24f)) { drawCircle(Color.Red) }
+    val icon = BitmapDrawable(drawBitmap(Size(24f, 24f)) { drawCircle(Color.Red) }.asAndroidBitmap())
     VlhAppRouteInternalPreviewBase(
         app = PackageInfoFakes.Youtube.toDomainVerificationAppInfo(
             linkHandling = LinkHandling.Allowed,
             stateNone = mutableListOf("google.com"),
             stateSelected = mutableListOf("test.com"),
             stateVerified = mutableListOf(),
-            icon = BitmapIconPainter.bitmap(icon)
+            loadIcon = { icon }
         )
     )
 }

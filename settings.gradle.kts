@@ -144,6 +144,9 @@ buildSettings {
         trySubstitute("com.github.1fexd.clearurlkt", properties["clearurlkt.dir"]) {
             this["core"] = "core"
         }
+        trySubstitute("com.github.1fexd.LazyColumnScrollbar", properties["lazycolumnscrollbar.dir"]) {
+            this["lazycolumnscrollbar"] = "lazycolumnscrollbar"
+        }
     }
 }
 

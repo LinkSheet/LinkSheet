@@ -14,10 +14,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.linksheet.compose.debug.LocalUiDebug
 import app.linksheet.compose.debugBorder
 import fe.android.compose.content.rememberOptionalContent
+import fe.android.compose.text.TextContent
 
 @Composable
 fun SaneLargeTopAppBar(
-    headline: String,
+    headline: TextContent,
     enableBackButton: Boolean,
     onBackPressed: () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},

@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import app.linksheet.compose.appbar.SaneLargeTopAppBar
+import fe.android.compose.text.DefaultContent.Companion.text
 import fe.composekit.component.list.column.SaneLazyColumnDefaults
 import fe.composekit.component.list.column.SaneLazyColumnLayout
 import fe.composekit.component.page.SaneSettingsScaffold
@@ -36,7 +37,7 @@ fun LogTextPageScaffold(
         modifier = modifier.then(Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)),
         topBar = {
             SaneLargeTopAppBar(
-                headline = headline,
+                headline = text(headline),
                 enableBackButton = enableBackButton,
                 onBackPressed = onBackPressed,
                 scrollBehavior = scrollBehavior

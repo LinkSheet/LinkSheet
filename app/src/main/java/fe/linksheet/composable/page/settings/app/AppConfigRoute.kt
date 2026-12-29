@@ -73,6 +73,7 @@ import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.icon.BitmapIconPainter
 import fe.android.compose.icon.iconPainter
 import fe.android.compose.text.ComposableTextContent.Companion.content
+import fe.android.compose.text.DefaultContent.Companion.text
 import fe.android.compose.text.StringResourceContent.Companion.textContent
 import fe.android.compose.text.TextContent
 import fe.composekit.component.card.AlertCardContentLayout
@@ -402,7 +403,7 @@ private fun SaneScaffoldSettingsPage2(
         modifier = modifier.then(Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)),
         topBar = {
             SaneLargeTopAppBar(
-                headline = headline,
+                headline = text(headline),
                 enableBackButton = enableBackButton,
                 onBackPressed = onBackPressed,
                 scrollBehavior = scrollBehavior

@@ -31,6 +31,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.linksheet.compose.appbar.SaneSmallTopAppBar
+import fe.android.compose.text.DefaultContent.Companion.text
 import app.linksheet.compose.debug.LocalUiDebug
 import app.linksheet.compose.debugBorder
 import app.linksheet.compose.preview.PreviewTheme
@@ -94,7 +95,7 @@ private fun MarkdownViewer(
     SaneSettingsScaffold(
         topBar = {
             SaneSmallTopAppBar(
-                headline = title,
+                headline = text(title),
                 enableBackButton = true,
                 onBackPressed = onBackPressed,
                 actions = {

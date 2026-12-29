@@ -1,18 +1,17 @@
 package app.linksheet.compose.appbar
 
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import fe.android.compose.content.rememberOptionalContent
+import fe.android.compose.text.TextContent
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SaneSmallTopAppBar(
-    headline: String?,
+    headline: TextContent?,
     enableBackButton: Boolean,
     onBackPressed: () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},

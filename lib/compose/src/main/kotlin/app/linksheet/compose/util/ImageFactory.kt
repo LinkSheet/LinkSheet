@@ -4,14 +4,15 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
-import android.os.Build
+import fe.composekit.core.AndroidVersion
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
+import androidx.core.graphics.createBitmap
 
 object ImageFactory {
     private val defaultConfig = Bitmap.Config.ARGB_8888
     private val options = BitmapFactory.Options().apply {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        if (AndroidVersion.isAtLeastApi26O()) {
             outConfig = defaultConfig
         }
     }
@@ -22,7 +23,7 @@ object ImageFactory {
         height: Int = drawable.intrinsicHeight,
         config: Bitmap.Config = defaultConfig,
     ): Bitmap {
-        val bitmap = Bitmap.createBitmap(width, height, config)
+        val bitmap = createBitmap(width, height, config)
         val canvas = Canvas(bitmap)
 
         drawable.setBounds(0, 0, canvas.width, canvas.height)

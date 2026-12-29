@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.material.icons.outlined.Close
@@ -18,10 +17,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material.icons.rounded.SelectAll
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
@@ -35,7 +31,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.linksheet.compose.appbar.SaneAppBarBackButton
+import app.linksheet.compose.appbar.SaneScaffoldTopAppBar
 import app.linksheet.compose.extension.listIndexedHelper
+import app.linksheet.compose.page.SaneScaffoldSettingsPage
 import app.linksheet.compose.util.ListState
 import app.linksheet.feature.engine.R
 import app.linksheet.feature.engine.database.entity.Scenario
@@ -49,7 +47,6 @@ import fe.composekit.component.CommonDefaults
 import fe.composekit.component.PreviewThemeNew
 import fe.composekit.component.list.column.shape.ClickableShapeListItem
 import fe.composekit.component.list.column.shape.ShapeListItemDefaults
-import fe.composekit.component.page.SaneScaffoldSettingsPageInternal
 import fe.composekit.component.shape.CustomShapeDefaults
 import fe.composekit.route.Route
 import kotlinx.parcelize.Parcelize
@@ -61,7 +58,7 @@ import app.linksheet.compose.R as CommonR
 
 
 @Composable
-fun ScenarioOverviewRoute(
+fun ScenarioOverviewScreen(
     onBackPressed: () -> Unit,
     navigate: (Route) -> Unit,
     viewModel: ScenarioOverviewViewModel = koinViewModel(),
@@ -158,10 +155,8 @@ private fun ScenarioOverviewRouteInternal(
     val resources = LocalResources.current
 
 
-    SaneScaffoldSettingsPageInternal(
-//        headline = stringResource(id = R.string.settings_scenario__title_scenarios),
-//        onBackPressed = onBackPressed,
-        topBar = {
+    SaneScaffoldSettingsPage(
+        appBar = SaneScaffoldTopAppBar.Custom {
             TopAppBar(
                 navigationIcon = {
                     if (state.active) {

@@ -21,17 +21,18 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.linksheet.compose.appbar.SaneAppBarBackButton
+import app.linksheet.compose.appbar.SaneScaffoldTopAppBar
+import app.linksheet.compose.page.SaneScaffoldSettingsPage
 import app.linksheet.compose.preview.PreviewTheme
 import app.linksheet.feature.engine.R
 import app.linksheet.feature.engine.database.entity.ExpressionRule
 import app.linksheet.feature.engine.database.entity.ExpressionRuleType
 import app.linksheet.feature.engine.database.entity.Scenario
-import app.linksheet.feature.engine.navigation.ScenarioRuleRoute
+import app.linksheet.feature.engine.navigation.SimpleRuleEditRoute
 import app.linksheet.feature.engine.viewmodel.ScenarioViewModel
 import fe.android.compose.text.DefaultContent.Companion.text
 import fe.composekit.component.list.column.shape.ClickableShapeListItem
 import fe.composekit.component.list.item.ContentPosition
-import fe.composekit.component.page.SaneScaffoldSettingsPageInternal
 import fe.composekit.layout.column.group
 import fe.composekit.route.Route
 import org.koin.androidx.compose.koinViewModel
@@ -39,7 +40,7 @@ import org.koin.core.parameter.parametersOf
 import app.linksheet.compose.R as CommonR
 
 @Composable
-fun ScenarioRoute(
+fun ScenarioScreen(
     id: Long,
     onBackPressed: () -> Unit,
     navigate: (Route) -> Unit,
@@ -47,16 +48,13 @@ fun ScenarioRoute(
 ) {
     val scenario by viewModel.getScenario().collectAsStateWithLifecycle(initialValue = null)
     val rules by viewModel.getRules().collectAsStateWithLifecycle(initialValue = emptyList())
-    val newRuleDialog = rememberNewRuleDialog { name ->
-        viewModel.createRule(name)
-    }
     scenario?.let {
         ScenarioRouteInternal(
             scenario = it,
             rules = rules,
             onBackPressed = onBackPressed,
-            onAddRule = newRuleDialog::open,
-            onRuleSelected = { ruleId -> navigate(ScenarioRuleRoute(id, ruleId)) },
+            onAddRule = { navigate(SimpleRuleEditRoute(id)) },
+            onRuleSelected = { ruleId -> navigate(SimpleRuleEditRoute(id, ruleId)) },
         )
     }
 }
@@ -71,8 +69,8 @@ private fun ScenarioRouteInternal(
 ) {
     var selectedItems by rememberSaveable { mutableStateOf(setOf<Int>()) }
     val hasSelection = rememberSaveable(selectedItems) { selectedItems.isNotEmpty() }
-    SaneScaffoldSettingsPageInternal(
-        topBar = {
+    SaneScaffoldSettingsPage(
+        appBar = SaneScaffoldTopAppBar.Custom {
             TopAppBar(
                 navigationIcon = {
                     if (hasSelection) {

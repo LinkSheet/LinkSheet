@@ -1,4 +1,4 @@
-package app.linksheet.feature.engine.ui.route
+package app.linksheet.feature.engine.ui.route.complex
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -12,14 +12,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.linksheet.compose.appbar.SaneAppBarBackButton
 import app.linksheet.compose.extension.collectOnIO
+import app.linksheet.compose.page.SaneScaffoldSettingsPage
 import app.linksheet.feature.engine.R
 import app.linksheet.feature.engine.navigation.ScenarioRuleBlockPickerRoute
 import app.linksheet.feature.engine.scenario.ScenarioCondition
 import app.linksheet.feature.engine.viewmodel.ScenarioRuleBlocksViewModel
 import app.linksheet.feature.engine.viewmodel.ScenarioViewModel
-import fe.composekit.component.page.SaneScaffoldSettingsPageInternal
+import fe.android.compose.text.ComposableTextContent.Companion.content
 import fe.composekit.layout.column.group
 import fe.composekit.route.Route
 import org.koin.androidx.compose.koinViewModel
@@ -27,7 +27,7 @@ import org.koin.core.parameter.parametersOf
 import app.linksheet.compose.R as CommonR
 
 @Composable
-fun ScenarioRuleRoute(
+fun ScenarioRuleScreen(
     scenarioId: Long,
     ruleId: Long,
     onBackPressed: () -> Unit,
@@ -38,7 +38,7 @@ fun ScenarioRuleRoute(
     val rule by viewModel.getRule(ruleId).collectOnIO(null)
     val blocks by blocksViewModel.blocks.collectAsStateWithLifecycle()
     rule?.let {
-        ScenarioRuleRoute(
+        ScenarioRuleScreen(
             name = it.name,
             blocks = blocks,
             onBackPressed = onBackPressed,
@@ -50,7 +50,7 @@ fun ScenarioRuleRoute(
 }
 
 @Composable
-internal fun ScenarioRuleRoute(
+internal fun ScenarioRuleScreen(
     name: String,
     blocks: List<ScenarioBlockType>,
     onBackPressed: () -> Unit,
@@ -59,25 +59,20 @@ internal fun ScenarioRuleRoute(
     breadcrumb: String? = null,
     onConditionChange: (Int, ScenarioCondition?) -> Unit = { _, _ -> },
 ) {
-    SaneScaffoldSettingsPageInternal(
-        topBar = {
-            TopAppBar(
-                navigationIcon = {
-                    SaneAppBarBackButton(onBackPressed = onBackPressed)
-                },
-                title = {
-                    Column {
-                        Text(text = name)
-                        if (breadcrumb != null) {
-                            Text(
-                                text = breadcrumb,
-                                style = MaterialTheme.typography.labelSmall,
-                            )
-                        }
-                    }
-                },
-            )
+    SaneScaffoldSettingsPage(
+        headline = content {
+            Column {
+                Text(text = name)
+                if (breadcrumb != null) {
+                    Text(
+                        text = breadcrumb,
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                }
+            }
         },
+        onBackPressed = onBackPressed,
+        largeTopAppBar = false,
         floatingActionButton = {
             Column(
                 modifier = Modifier.padding(WindowInsets.navigationBars.asPaddingValues()),
@@ -163,7 +158,7 @@ private fun ScenarioRuleResultBlockContent(block: ScenarioBlockType.Result) {
     ) {
         Text(
             block.result
-                ?: stringResource(R.string.settings_scenario__block_select_result),
+                ?: stringResource(R.string.settings_scenario__button_select_result),
         )
     }
 }

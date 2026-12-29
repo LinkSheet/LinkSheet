@@ -41,7 +41,6 @@ import app.linksheet.compose.R as CommonR
 
 private val followRedirectsModes = listOf(FollowRedirectsMode.Auto, FollowRedirectsMode.Manual)
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FollowRedirectsSettingsRoute(
     onBackPressed: () -> Unit,
@@ -64,7 +63,6 @@ fun FollowRedirectsSettingsRoute(
 
 typealias ModeVmPref = ViewModelStatePreference<FollowRedirectsMode, FollowRedirectsMode, Preference.Mapped<FollowRedirectsMode, String>>
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun FollowRedirectsSettingsRouteInternal(
     enablePref: BooleanVmPref,

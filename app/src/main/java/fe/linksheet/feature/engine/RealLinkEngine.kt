@@ -37,6 +37,10 @@ import fe.linksheet.module.resolver.ImprovedBrowserHandler
 import fe.linksheet.module.resolver.InAppBrowserHandler
 import fe.linksheet.module.resolver.module.IntentResolverSettings
 import fe.linksheet.module.resolver.util.AppSorter
+import fe.std.result.StdResult
+import fe.std.result.getOrNull
+import fe.std.result.isFailure
+import fe.std.result.unaryPlus
 import io.ktor.client.*
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -88,17 +92,23 @@ class RealLinkEngine(
 
     private fun Map<Scenario, List<ExpressionRule>>.toEngineScenarios(settings: IntentResolverSettings): List<EngineScenario> {
         return map { [scenario, expressions] ->
-            val rules = expressions.map { it.toRule() }
+            val rules = expressions.mapNotNull { it.toRule().getOrNull() }
             scenario.toEngineScenario(settings, rules)
         }
     }
 
 
-    private fun ExpressionRule.toRule(): Rule<*, EngineResult> {
-        val bundle = scenarioRepository.toBundle(this)
+    private fun ExpressionRule.toRule(): StdResult<Rule<*, EngineResult>> {
+        val bundleResult = scenarioRepository.toBundle(this)
+        if (bundleResult.isFailure()) {
+            logger.error("Failed to load rule: $name", throwable = bundleResult.exception)
+            return +bundleResult
+        }
+        val bundle = bundleResult.value
+
         return when (type) {
-            ExpressionRuleType.Pre -> ExpressionPreProcessorRule(bundle.expression)
-            ExpressionRuleType.Post -> ExpressionPostProcessorRule(bundle.expression)
+            ExpressionRuleType.Pre -> +ExpressionPreProcessorRule(bundle.expression)
+            ExpressionRuleType.Post -> +ExpressionPostProcessorRule(bundle.expression)
         }
     }
 

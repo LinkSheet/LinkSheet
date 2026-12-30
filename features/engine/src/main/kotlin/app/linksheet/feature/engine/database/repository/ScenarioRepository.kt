@@ -82,7 +82,7 @@ class ScenarioRepository internal constructor(
         scenarioExpressionDao.insertReplace(ScenarioExpression(id, expression.id))
     }
 
-    fun toBundle(expression: ExpressionRule): ExpressionBundle {
+    fun toBundle(expression: ExpressionRule): StdResult<ExpressionBundle> {
         return serializer.decodeFromByteArray(expression.bytes)
     }
 }

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.linksheet.feature.engine.eval.BundleSerializer
+import fe.std.result.unwrap
 import app.linksheet.feature.engine.eval.KnownTokens
 import app.linksheet.feature.engine.eval.expression.ComponentNameExpression
 import app.linksheet.feature.engine.eval.expression.ConstantExpression
@@ -69,7 +70,7 @@ internal class IntentAppOpenRuleEvalTest : BaseUnitTest {
 
     @Test
     fun test() {
-        val x = BundleSerializer.encodeToHexString(1, expression)
-        println(BundleSerializer.decodeFromHexString(x))
+        val x = BundleSerializer.encodeToHexString(1, expression).unwrap()
+        println(BundleSerializer.decodeFromHexString(x).unwrap())
     }
 }

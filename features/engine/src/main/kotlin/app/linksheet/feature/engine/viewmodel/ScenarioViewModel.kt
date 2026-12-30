@@ -8,6 +8,7 @@ import app.linksheet.feature.engine.database.entity.ExpressionRuleType
 import app.linksheet.feature.engine.database.entity.Scenario
 import app.linksheet.feature.engine.database.repository.ScenarioRepository
 import app.linksheet.feature.engine.eval.BundleSerializer
+import fe.std.result.getOrNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
@@ -43,8 +44,8 @@ class ScenarioViewModel(
     }
 
     fun save(rule: String) = viewModelScope.launch(Dispatchers.IO) {
-        val bundle = BundleSerializer.decodeFromHexString(rule)
-        val expression = scenarioRepository.insertExpression(bundle, ExpressionRuleType.Post)
+        val bundle = BundleSerializer.decodeFromHexString(rule).getOrNull() ?: return@launch
+        val expression = scenarioRepository.insertExpression(bundle, ExpressionRuleType.Post) ?: return@launch
         scenarioRepository.insertScenarioExpression(id, expression)
     }
 }

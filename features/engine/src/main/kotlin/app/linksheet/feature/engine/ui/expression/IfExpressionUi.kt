@@ -6,11 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Rule
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.InputChipDefaults
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -24,7 +20,6 @@ import app.linksheet.feature.engine.eval.KnownTokens
 import app.linksheet.feature.engine.eval.expression.AddFlagExpression
 import app.linksheet.feature.engine.eval.expression.ConstantExpression
 import app.linksheet.feature.engine.eval.expression.IfExpression
-import app.linksheet.feature.engine.ui.ExpressionInputChip
 
 @Composable
 fun <T> IfExpressionUi(expression: IfExpression<T>) {

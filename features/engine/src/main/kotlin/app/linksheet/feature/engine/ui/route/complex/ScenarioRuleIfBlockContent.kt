@@ -1,4 +1,4 @@
-package app.linksheet.feature.engine.ui.route
+package app.linksheet.feature.engine.ui.route.complex
 
 import androidx.compose.animation.animateBounds
 import androidx.compose.foundation.clickable
@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import app.linksheet.compose.preview.PreviewTheme
 import app.linksheet.feature.engine.R
 import app.linksheet.feature.engine.scenario.*
+import app.linksheet.feature.engine.ui.composable.DashedBorderBox
 
 internal fun createScenarioRulePreviewIfBlock(): ScenarioBlockType.If {
     return ScenarioBlockType.If(

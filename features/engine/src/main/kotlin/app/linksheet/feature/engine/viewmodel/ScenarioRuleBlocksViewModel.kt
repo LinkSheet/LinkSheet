@@ -2,7 +2,7 @@ package app.linksheet.feature.engine.viewmodel
 
 import androidx.lifecycle.ViewModel
 import app.linksheet.feature.engine.scenario.ScenarioCondition
-import app.linksheet.feature.engine.ui.route.ScenarioBlockType
+import app.linksheet.feature.engine.ui.route.complex.ScenarioBlockType
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update

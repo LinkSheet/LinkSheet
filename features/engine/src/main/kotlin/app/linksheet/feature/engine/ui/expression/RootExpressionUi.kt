@@ -30,7 +30,7 @@ import app.linksheet.compose.preview.PreviewTheme
 import app.linksheet.feature.engine.eval.BundleSerializer
 import app.linksheet.feature.engine.eval.KnownTokens
 import app.linksheet.feature.engine.eval.expression.*
-import app.linksheet.feature.engine.ui.Text12Monospace
+import app.linksheet.feature.engine.ui.composable.Text12Monospace
 import app.linksheet.feature.engine.ui.expression.intent.RootIntentExpressionUi
 import app.linksheet.feature.engine.ui.expression.regex.RootRegexOperationExpressionUi
 

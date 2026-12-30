@@ -7,6 +7,7 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import app.linksheet.feature.engine.scenario.ScenarioConditionId
 import app.linksheet.feature.engine.scenario.ScenarioConditionMove
+import app.linksheet.feature.engine.ui.route.complex.ScenarioConditionDragController
 import org.junit.Test
 
 class ScenarioConditionDragControllerTest {

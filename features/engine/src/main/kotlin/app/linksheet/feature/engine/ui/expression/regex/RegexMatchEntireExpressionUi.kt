@@ -28,8 +28,8 @@ import app.linksheet.feature.engine.eval.expression.ConstantExpression
 import app.linksheet.feature.engine.eval.expression.RegexExpression
 import app.linksheet.feature.engine.eval.expression.RegexMatchEntireExpression
 import app.linksheet.feature.engine.eval.expression.UrlStringExpression
-import app.linksheet.feature.engine.ui.ExpressionAssistChip
-import app.linksheet.feature.engine.ui.ExpressionInputChip
+import app.linksheet.feature.engine.ui.expression.ExpressionAssistChip
+import app.linksheet.feature.engine.ui.expression.ExpressionInputChip
 import app.linksheet.feature.engine.ui.expression.RootExpressionUi
 
 @Composable

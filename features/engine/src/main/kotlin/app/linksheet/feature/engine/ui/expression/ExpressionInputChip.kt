@@ -1,4 +1,4 @@
-package app.linksheet.feature.engine.ui
+package app.linksheet.feature.engine.ui.expression
 
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.AssistChip
@@ -6,6 +6,7 @@ import androidx.compose.material3.InputChip
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.linksheet.feature.engine.ui.composable.Text12
 
 @Composable
 fun ExpressionInputChip(

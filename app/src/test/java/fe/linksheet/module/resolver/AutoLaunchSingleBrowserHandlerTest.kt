@@ -2,11 +2,11 @@ package fe.linksheet.module.resolver
 
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.util.PackageInfoFake
-import app.linksheet.testing.util.firstActivityResolveInfo
-import app.linksheet.testing.util.listOfFirstActivityResolveInfo
-import app.linksheet.testing.util.packageName
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.util.PackageInfoFake
+import app.linksheet.feature.app.util.firstActivityResolveInfo
+import app.linksheet.feature.app.util.listOfFirstActivityResolveInfo
+import app.linksheet.feature.app.util.packageName
 import assertk.Assert
 import assertk.all
 import assertk.assertAll

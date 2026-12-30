@@ -2,10 +2,10 @@ package fe.linksheet.module.resolver
 
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.util.firstActivityResolveInfo
-import app.linksheet.testing.util.listOfFirstActivityResolveInfo
-import app.linksheet.testing.util.packageSetOf
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.util.firstActivityResolveInfo
+import app.linksheet.feature.app.util.listOfFirstActivityResolveInfo
+import app.linksheet.feature.app.util.packageSetOf
 import assertk.assertThat
 import assertk.assertions.isDataClassEqualTo
 import fe.linksheet.testlib.core.BaseUnitTest

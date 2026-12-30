@@ -2,8 +2,8 @@ package app.linksheet.feature.app.core
 
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import app.linksheet.testing.fake.YatsePackageInfoFake
-import app.linksheet.testing.fake.asDescriptors
+import app.linksheet.feature.app.fake.YatsePackageInfoFake
+import app.linksheet.feature.app.util.asDescriptors
 import assertk.assertThat
 import assertk.assertions.containsExactly
 import fe.linksheet.testlib.core.BaseUnitTest

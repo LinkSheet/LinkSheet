@@ -10,8 +10,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import app.linksheet.feature.browser.core.Browser
 import app.linksheet.compose.preview.PreviewContainer
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.fake.toActivityAppInfo
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.util.toActivityAppInfo
 import fe.linksheet.activity.bottomsheet.ClickModifier
 import fe.linksheet.activity.bottomsheet.ClickType
 import fe.linksheet.activity.bottomsheet.content.success.appcontent.AppListItem

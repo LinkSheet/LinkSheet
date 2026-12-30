@@ -5,8 +5,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.linksheet.feature.app.core.*
 import app.linksheet.feature.app.core.domain.DomainVerificationManagerCompat
 import app.linksheet.feature.app.core.domain.VerificationBrowserState
-import app.linksheet.testing.fake.ImageFakes
-import app.linksheet.testing.fake.PackageInfoFakes
+import app.linksheet.feature.app.fake.ImageFakes
+import app.linksheet.feature.app.fake.PackageInfoFakes
 import assertk.assertThat
 import assertk.assertions.isNotNull
 import fe.linksheet.testlib.core.BaseUnitTest

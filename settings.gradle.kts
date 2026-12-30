@@ -125,7 +125,6 @@ buildSettings {
     projects("test-lib") {
         includeProject(":test-instrument", "instrument")
         includeProject(":test-core", "core")
-        includeProject(":test-fake", "fake")
         includeProject(":test-koin", "koin")
     }
     projects("test") {

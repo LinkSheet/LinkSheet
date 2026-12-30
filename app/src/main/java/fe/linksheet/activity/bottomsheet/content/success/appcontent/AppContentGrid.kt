@@ -32,12 +32,12 @@ import app.linksheet.compose.debug.LocalUiDebug
 import app.linksheet.compose.debugBorder
 import app.linksheet.compose.preview.PreviewDebugProvider
 import app.linksheet.feature.app.core.ActivityAppInfo
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.util.toActivityAppInfo
 import app.linksheet.feature.app.ui.AppInfoIcon
 import app.linksheet.feature.app.ui.AppPackageText
 import app.linksheet.feature.app.ui.toLabel
 import app.linksheet.feature.browser.core.Browser
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.fake.toActivityAppInfo
 import fe.kotlin.extension.iterable.getOrFirstOrNull
 import fe.linksheet.R
 import fe.linksheet.activity.bottomsheet.AppInteraction

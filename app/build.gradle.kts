@@ -281,11 +281,11 @@ dependencies {
     implementation(project(":lib-bottom-sheet"))
     implementation(project(":lib-bottom-sheet-new"))
     implementation(project(":lib-scaffold"))
-    implementation(project(":test-fake"))
 
     testImplementation("app.cash.turbine:turbine:1.2.1")
     testImplementation(project(":test-core"))
     testImplementation(project(":test-koin"))
+    implementation(testFixtures(project(":feature-app")))
     androidTestImplementation(project(":test-koin"))
     androidTestImplementation(project(":test-instrument"))
 

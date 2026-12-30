@@ -3,7 +3,11 @@ package app.linksheet.feature.devicecompat.miui
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.linksheet.feature.devicecompat.util.BuildInfoFake
-import app.linksheet.testing.fake.device.*
+import app.linksheet.feature.devicecompat.fake.Device
+import app.linksheet.feature.devicecompat.fake.XiaomiRedmi2a
+import app.linksheet.feature.devicecompat.fake.XiaomiMi5C
+import app.linksheet.feature.devicecompat.fake.XiaomiRedmiNote13_A14
+import app.linksheet.feature.devicecompat.fake.XiaomiRedmiNote7Pro_DroidxA14
 import assertk.assertThat
 import assertk.assertions.isFalse
 import assertk.assertions.isTrue

@@ -15,8 +15,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import app.linksheet.feature.app.core.AppInfo
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.fake.toAppInfo
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.util.toAppInfo
 import fe.composekit.component.PreviewThemeNew
 import fe.composekit.extension.getBundleBinder
 import fe.composekit.extension.getParcelableExtraCompat

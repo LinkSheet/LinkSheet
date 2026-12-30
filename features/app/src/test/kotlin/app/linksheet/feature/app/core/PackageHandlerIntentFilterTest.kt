@@ -5,8 +5,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.PatternMatcher
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import app.linksheet.testing.util.addDataPaths
-import app.linksheet.testing.util.buildIntentFilter
+import util.addDataPaths
+import util.buildIntentFilter
 import fe.linksheet.testlib.core.BaseUnitTest
 import org.junit.Test
 import org.junit.runner.RunWith

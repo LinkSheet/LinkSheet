@@ -27,12 +27,14 @@ android {
         jvmToolchain(Version.JVM)
         compilerOptions.freeCompilerArgs.addCompilerOptions(CompilerOption.SkipPreReleaseCheck)
     }
+
+    testFixtures.enable = true
 }
 
 dependencies {
     implementation(project(":lib-compose"))
     implementation(project(":lib-util"))
-    implementation(project(":test-fake"))
+    implementation(project(":lib-api"))
     compileOnly(project(":lib-hidden-api"))
 
     api(Grrfe.std.coroutines)
@@ -63,4 +65,7 @@ dependencies {
     testImplementation(Grrfe.std.test)
     testImplementation(Grrfe.std.result.assert)
     testImplementation("com.willowtreeapps.assertk:assertk:_")
+
+    testFixturesImplementation(platform("androidx.compose:compose-bom-alpha:_"))
+    testFixturesImplementation(AndroidX.compose.ui)
 }

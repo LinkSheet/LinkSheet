@@ -30,8 +30,8 @@ import app.linksheet.compose.preview.PreviewDebugProvider
 import app.linksheet.feature.app.core.ActivityAppInfo
 import app.linksheet.feature.browser.core.Browser
 import app.linksheet.feature.browser.core.OtherBrowser
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.fake.toActivityAppInfo
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.util.toActivityAppInfo
 import fe.composekit.component.shape.CustomShapeDefaults
 import fe.kotlin.extension.iterable.getOrFirstOrNull
 import fe.linksheet.R

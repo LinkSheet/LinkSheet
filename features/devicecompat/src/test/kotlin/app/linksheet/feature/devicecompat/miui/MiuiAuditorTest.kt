@@ -4,14 +4,7 @@ import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.linksheet.api.DeviceInfo
 import app.linksheet.feature.devicecompat.util.BuildInfoFake
-import app.linksheet.testing.fake.device.Device
-import app.linksheet.testing.fake.device.Xiaomi11TPro_A13
-import app.linksheet.testing.fake.device.XiaomiMi5C
-import app.linksheet.testing.fake.device.XiaomiRedmi2a
-import app.linksheet.testing.fake.device.XiaomiRedmiNote13_A14
-import app.linksheet.testing.fake.device.XiaomiRedmiNote13_A15
-import app.linksheet.testing.fake.device.XiaomiRedmiNote3
-import app.linksheet.testing.fake.device.XiaomiRedmiNote4
+import app.linksheet.feature.devicecompat.fake.*
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.tableOf

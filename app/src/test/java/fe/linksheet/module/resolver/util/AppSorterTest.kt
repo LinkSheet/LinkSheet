@@ -5,10 +5,10 @@ package fe.linksheet.module.resolver.util
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.linksheet.testing.asPreferredApp
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.fake.asDescriptor
-import app.linksheet.testing.fake.toActivityAppInfo
-import app.linksheet.testing.util.listOfFirstActivityResolveInfo
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.util.asDescriptor
+import app.linksheet.feature.app.util.toActivityAppInfo
+import app.linksheet.feature.app.util.listOfFirstActivityResolveInfo
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isNotNull

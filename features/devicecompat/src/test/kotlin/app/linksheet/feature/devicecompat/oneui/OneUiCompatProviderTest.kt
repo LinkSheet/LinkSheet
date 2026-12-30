@@ -2,10 +2,10 @@ package app.linksheet.feature.devicecompat.oneui
 
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.linksheet.feature.devicecompat.fake.Device
 import app.linksheet.feature.devicecompat.util.BuildInfoFake
-import app.linksheet.testing.fake.device.Device
-import app.linksheet.testing.fake.device.SamsungA02sAndroid12
-import app.linksheet.testing.fake.device.XiaomiRedmi2a
+import app.linksheet.feature.devicecompat.fake.SamsungA02sAndroid12
+import app.linksheet.feature.devicecompat.fake.XiaomiRedmi2a
 import assertk.assertThat
 import assertk.assertions.isFalse
 import assertk.assertions.isTrue

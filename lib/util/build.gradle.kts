@@ -43,7 +43,6 @@ dependencies {
 
 
     testImplementation("com.github.gmazzo.okhttp.mock:mock-client:_")
-    testImplementation(project(":test-fake"))
     testImplementation(project(":test-core"))
     testImplementation(Testing.robolectric)
     testImplementation(KotlinX.coroutines.test)

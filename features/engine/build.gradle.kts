@@ -98,7 +98,7 @@ dependencies {
     implementation(KotlinX.serialization.cbor)
 
 
-    testImplementation(project(":test-fake"))
+    testImplementation(testFixtures(project(":feature-app")))
     testImplementation(project(":test-core"))
     testImplementation(JetBrains.ktor.client.mock)
     testImplementation(Testing.robolectric)

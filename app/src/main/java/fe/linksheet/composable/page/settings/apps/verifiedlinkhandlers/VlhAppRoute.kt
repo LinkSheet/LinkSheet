@@ -35,8 +35,8 @@ import app.linksheet.compose.util.drawBitmap
 import app.linksheet.compose.util.listState
 import app.linksheet.feature.app.core.DomainVerificationAppInfo
 import app.linksheet.feature.app.core.LinkHandling
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.fake.toDomainVerificationAppInfo
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.util.toDomainVerificationAppInfo
 import fe.android.compose.icon.IconPainter
 import fe.android.compose.text.DefaultContent.Companion.text
 import fe.android.compose.text.ProvideContentColorOptionsStyleText

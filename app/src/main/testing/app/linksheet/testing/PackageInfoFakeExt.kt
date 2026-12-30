@@ -1,7 +1,7 @@
 package app.linksheet.testing
 
-import app.linksheet.testing.util.PackageInfoFake
-import app.linksheet.testing.util.firstActivityResolveInfo
+import app.linksheet.feature.app.util.PackageInfoFake
+import app.linksheet.feature.app.util.firstActivityResolveInfo
 import fe.composekit.extension.componentName
 import fe.linksheet.module.database.entity.PreferredApp
 

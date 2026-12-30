@@ -102,7 +102,7 @@ dependencies {
     testImplementation(AndroidX.test.ext.junit.ktx)
     testImplementation(KotlinX.coroutines.test)
     testImplementation(project(":test-core"))
-    testImplementation(project(":test-fake"))
+    testImplementation(testFixtures(project(":feature-app")))
     testImplementation(Grrfe.std.test)
     testImplementation(Grrfe.std.result.assert)
     testImplementation("com.willowtreeapps.assertk:assertk:_")

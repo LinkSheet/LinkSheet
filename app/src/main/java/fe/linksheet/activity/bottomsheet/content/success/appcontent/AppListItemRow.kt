@@ -17,10 +17,10 @@ import app.linksheet.feature.app.core.ActivityAppInfo
 import app.linksheet.feature.app.ui.AppInfoIcon
 import app.linksheet.feature.app.ui.AppPackageText
 import app.linksheet.feature.app.ui.toLabel
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.fake.YatsePackageInfoFake
-import app.linksheet.testing.fake.toActivityAppInfo
-import app.linksheet.testing.util.PackageInfoFake
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.fake.YatsePackageInfoFake
+import app.linksheet.feature.app.util.PackageInfoFake
+import app.linksheet.feature.app.util.toActivityAppInfo
 import fe.linksheet.R
 
 object AppListItemRowDefaults {

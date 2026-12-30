@@ -23,10 +23,10 @@ import app.linksheet.compose.theme.HkGroteskFontFamily
 import app.linksheet.feature.downloader.core.DownloadCheckResult
 import app.linksheet.feature.profile.core.CrossProfile
 import app.linksheet.testing.asPreferredApp
-import app.linksheet.testing.fake.PackageInfoFakes
-import app.linksheet.testing.fake.toActivityAppInfo
-import app.linksheet.testing.util.listOfFirstActivityResolveInfo
-import app.linksheet.testing.util.packageName
+import app.linksheet.feature.app.fake.PackageInfoFakes
+import app.linksheet.feature.app.util.toActivityAppInfo
+import app.linksheet.feature.app.util.listOfFirstActivityResolveInfo
+import app.linksheet.feature.app.util.packageName
 import coil3.ImageLoader
 import fe.linksheet.R
 import fe.linksheet.activity.bottomsheet.content.success.AppContentRoot

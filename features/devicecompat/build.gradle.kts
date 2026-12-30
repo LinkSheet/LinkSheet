@@ -23,6 +23,8 @@ android {
     kotlin {
         jvmToolchain(Version.JVM)
     }
+
+    testFixtures.enable = true
 }
 
 dependencies {
@@ -31,6 +33,8 @@ dependencies {
     implementation(project(":feature-systeminfo"))
     compileOnly(project(":lib-hidden-api"))
     implementation("com.github.1fexd.hiddenapirefineplugin:runtime:_")
+
+    testFixturesApi(project(":lib-api"))
 
     implementation(AndroidX.core.ktx)
     implementation(Koin.android)
@@ -55,7 +59,6 @@ dependencies {
     testImplementation(AndroidX.test.ext.junit.ktx)
     testImplementation(Testing.robolectric)
     testImplementation(project(":test-core"))
-    testImplementation(project(":test-fake"))
     testImplementation(Grrfe.std.test)
     testImplementation(Grrfe.std.result.assert)
     testImplementation("com.willowtreeapps.assertk:assertk:_")

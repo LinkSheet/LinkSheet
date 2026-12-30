@@ -96,7 +96,7 @@ private fun ScenarioRuleIfBlockWhenContent(
     onMoveCondition: (ScenarioConditionMove) -> Unit = {},
 ) {
     Text(
-        text = stringResource(R.string.settings_scenario__block_when),
+        text = stringResource(R.string.settings_scenario__title_block_when),
         style = MaterialTheme.typography.labelSmall,
     )
     condition?.let {
@@ -118,7 +118,7 @@ private fun ScenarioRuleIfBlockWhenContent(
 private fun ScenarioConditionAddButton() {
     ScenarioConditionActionButton(
         icon = Icons.Rounded.Add,
-        label = stringResource(R.string.settings_scenario__block_add_condition),
+        label = stringResource(R.string.settings_scenario__button_add_condition),
     )
 }
 
@@ -126,7 +126,7 @@ private fun ScenarioConditionAddButton() {
 private fun ScenarioConditionRemoveButton() {
     ScenarioConditionActionButton(
         icon = Icons.Rounded.DeleteOutline,
-        label = stringResource(R.string.settings_scenario__condition_remove),
+        label = stringResource(R.string.settings_scenario__button_remove_condition),
     )
 }
 
@@ -164,7 +164,7 @@ private fun ScenarioConditionActionButton(
 @Composable
 private fun ScenarioRuleIfBlockThenContent(body: List<ScenarioBlockType>) {
     Text(
-        text = stringResource(R.string.settings_scenario__block_then),
+        text = stringResource(R.string.settings_scenario__title_block_then),
         style = MaterialTheme.typography.labelSmall,
     )
     if (body.isEmpty()) {
@@ -172,7 +172,7 @@ private fun ScenarioRuleIfBlockThenContent(body: List<ScenarioBlockType>) {
             checked = false,
             onCheckedChange = {},
         ) {
-            Text(stringResource(R.string.settings_scenario__block_add_body))
+            Text(stringResource(R.string.settings_scenario__button_add_body))
         }
     } else {
         Card(
@@ -186,7 +186,7 @@ private fun ScenarioRuleIfBlockThenContent(body: List<ScenarioBlockType>) {
             ) {
                 Text(
                     text = stringResource(
-                        R.string.settings_scenario__block_body_count,
+                        R.string.settings_scenario__title_block_body_count,
                         body.size,
                     ),
                     style = MaterialTheme.typography.labelLarge,
@@ -278,8 +278,8 @@ private fun ScenarioConditionGroup(
     onMoveCondition: (ScenarioConditionMove) -> Unit,
 ) {
     val label = when (condition) {
-        is ScenarioCondition.AllOf -> stringResource(R.string.settings_scenario__condition_all_of)
-        is ScenarioCondition.AnyOf -> stringResource(R.string.settings_scenario__condition_any_of)
+        is ScenarioCondition.AllOf -> stringResource(R.string.settings_scenario__text_condition_all_of)
+        is ScenarioCondition.AnyOf -> stringResource(R.string.settings_scenario__text_condition_any_of)
     }
     ScenarioConditionGroupContent(
         label = label,
@@ -456,7 +456,7 @@ private fun ScenarioConditionNotGroup(
                 )
             }
         },
-        text = AnnotatedString(stringResource(R.string.settings_scenario__condition_not)),
+        text = AnnotatedString(stringResource(R.string.settings_scenario__text_condition_not)),
         surface = MaterialTheme.colorScheme.surface,
         color = borderColor,
         padding = 8.dp,
@@ -515,8 +515,8 @@ private fun ScenarioConditionDisplay(
             conditionId = condition.id,
             parentGroupId = parentGroupId,
             siblingIndex = siblingIndex,
-            subject = stringResource(R.string.settings_scenario__condition_type_url),
-            operator = stringResource(R.string.settings_scenario__condition_operator_matches_regex),
+            subject = stringResource(R.string.settings_scenario__label_condition_type_url),
+            operator = stringResource(R.string.settings_scenario__label_condition_operator_matches_regex),
             value = condition.pattern,
             canDrag = canDrag,
             dragController = dragController,
@@ -528,8 +528,8 @@ private fun ScenarioConditionDisplay(
             conditionId = condition.id,
             parentGroupId = parentGroupId,
             siblingIndex = siblingIndex,
-            subject = stringResource(R.string.settings_scenario__condition_type_url_host),
-            operator = stringResource(R.string.settings_scenario__condition_operator_equals),
+            subject = stringResource(R.string.settings_scenario__label_condition_type_url_host),
+            operator = stringResource(R.string.settings_scenario__label_condition_operator_equals),
             value = condition.host,
             canDrag = canDrag,
             dragController = dragController,
@@ -541,8 +541,8 @@ private fun ScenarioConditionDisplay(
             conditionId = condition.id,
             parentGroupId = parentGroupId,
             siblingIndex = siblingIndex,
-            subject = stringResource(R.string.settings_scenario__condition_type_url_path),
-            operator = stringResource(R.string.settings_scenario__condition_operator_matches_regex),
+            subject = stringResource(R.string.settings_scenario__label_condition_type_url_path),
+            operator = stringResource(R.string.settings_scenario__label_condition_operator_matches_regex),
             value = condition.pattern,
             canDrag = canDrag,
             dragController = dragController,
@@ -600,7 +600,7 @@ private fun ScenarioConditionGroupEmptyPreview() {
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 ScenarioConditionGroupContent(
-                    label = stringResource(R.string.settings_scenario__condition_all_of),
+                    label = stringResource(R.string.settings_scenario__text_condition_all_of),
                     conditions = emptyList(),
                     depth = 0,
                 )

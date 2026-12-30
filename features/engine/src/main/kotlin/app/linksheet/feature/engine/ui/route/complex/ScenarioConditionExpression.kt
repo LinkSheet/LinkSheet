@@ -156,7 +156,7 @@ private fun ScenarioConditionDragHandle(
     ) {
         Icon(
             imageVector = Icons.Rounded.DragHandle,
-            contentDescription = stringResource(R.string.settings_scenario__condition_drag),
+            contentDescription = stringResource(R.string.settings_scenario__text_drag_condition),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }

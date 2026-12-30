@@ -42,17 +42,17 @@ val ScenarioBlockType.icon: ImageVector
 @get:StringRes
 val ScenarioBlockType.title: Int
     get() = when (this) {
-        is ScenarioBlockType.If -> R.string.settings_scenario__block_if
-        is ScenarioBlockType.Result -> R.string.settings_scenario__block_result
-        ScenarioBlockType.SetState -> R.string.settings_scenario__block_set_state
+        is ScenarioBlockType.If -> R.string.settings_scenario__title_block_if
+        is ScenarioBlockType.Result -> R.string.settings_scenario__title_block_result
+        ScenarioBlockType.SetState -> R.string.settings_scenario__title_block_set_state
     }
 
 @get:StringRes
 val ScenarioBlockType.description: Int
     get() = when (this) {
-        is ScenarioBlockType.If -> R.string.settings_scenario__block_if_description
-        is ScenarioBlockType.Result -> R.string.settings_scenario__block_result_description
-        ScenarioBlockType.SetState -> R.string.settings_scenario__block_set_state_description
+        is ScenarioBlockType.If -> R.string.settings_scenario__text_block_if_description
+        is ScenarioBlockType.Result -> R.string.settings_scenario__text_block_result_description
+        ScenarioBlockType.SetState -> R.string.settings_scenario__text_block_set_state_description
     }
 
 private val scenarioBlockTemplates = listOf(

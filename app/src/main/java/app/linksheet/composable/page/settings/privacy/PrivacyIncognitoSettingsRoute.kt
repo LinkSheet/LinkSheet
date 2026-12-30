@@ -24,8 +24,8 @@ import app.linksheet.compose.list.item.PreferenceSwitchListItem
 import app.linksheet.compose.page.SaneScaffoldSettingsPage
 import app.linksheet.compose.preview.PreviewTheme
 import app.linksheet.module.viewmodel.privacy.PrivacyIncognitoSettingsViewModel
-import fe.android.compose.dialog.helper.result.ResultDialog
-import fe.android.compose.dialog.helper.result.rememberResultDialogState
+import fe.android.compose.dialog.helper.plain.Dialog
+import fe.android.compose.dialog.helper.plain.rememberDialogState
 import fe.android.compose.feedback.FeedbackType
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.feedback.wrap
@@ -83,9 +83,9 @@ fun PrivacyIncognitoSettingsRouteInternal(
     onBackPressed: () -> Unit,
 ) {
     val interaction = LocalHapticFeedbackInteraction.current
-    val confirmDeleteDialog = rememberResultDialogState<Unit>()
+    val confirmDeleteDialog = rememberDialogState()
 
-    ResultDialog(
+    Dialog(
         state = confirmDeleteDialog,
         onClose = { onDeleteClick() },
         onDismiss = { }
@@ -93,7 +93,7 @@ fun PrivacyIncognitoSettingsRouteInternal(
         PrivacyIncognitoDeleteDataDialog(
             dismiss = interaction.wrap(FeedbackType.Decline, confirmDeleteDialog::dismiss),
             confirm = interaction.wrap(FeedbackType.Confirm) {
-                confirmDeleteDialog.close(Unit)
+                confirmDeleteDialog.close()
             },
         )
     }

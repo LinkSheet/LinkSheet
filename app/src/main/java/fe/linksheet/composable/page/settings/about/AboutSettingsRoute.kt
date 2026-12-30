@@ -12,8 +12,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import app.linksheet.compose.page.SaneScaffoldSettingsPage
-import fe.android.compose.dialog.helper.result.ResultDialog
-import fe.android.compose.dialog.helper.result.rememberResultDialogState
+import fe.android.compose.dialog.helper.plain.Dialog
+import fe.android.compose.dialog.helper.plain.rememberDialogState
 import fe.android.compose.feedback.FeedbackType
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.icon.iconPainter
@@ -80,11 +80,11 @@ fun AboutSettingsRoute(
 
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
-    val state = rememberResultDialogState<Unit>()
+    val state = rememberDialogState()
 
-    ResultDialog(
+    Dialog(
         state = state,
-        onClose = { input -> },
+        onClose = { },
         onDismiss = { }
     ) {
         VersionDialog(dismiss = state::dismiss)

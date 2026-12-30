@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.linksheet.compose.page.SaneScaffoldSettingsPage
 import app.linksheet.compose.theme.HkGroteskFontFamily
-import fe.android.compose.dialog.helper.result.ResultDialog
-import fe.android.compose.dialog.helper.result.rememberResultDialogState
+import fe.android.compose.dialog.helper.plain.Dialog
+import fe.android.compose.dialog.helper.plain.rememberDialogState
 import fe.android.compose.feedback.FeedbackType
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.icon.iconPainter
@@ -81,11 +81,11 @@ fun VersionSettingsRoute(
 
     val interaction = LocalHapticFeedbackInteraction.current
 
-    val state = rememberResultDialogState<Unit>()
+    val state = rememberDialogState()
 
-    ResultDialog(
+    Dialog(
         state = state,
-        onClose = { input -> },
+        onClose = { },
         onDismiss = { }
     ) {
         VersionDialog(dismiss = state::dismiss)

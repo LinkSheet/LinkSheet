@@ -22,7 +22,6 @@ import app.linksheet.feature.engine.eval.expression.toInput
 import fe.linksheet.testlib.core.BaseUnitTest
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
-import kotlinx.serialization.ExperimentalSerializationApi
 import org.junit.Test
 
 internal class UrlRewriteRuleEvalTest : BaseUnitTest {

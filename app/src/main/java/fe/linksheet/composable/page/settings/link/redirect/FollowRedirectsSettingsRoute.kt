@@ -1,20 +1,12 @@
 package fe.linksheet.composable.page.settings.link.redirect
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import app.linksheet.compose.ConnectedToggleButtonFlowRow
+import app.linksheet.compose.ConnectedToggleButtonWithDescription
 import app.linksheet.compose.list.item.PreferenceSwitchListItem
 import app.linksheet.compose.page.SaneScaffoldSettingsPage
 import fe.android.compose.text.AnnotatedStringResourceContent.Companion.annotatedStringResource
@@ -24,13 +16,7 @@ import fe.composekit.component.ContentType
 import fe.composekit.component.PreviewThemeNew
 import fe.composekit.component.list.item.toEnabledContentSet
 import fe.composekit.component.list.item.type.SliderListItem
-import fe.composekit.preference.BooleanVmPref
-import fe.composekit.preference.FakePreferences
-import fe.composekit.preference.IntVmPref
-import fe.composekit.preference.ViewModelStatePreference
-import fe.composekit.preference.collectAsStateWithLifecycle
-import fe.composekit.preference.fakeBooleanVM
-import fe.composekit.preference.fakeIntVM
+import fe.composekit.preference.*
 import fe.linksheet.R
 import fe.linksheet.module.resolver.FollowRedirectsMode
 import fe.linksheet.module.viewmodel.FollowRedirectsSettingsViewModel
@@ -95,35 +81,28 @@ private fun FollowRedirectsSettingsRouteInternal(
         divider(id = CommonR.string.generic__text_mode)
 
         item(key = -CommonR.string.generic__text_mode, contentType = ContentType.SingleGroupItem) {
-            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                val followRedirectsMode by modePref.collectAsStateWithLifecycle()
-                ConnectedToggleButtonFlowRow(
-                    current = followRedirectsMode,
-                    items = followRedirectsModes,
-                    onChange = { modePref(it) },
-                    itemContent = {
-                        Text(
-                            text = stringResource(
-                                id = when (it) {
-                                    FollowRedirectsMode.Auto -> R.string.settings_follow_redirects__title_mode_auto
-                                    FollowRedirectsMode.Manual -> R.string.settings_follow_redirects__title_mode_manual
-                                }
-                            )
-                        )
+            val followRedirectsMode by modePref.collectAsStateWithLifecycle()
+            ConnectedToggleButtonWithDescription(
+                current = followRedirectsMode,
+                items = followRedirectsModes,
+                description = stringResource(
+                    id = when (followRedirectsMode) {
+                        FollowRedirectsMode.Auto -> R.string.settings_follow_redirects__subtitle_mode_auto
+                        FollowRedirectsMode.Manual -> R.string.settings_follow_redirects__subtitle_mode_manual
                     }
-                )
-
-                Text(
-                    modifier = Modifier.padding(horizontal = 8.dp),
-                    text = stringResource(
-                        id = when (followRedirectsMode) {
-                            FollowRedirectsMode.Auto -> R.string.settings_follow_redirects__subtitle_mode_auto
-                            FollowRedirectsMode.Manual -> R.string.settings_follow_redirects__subtitle_mode_manual
-                        }
-                    ),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            }
+                ),
+                onChange = { modePref(it) },
+                itemContent = {
+                    Text(
+                        text = stringResource(
+                            id = when (it) {
+                                FollowRedirectsMode.Auto -> R.string.settings_follow_redirects__title_mode_auto
+                                FollowRedirectsMode.Manual -> R.string.settings_follow_redirects__title_mode_manual
+                            }
+                        )
+                    )
+                },
+            )
         }
 
         divider(id = CommonR.string.options)

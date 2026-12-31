@@ -20,4 +20,9 @@
     <string name="settings_profile_switcher__text_send_target">Provide an option that sends an URL to another profile</string>
     <string name="switch_profile">Enable profile switching</string>
     <string name="switch_profile_explainer">Displays a button in the bottom sheet to open the tapped link in a (work-) profile. Requires LinkSheet to be installed in both profiles, and manually linked via Settings -&gt; Special app access -&gt;Connected work &amp; personal apps</string>
+    <string name="settings_profile_switcher__title_work_domains">Open domains in work profile</string>
+    <string name="settings_profile_switcher__text_work_domains">Send matching web links directly to LinkSheet in your work profile. Leave empty to turn off.</string>
+    <string name="settings_profile_switcher__hint_work_domains">One domain per line. Use example.org for an exact match or .example.org for subdomains only.</string>
+    <string name="settings_profile_switcher__error_work_domains">Enter hostnames without schemes, ports or paths.</string>
+    <string name="settings_profile_switcher__error_work_unavailable">Could not open link in work profile. Check that it is active and connected, then try again.</string>
 </resources>

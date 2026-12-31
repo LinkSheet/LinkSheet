@@ -15,6 +15,7 @@ android {
     namespace = "app.linksheet.feature.profile"
     compileSdk = app.linksheet.buildsrc.Sdk.CompileSdk
     compileSdkMinor = app.linksheet.buildsrc.Sdk.CompileSdkMinor
+    testOptions.unitTests.isIncludeAndroidResources = true
 
     defaultConfig {
         minSdk = AndroidSdk.MIN_SDK

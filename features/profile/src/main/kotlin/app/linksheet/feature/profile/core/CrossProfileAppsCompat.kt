@@ -14,6 +14,7 @@ import fe.composekit.extension.getSystemServiceOrThrow
 interface CrossProfileAppsCompat {
     fun getProfileInfo(userHandle: UserHandle): ProfileInfoCompat = UnsupportedProfileInfoCompat
     fun getTargetUserProfiles(): List<UserHandle> = emptyList()
+    fun isManagedProfile(user: UserHandle): Boolean = false
     fun canInteractAcrossProfiles(): Boolean = false
     fun canRequestInteractAcrossProfiles(): Boolean = false
     fun createRequestInteractAcrossProfilesIntent(): Intent? = null
@@ -55,6 +56,9 @@ private object CrossProfileAppsCompatImpl {
 
     @RequiresApi(30)
     class Api30(crossProfileApps: CrossProfileApps) : Api28(crossProfileApps) {
+        override fun isManagedProfile(user: UserHandle): Boolean {
+            return android.os.Build.VERSION.SDK_INT >= 35 && crossProfileApps.isManagedProfile(user)
+        }
 
         override fun canInteractAcrossProfiles(): Boolean {
             return crossProfileApps.canInteractAcrossProfiles()

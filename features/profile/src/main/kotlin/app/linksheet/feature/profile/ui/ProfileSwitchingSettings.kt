@@ -56,6 +56,7 @@ internal fun ProfileSwitchingSettings(
         onBackPressed = onBackPressed,
         launchCrossProfileInteractSettings = viewModel::launchCrossProfileInteractSettings,
         startOther = viewModel::startOther,
+        workDomains = { WorkDomainsSetting({ viewModel.workDomains }, { viewModel.workDomains = it }) },
     )
 }
 
@@ -70,6 +71,7 @@ private fun ProfileSwitchingSettingsRouteInternal(
     onBackPressed: () -> Unit,
     launchCrossProfileInteractSettings: (Activity?) -> Unit,
     startOther: (CrossProfile, Activity?) -> Unit,
+    workDomains: @Composable () -> Unit = {},
 ) {
     val activity = LocalActivity.current
 
@@ -133,6 +135,12 @@ private fun ProfileSwitchingSettingsRouteInternal(
                     headlineContent = textContent(R.string.settings_profile_switcher__title_send_target),
                     supportingContent = textContent(R.string.settings_profile_switcher__text_send_target),
                 )
+            }
+        }
+
+        if (Build.VERSION.SDK_INT >= 35 && !isManagedProfile) {
+            item(key = R.string.settings_profile_switcher__title_work_domains, contentType = ContentType.SingleGroupItem) {
+                workDomains()
             }
         }
 

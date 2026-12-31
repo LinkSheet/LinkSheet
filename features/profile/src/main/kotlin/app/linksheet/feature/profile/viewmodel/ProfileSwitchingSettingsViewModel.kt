@@ -15,8 +15,8 @@ import kotlinx.coroutines.flow.mapNotNull
 class ProfileSwitchingSettingsViewModel internal constructor(
     private val profileSwitcher: ProfileSwitcher,
     private val metaDataHandler: MetaDataHandler,
-    preferenceRepository: AppPreferenceRepository,
-    profilePreferences: ProfilePreferences,
+    private val preferenceRepository: AppPreferenceRepository,
+    private val profilePreferences: ProfilePreferences,
 ) : ViewModel() {
     val status = flowOfLazy { profileSwitcher.getStatus() }
     val userProfileInfo = status
@@ -27,6 +27,10 @@ class ProfileSwitchingSettingsViewModel internal constructor(
 
     val enabled = preferenceRepository.asViewModelState(profilePreferences.enable)
     val sendTarget = preferenceRepository.asViewModelState(profilePreferences.sendTarget)
+
+    var workDomains: String
+        get() = preferenceRepository.get(profilePreferences.workDomains).orEmpty()
+        set(value) = preferenceRepository.put(profilePreferences.workDomains, value)
 
     fun checkIsManagedProfile(): Boolean {
         return profileSwitcher.checkIsManagedProfile()

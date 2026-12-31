@@ -21,6 +21,8 @@ import app.linksheet.compose.debugBorder
 import app.linksheet.compose.extension.collectOnIO
 import app.linksheet.feature.downloader.core.DownloaderMode
 import app.linksheet.feature.libredirect.database.entity.LibRedirectDefault
+import app.linksheet.feature.profile.core.CrossProfileAppsCompat
+import app.linksheet.feature.profile.core.routeToWork
 import app.linksheet.feature.profile.core.switchTo
 import app.linksheet.m3sheet.androidx.compose.material3_1_5_0_rc01.ComposeMaterial3Flags
 import app.linksheet.mozilla.components.support.utils.toSafeIntent
@@ -39,6 +41,7 @@ import fe.linksheet.activity.bottomsheet.content.pending.LoadingIndicatorWrapper
 import fe.linksheet.composable.ui.AppTheme
 import fe.linksheet.extension.android.showToast
 import fe.linksheet.extension.android.showToastSuspending
+import fe.linksheet.module.preference.app.AppPreferences
 import fe.linksheet.module.resolver.*
 import fe.linksheet.module.resolver.util.LaunchIntent
 import fe.linksheet.module.resolver.util.LaunchOtherProfileIntent
@@ -53,6 +56,7 @@ import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.component.KoinComponent
+import org.koin.core.component.get
 import app.linksheet.compose.R as CommonR
 
 //import relocated.androidx.compose.material3.SheetValue
@@ -92,6 +96,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (routeToWork(intent)) return
         // Set to true to so we always have a partial expanded state, otherwise bottom sheet cuts off always/once buttons for small app lists (e.g. one app)
         ComposeMaterial3Flags.isBottomSheetPartiallyExpandedDeterministicEnabled = false
         // Set to true so .show() is always called, otherwise sheet will not properly show up in cases where first
@@ -443,6 +448,11 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
         logger.debug { "onPause" }
     }
 
+    private fun routeToWork(intent: Intent): Boolean {
+        val domains = viewModel.preferenceRepository.get(AppPreferences.profileSwitcher.workDomains)
+        return !domains.isNullOrBlank() && get<CrossProfileAppsCompat>().routeToWork(this, intent, domains)
+    }
+
     fun setInitialIntent(intent: Intent) {
         logger.debug { "setInitialIntent: ${intent.toDebugString()}" }
         viewModel.tryEmitIntent(intent, null)
@@ -453,6 +463,7 @@ class BottomSheetActivity : BaseComponentActivity(), KoinComponent {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (routeToWork(intent)) return
         logger.debug { "onNewIntent: ${intent.toDebugString()}" }
 
         viewModel.tryEmitIntent(null, intent)

@@ -89,8 +89,8 @@ fun <T> SaneLazyListScope.listIndexedHelper(
     content: @Composable LazyItemScope.(Int, T, PaddingValues, Shape) -> Unit,
 ) {
     if (listState == ListState.Items && !list.isNullOrEmpty()) {
-        group(list = list.withIndex().toList(), key = { listKey(it.value) }) { item, padding, shape ->
-            content(item.index, item.value, padding, shape)
+        group(size = list.size) {
+            itemsIndexed(list = list, key = listKey, content = content)
         }
     } else {
         loader(noItems, notFound, listState)

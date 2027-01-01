@@ -13,6 +13,7 @@ plugins {
     id("androidx.room3")
     id("com.google.devtools.ksp")
     id("com.gitlab.grrfe.android-build-plugin")
+    id("de.infix.testBalloon")
 }
 
 android {
@@ -22,6 +23,10 @@ android {
 
     defaultConfig {
         minSdk = AndroidSdk.MIN_SDK
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 
     kotlin {
@@ -54,6 +59,8 @@ dependencies {
     ksp("androidx.room3:room3-compiler:_")
 
 
+    implementation("io.coil-kt.coil3:coil-core:_")
+    implementation("io.coil-kt.coil3:coil-compose:_")
     implementation("sh.calvin.reorderable:reorderable:_")
     implementation("org.jsoup:jsoup:_")
     implementation("me.saket.unfurl:unfurl:_")
@@ -90,6 +97,7 @@ dependencies {
     implementation(JetBrains.ktor.plugins.serialization.gson)
     implementation("io.ktor:ktor-client-okhttp-jvm:_")
     implementation(KotlinX.coroutines.android)
+    implementation("com.chrisjenx.yakcov:library-android:1.13.0-beta02")
 
     implementation(AndroidX.core.ktx)
     implementation(AndroidX.sqlite.ktx)
@@ -99,10 +107,16 @@ dependencies {
     implementation(KotlinX.serialization.cbor)
 
 
-    testImplementation(testFixtures(project(":feature-app")))
+    testImplementation("de.infix.testBalloon:testBalloon-framework-core:_")
+    testImplementation("de.infix.testBalloon:testBalloon-integration-robolectric:_")
+    implementation(testFixtures(project(":feature-app")))
     testImplementation(project(":test-core"))
     testImplementation(JetBrains.ktor.client.mock)
     testImplementation(Testing.robolectric)
+    testImplementation(AndroidX.compose.ui.testJunit4)
+    testImplementation(Koin.junit4)
+    testImplementation("androidx.compose.runtime:runtime-saveable:_")
+    debugImplementation(AndroidX.compose.ui.testManifest)
     testImplementation(KotlinX.coroutines.test)
     testImplementation(AndroidX.test.ext.junit.ktx)
     testImplementation(Grrfe.std.test)

@@ -3,12 +3,9 @@ package app.linksheet.feature.engine.database.dao
 import androidx.room3.Dao
 import androidx.room3.Query
 import androidx.room3.RewriteQueriesToDropUnusedColumns
-import androidx.room3.Insert
-import androidx.room3.Transaction
 import app.linksheet.api.database.BaseDao
 import app.linksheet.api.database.UserDataDao
 import app.linksheet.feature.engine.database.entity.ExpressionRule
-import app.linksheet.feature.engine.database.entity.ExpressionRuleType
 import app.linksheet.feature.engine.database.entity.Scenario
 import app.linksheet.feature.engine.database.entity.ScenarioExpression
 import kotlinx.coroutines.flow.Flow
@@ -44,18 +41,6 @@ interface ScenarioExpressionDao : BaseDao<ScenarioExpression>, UserDataDao {
         WHERE se.scenarioId = :scenarioId AND e.id = :ruleId
     """)
     fun getRule(scenarioId: Long, ruleId: Long): Flow<ExpressionRule?>
-
-    @Insert
-    suspend fun insertRule(rule: ExpressionRule): Long
-
-    @Transaction
-    suspend fun createRule(scenarioId: Long, name: String): Long {
-        require(name.isNotBlank()) { "Rule name must not be blank" }
-        val rule = ExpressionRule(bytes = byteArrayOf(), type = ExpressionRuleType.Post, name = name.trim())
-        val ruleId = insertRule(rule)
-        insertReplace(ScenarioExpression(scenarioId, ruleId))
-        return ruleId
-    }
 
 //    @RewriteQueriesToDropUnusedColumns
 //    @Query(

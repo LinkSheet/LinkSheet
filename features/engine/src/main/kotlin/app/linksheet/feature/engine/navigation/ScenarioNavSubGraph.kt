@@ -7,10 +7,15 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import app.linksheet.compose.util.animatedComposable
 import app.linksheet.feature.engine.R
-import app.linksheet.feature.engine.ui.route.ScenarioOverviewRoute
-import app.linksheet.feature.engine.ui.route.ScenarioRoute
-import app.linksheet.feature.engine.ui.route.ScenarioRuleRoute
+import app.linksheet.feature.engine.ui.route.ScenarioOverviewScreen
+import app.linksheet.feature.engine.ui.route.ScenarioScreen
+import app.linksheet.feature.engine.ui.route.complex.ScenarioRuleBlockPickerScreen
+import app.linksheet.feature.engine.ui.route.complex.ScenarioRuleScreen
+import app.linksheet.feature.engine.ui.route.simple.SimpleRuleEditScreen
+import app.linksheet.feature.engine.ui.route.simple.SimpleRuleSourceAppsPickerScreen
+import app.linksheet.feature.engine.ui.route.simple.SimpleRuleTargetAppPickerScreen
 import app.linksheet.feature.engine.viewmodel.ScenarioRuleBlocksViewModel
+import app.linksheet.feature.engine.viewmodel.SimpleRuleViewModel
 import fe.android.compose.icon.iconPainter
 import fe.android.compose.text.StringResourceContent.Companion.textContent
 import fe.composekit.route.NavSubGraph
@@ -18,7 +23,7 @@ import fe.composekit.route.Route
 import fe.composekit.route.RouteNavItemNew
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
-import app.linksheet.feature.engine.ui.route.ScenarioRuleBlockPickerRoute as ScenarioRuleBlockPickerScreen
+import org.koin.core.parameter.parametersOf
 
 @Keep
 @Serializable
@@ -27,14 +32,14 @@ object ScenarioNavSubGraph : NavSubGraph<ScenarioNavSubGraph, ScenarioOverviewRo
     override val startDestination = ScenarioOverviewRoute
     override val graph: NavGraphBuilder.(NavHostController) -> Unit = { navController ->
         animatedComposable<ScenarioOverviewRoute> { _, route ->
-            ScenarioOverviewRoute(
+            ScenarioOverviewScreen(
                 onBackPressed = navController::popBackStack,
                 navigate = navController::navigate
             )
         }
 
         animatedComposable<ScenarioRoute> { _, route ->
-            ScenarioRoute(
+            ScenarioScreen(
                 onBackPressed = navController::popBackStack,
                 id = route.id,
                 navigate = navController::navigate,
@@ -45,12 +50,59 @@ object ScenarioNavSubGraph : NavSubGraph<ScenarioNavSubGraph, ScenarioOverviewRo
             val blocksViewModel = koinViewModel<ScenarioRuleBlocksViewModel>(
                 viewModelStoreOwner = backStackEntry,
             )
-            ScenarioRuleRoute(
+            ScenarioRuleScreen(
                 scenarioId = route.scenarioId,
                 ruleId = route.ruleId,
                 onBackPressed = navController::popBackStack,
                 navigate = navController::navigate,
                 blocksViewModel = blocksViewModel,
+            )
+        }
+
+        animatedComposable<SimpleRuleEditRoute> { backStackEntry, route ->
+            val ruleViewModel = koinViewModel<SimpleRuleViewModel>(
+                viewModelStoreOwner = backStackEntry,
+                parameters = { parametersOf(route.scenarioId, route.ruleId) },
+            )
+            SimpleRuleEditScreen(
+                scenarioId = route.scenarioId,
+                ruleId = route.ruleId,
+                onBackPressed = navController::popBackStack,
+                openSourceAppsPicker = {
+                    navController.navigate(SimpleRuleSourceAppsPickerRoute(route.scenarioId, route.ruleId))
+                },
+                openTargetAppPicker = {
+                    navController.navigate(SimpleRuleTargetAppPickerRoute(route.scenarioId, route.ruleId))
+                },
+                viewModel = ruleViewModel,
+            )
+        }
+
+        animatedComposable<SimpleRuleSourceAppsPickerRoute> { _, route ->
+            val editorEntry = checkNotNull(navController.previousBackStackEntry) {
+                "Source apps picker must be opened from a rule"
+            }
+            val ruleViewModel = koinViewModel<SimpleRuleViewModel>(
+                viewModelStoreOwner = editorEntry,
+                parameters = { parametersOf(route.scenarioId, route.ruleId) },
+            )
+            SimpleRuleSourceAppsPickerScreen(
+                onBackPressed = navController::popBackStack,
+                viewModel = ruleViewModel,
+            )
+        }
+
+        animatedComposable<SimpleRuleTargetAppPickerRoute> { _, route ->
+            val editorEntry = checkNotNull(navController.previousBackStackEntry) {
+                "Target apps picker must be opened from a rule"
+            }
+            val ruleViewModel = koinViewModel<SimpleRuleViewModel>(
+                viewModelStoreOwner = editorEntry,
+                parameters = { parametersOf(route.scenarioId, route.ruleId) },
+            )
+            SimpleRuleTargetAppPickerScreen(
+                onBackPressed = navController::popBackStack,
+                viewModel = ruleViewModel,
             )
         }
 
@@ -92,6 +144,18 @@ data class ScenarioRoute(val id: Long) : Route
 @Keep
 @Serializable
 data class ScenarioRuleRoute(val scenarioId: Long, val ruleId: Long) : Route
+
+@Keep
+@Serializable
+data class SimpleRuleEditRoute(val scenarioId: Long, val ruleId: Long? = null) : Route
+
+@Keep
+@Serializable
+data class SimpleRuleSourceAppsPickerRoute(val scenarioId: Long, val ruleId: Long?) : Route
+
+@Keep
+@Serializable
+data class SimpleRuleTargetAppPickerRoute(val scenarioId: Long, val ruleId: Long?) : Route
 
 @Keep
 @Serializable

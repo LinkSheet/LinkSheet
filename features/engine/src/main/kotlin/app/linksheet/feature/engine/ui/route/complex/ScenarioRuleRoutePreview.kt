@@ -16,7 +16,7 @@ import app.linksheet.compose.preview.PreviewTheme
 @Composable
 private fun ScenarioRuleRoutePreview() {
     PreviewTheme {
-        ScenarioRuleRoute(
+        ScenarioRuleScreen(
             name = "Example rule",
             blocks = listOf(
                 createScenarioRulePreviewIfBlock(),
@@ -34,7 +34,7 @@ private fun ScenarioRuleRoutePreview() {
 @Composable
 private fun ScenarioRuleBodyPreview() {
     PreviewTheme {
-        ScenarioRuleRoute(
+        ScenarioRuleScreen(
             name = "Body",
             blocks = createScenarioRulePreviewIfBlock().body,
             onBackPressed = {},

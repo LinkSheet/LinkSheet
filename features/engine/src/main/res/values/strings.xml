@@ -32,6 +32,36 @@
     <string name="settings_scenario__text_block_result_description">Produce a result, such as a URL or an intent</string>
     <string name="settings_scenario__text_block_set_state_description">Update flags or app roles for the current link</string>
     <string name="settings_scenario__title_new_rule">New rule</string>
+    <string name="settings_scenario__title_edit_rule">Edit rule</string>
     <string name="settings_scenario__label_rule_name">Rule name</string>
+    <string name="settings_scenario__error_require_rule_name">Enter a rule name</string>
     <string name="settings_scenario__error_create_rule">Could not create rule</string>
+    <string name="settings_scenario__divider_rule_type">Rule stage</string>
+    <string name="settings_scenario__title_rule_pre">Before processing</string>
+    <string name="settings_scenario__title_rule_post">After processing</string>
+    <string name="settings_scenario__text_rule_pre_description">Rule is evaluated before URL processing.</string>
+    <string name="settings_scenario__text_rule_post_description">Rule is evaluated after URL processing.</string>
+    <string name="settings_scenario__label_rule_regex">URL regex</string>
+    <string name="settings_scenario__text_rule_regex_help">Matches the entire URL. Leave empty to match any URL.</string>
+    <string name="settings_scenario__error_invalid_regex">Invalid regular expression</string>
+    <string name="settings_scenario__title_source_apps">Source apps</string>
+    <string name="settings_scenario__text_source_apps">No source apps selected, rule applies to all sources</string>
+    <plurals name="settings_scenario__text_selected_apps">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <string name="settings_scenario__divider_condition">Condition</string>
+    <string name="settings_scenario__divider_action">Action</string>
+    <string name="settings_scenario__title_rule_intent">Open in app</string>
+    <string name="settings_scenario__title_rule_forward">Forward to other profile</string>
+    <string name="settings_scenario__title_target_app">Target app</string>
+    <string name="settings_scenario__text_select_target">Select target app</string>
+    <string name="settings_scenario__error_require_action">Select an action</string>
+    <string name="settings_scenario__error_require_condition">Enter a regex or select at least one source app.</string>
+    <string name="settings_scenario__text_rule_cannot_be_edited">This rule can not be edited.</string>
+    <string name="settings_scenario__toast_save_invalid">Check the rule fields before saving</string>
+    <string name="settings_scenario__toast_save_failed">Could not save rule</string>
+    <string name="settings_scenario__title_discard_changes">Discard unsaved changes?</string>
+    <string name="settings_scenario__text_discard_changes">Your unsaved changes will be lost if you go back.</string>
+    <string name="settings_scenario__button_text_discard">Discard</string>
 </resources>

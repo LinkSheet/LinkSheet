@@ -10,12 +10,10 @@ import app.linksheet.feature.engine.database.entity.Scenario
 import app.linksheet.feature.engine.database.entity.ScenarioExpression
 import fe.linksheet.testlib.core.BaseUnitTest
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertThrows
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,9 +35,17 @@ internal class ScenarioExpressionDaoTest : BaseUnitTest {
         val otherId = database.scenarioDao().insertReplace(Scenario(name = "Second", position = 2, referrerApp = null))
         val dao = database.scenarioExpressionDao()
 
-        val firstId = dao.createRule(scenarioId, " First rule ")
-        val secondId = dao.createRule(scenarioId, "Second rule")
-        dao.createRule(otherId, "Other rule")
+        suspend fun insertDraftRule(targetScenarioId: Long, name: String): Long {
+            val ruleId = database.expressionRuleDao().insertReplace(
+                ExpressionRule(bytes = byteArrayOf(), type = ExpressionRuleType.Post, name = name.trim())
+            )
+            dao.insertReplace(ScenarioExpression(targetScenarioId, ruleId))
+            return ruleId
+        }
+
+        val firstId = insertDraftRule(scenarioId, " First rule ")
+        val secondId = insertDraftRule(scenarioId, "Second rule")
+        insertDraftRule(otherId, "Other rule")
 
         val rules = dao.getRules(scenarioId).first()
         assertEquals(listOf(firstId, secondId), rules.map { it.id })
@@ -49,21 +55,12 @@ internal class ScenarioExpressionDaoTest : BaseUnitTest {
         assertEquals(emptyMap<Scenario, List<ExpressionRule>>(), dao.getAllScenarioExpressions().first())
 
         val expression = ExpressionRule(bytes = byteArrayOf(1), type = ExpressionRuleType.Post, name = "Ready")
-        val expressionId = dao.insertRule(expression)
+        val expressionId = database.expressionRuleDao().insertReplace(expression)
         dao.insertReplace(ScenarioExpression(scenarioId, expressionId))
         val executable = dao.getAllScenarioExpressions().first()
         assertEquals("First", executable.keys.single().name)
         assertEquals(listOf(expressionId), executable.values.single().map { it.id })
         assertEquals("Ready", executable.values.single().single().name)
-    }
-
-    @Test
-    fun `failed association rolls back the inserted rule`() = runTest {
-        val database = databaseRule.database
-        assertThrows(Exception::class.java) {
-            runBlocking { database.scenarioExpressionDao().createRule(-1, "Orphan") }
-        }
-        assertEquals(emptyList<ExpressionRule>(), database.expressionRuleDao().getAll().first())
     }
 
     @Test

@@ -62,7 +62,7 @@ private val scenarioBlockTemplates = listOf(
 )
 
 @Composable
-fun ScenarioRuleBlockPickerRoute(
+fun ScenarioRuleBlockPickerScreen(
     onBackPressed: () -> Unit,
     onBlockSelected: (ScenarioBlockType) -> Unit,
 ) {
@@ -86,8 +86,8 @@ fun ScenarioRuleBlockPickerRoute(
 
 @Preview
 @Composable
-private fun ScenarioRuleBlockPickerRoutePreview() {
+private fun ScenarioRuleBlockPickerScreenPreview() {
     PreviewTheme {
-        ScenarioRuleBlockPickerRoute(onBackPressed = {}, onBlockSelected = {})
+        ScenarioRuleBlockPickerScreen(onBackPressed = {}, onBlockSelected = {})
     }
 }

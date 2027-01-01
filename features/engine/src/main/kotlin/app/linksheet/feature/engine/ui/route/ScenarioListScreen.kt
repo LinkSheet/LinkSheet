@@ -10,13 +10,13 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
@@ -58,7 +58,7 @@ import app.linksheet.compose.R as CommonR
 
 
 @Composable
-fun ScenarioOverviewScreen(
+fun ScenarioListScreen(
     onBackPressed: () -> Unit,
     navigate: (Route) -> Unit,
     viewModel: ScenarioOverviewViewModel = koinViewModel(),
@@ -71,7 +71,7 @@ fun ScenarioOverviewScreen(
         viewModel.createScenario(it)
     })
 
-    ScenarioOverviewRouteInternal(
+    ScenarioListScreenInternal(
         scenarios = scenarios,
         onCreate = newScenarioDialog::open,
         navigateScenario = {
@@ -123,7 +123,7 @@ class SelectionState(private val allItemCount: Int) : Parcelable {
 }
 
 @Composable
-private fun ScenarioOverviewRouteInternal(
+private fun ScenarioListScreenInternal(
     scenarios: List<Scenario>,
     onCreate: () -> Unit,
     navigateScenario: (Scenario) -> Unit,
@@ -380,9 +380,9 @@ private fun ScenarioListItemPreview() {
 
 @Preview
 @Composable
-private fun ScenarioOverviewRoutePreview() {
+private fun ScenarioListScreenPreview() {
     PreviewThemeNew {
-        ScenarioOverviewRouteInternal(
+        ScenarioListScreenInternal(
             scenarios = listOf(
                 Scenario(
                     id = 1,

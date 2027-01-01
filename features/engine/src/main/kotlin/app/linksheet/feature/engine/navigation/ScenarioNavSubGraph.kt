@@ -27,12 +27,12 @@ import org.koin.core.parameter.parametersOf
 
 @Keep
 @Serializable
-object ScenarioNavSubGraph : NavSubGraph<ScenarioNavSubGraph, ScenarioOverviewRoute>, Route {
+object ScenarioNavSubGraph : NavSubGraph<ScenarioNavSubGraph, ScenarioListRoute>, Route {
     override val subGraphRoute = ScenarioNavSubGraph
-    override val startDestination = ScenarioOverviewRoute
+    override val startDestination = ScenarioListRoute
     override val graph: NavGraphBuilder.(NavHostController) -> Unit = { navController ->
-        animatedComposable<ScenarioOverviewRoute> { _, route ->
-            ScenarioOverviewScreen(
+        animatedComposable<ScenarioListRoute> { _, route ->
+            ScenarioListScreen(
                 onBackPressed = navController::popBackStack,
                 navigate = navController::navigate
             )
@@ -126,7 +126,7 @@ object ScenarioNavSubGraph : NavSubGraph<ScenarioNavSubGraph, ScenarioOverviewRo
 
 @Keep
 @Serializable
-data object ScenarioOverviewRoute : Route {
+data object ScenarioListRoute : Route {
     val NavItem by lazy {
         RouteNavItemNew(
             this,

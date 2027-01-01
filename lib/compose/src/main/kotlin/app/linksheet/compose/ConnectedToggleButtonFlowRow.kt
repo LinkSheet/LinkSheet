@@ -21,6 +21,7 @@ fun <T> ConnectedToggleButtonFlowRow(
     current: T,
     items: List<T>,
     onChange: (T) -> Unit,
+    itemModifier: (T) -> Modifier = { Modifier },
     itemContent: @Composable RowScope.(T) -> Unit
 ) {
     FlowRow(
@@ -30,7 +31,7 @@ fun <T> ConnectedToggleButtonFlowRow(
     ) {
         for ([index, item] in items.withIndex()) {
             ToggleButton(
-                modifier = Modifier.semantics { role = Role.RadioButton },
+                modifier = itemModifier(item).semantics { role = Role.RadioButton },
                 checked = item == current,
                 onCheckedChange = { onChange(item) },
                 shapes = when (index) {

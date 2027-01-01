@@ -20,6 +20,7 @@ fun <T> ConnectedToggleButtonWithDescription(
     items: List<T>,
     description: String,
     onChange: (T) -> Unit,
+    itemModifier: (T) -> Modifier = { Modifier },
     itemContent: @Composable RowScope.(T) -> Unit,
 ) {
     Column(
@@ -30,6 +31,7 @@ fun <T> ConnectedToggleButtonWithDescription(
             current = current,
             items = items,
             onChange = onChange,
+            itemModifier = itemModifier,
             itemContent = itemContent,
         )
 

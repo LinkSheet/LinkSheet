@@ -28,7 +28,6 @@ android {
 
     room3 {
         schemaDirectory("$projectDir/schemas")
-
     }
 }
 

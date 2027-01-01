@@ -236,7 +236,11 @@ tasks.register<LocaleConfigTask>("createLocaleConfig") {
 kotlin {
     jvmToolchain(Version.JVM)
     compilerOptions.freeCompilerArgs.addAll(
-        KotlinCompilerArgs.createCompilerOptions(CompilerOption.SkipPreReleaseCheck)
+        KotlinCompilerArgs.createCompilerOptions(
+            CompilerOption.SkipPreReleaseCheck,
+            CompilerOption.FullValueClasses,
+            CompilerOption.StrictEqualityForStructuralClasses
+        )
     )
 }
 

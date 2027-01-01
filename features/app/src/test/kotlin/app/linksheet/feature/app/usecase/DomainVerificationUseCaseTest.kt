@@ -5,7 +5,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.linksheet.feature.app.core.*
 import app.linksheet.feature.app.core.domain.DomainVerificationManagerCompat
 import app.linksheet.feature.app.core.domain.VerificationBrowserState
-import app.linksheet.feature.app.fake.ImageFakes
 import app.linksheet.feature.app.fake.PackageInfoFakes
 import assertk.assertThat
 import assertk.assertions.isNotNull
@@ -28,11 +27,7 @@ internal class DomainVerificationUseCaseTest : BaseUnitTest {
             creator = AppInfoCreator(
                 packageLabelService = DefaultPackageLabelService({ "" }, { "" }),
                 packageLauncherService = DefaultPackageLauncherService { intent, flags -> emptyList() },
-                packageIconLoader = DefaultPackageIconLoader(
-                    ImageFakes.EmptyDrawable,
-                    { _, _ -> ImageFakes.EmptyDrawable },
-                    { ImageFakes.EmptyDrawable }
-                ),
+                packageIconLoader = EmptyPackageIconLoader,
             ),
             domainVerificationManager = domainVerificationManager,
             packageIntentHandler = DefaultPackageIntentHandler(

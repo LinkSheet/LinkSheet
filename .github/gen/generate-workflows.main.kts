@@ -1,13 +1,12 @@
-#!/usr/bin/env kotlin
+#!/usr/bin/env kotlinr
 
 @file:Repository("https://repo.maven.apache.org/maven2/")
 @file:Repository("https://bindings.krzeminski.it")
 @file:DependsOn("io.github.typesafegithub:github-workflows-kt:4.0.0")
-@file:DependsOn("actions:checkout:v6")
-@file:DependsOn("actions:setup-java:v5")
-@file:DependsOn("actions:cache:v4")
-@file:DependsOn("actions:upload-artifact:v4")
-@file:DependsOn("gradle:actions__setup-gradle:v3")
+@file:DependsOn("actions:checkout:v7")
+@file:DependsOn("actions:setup-java:v6")
+@file:DependsOn("actions:upload-artifact:v7")
+@file:DependsOn("gradle:actions__setup-gradle:v6")
 @file:Suppress("PropertyName")
 
 import io.github.typesafegithub.workflows.actions.actions.Checkout
@@ -18,6 +17,7 @@ import io.github.typesafegithub.workflows.domain.RunnerType.UbuntuLatest
 import io.github.typesafegithub.workflows.domain.Shell
 import io.github.typesafegithub.workflows.domain.actions.CustomAction
 import io.github.typesafegithub.workflows.domain.actions.CustomLocalAction
+import io.github.typesafegithub.workflows.domain.triggers.PullRequest
 import io.github.typesafegithub.workflows.domain.triggers.Push
 import io.github.typesafegithub.workflows.domain.triggers.WorkflowDispatch
 import io.github.typesafegithub.workflows.dsl.JobBuilder
@@ -297,12 +297,15 @@ fun JobBuilder<*>.buildFlavor(keyStoreFilePath: String): Pair<BuildResult, Build
     return foss to pro
 }
 
-fun JobBuilder<*>.setupAndroid() {
+fun JobBuilder<*>.setupAndroid(
+    fetchDepth: Checkout.FetchDepth? = Checkout.FetchDepth.Infinite,
+    fetchTags: Boolean? = true,
+) {
     uses(
         action = Checkout(
             submodules = true,
-            fetchDepth = Checkout.FetchDepth.Infinite,
-            fetchTags = true
+            fetchDepth = fetchDepth,
+            fetchTags = fetchTags,
         )
     )
 
@@ -310,7 +313,7 @@ fun JobBuilder<*>.setupAndroid() {
         action = SetupJava(
             javaVersion = "21",
             distribution = SetupJava.Distribution.Zulu,
-            cache = SetupJava.BuildPlatform.Gradle
+            cache = SetupJava.BuildPlatform.Gradle,
         )
     )
     uses(
@@ -426,7 +429,7 @@ val env = mapOf(
     "BUILD_TYPE" to "nightly",
     "BUILD_FLAVOR_TYPE" to "fossNightly"
 )
-val baseFilePath = __FILE__.toPath().fileName?.toString()?.substringBeforeLast(".main.kts")
+
 workflow(
     name = "Build nightly APK",
     env = env,
@@ -439,7 +442,7 @@ workflow(
     ),
     consistencyCheckJobConfig = ConsistencyCheckJobConfig.Disabled,
     sourceFile = __FILE__,
-    targetFileName = "$baseFilePath.yml",
+    targetFileName = "../workflows/build-nightly.yml",
     block = { setupWorkflow(true) }
 )
 
@@ -449,6 +452,31 @@ workflow(
     on = listOf(WorkflowDispatch()),
     consistencyCheckJobConfig = ConsistencyCheckJobConfig.Disabled,
     sourceFile = __FILE__,
-    targetFileName = "$baseFilePath-nopublish.yml",
+    targetFileName = "build-nightly-nopublish.yml",
     block = { setupWorkflow(false) }
 )
+
+workflow(
+    name = "Build PR Debug APK",
+    on = listOf(
+        WorkflowDispatch(),
+        PullRequest(branches = listOf("master")),
+    ),
+    consistencyCheckJobConfig = ConsistencyCheckJobConfig.Disabled,
+    sourceFile = __FILE__,
+    targetFileName = "../workflows/build-pr.yml",
+) {
+    job(id = "build", runsOn = UbuntuLatest) {
+        setupAndroid(fetchDepth = null, fetchTags = null)
+        run(
+            command = "./gradlew assembleFossReleaseDebug",
+            env = mapOf("GITHUB_WORKFLOW_RUN_ID" to expr { github.run_id }),
+        )
+        uses(
+            action = UploadArtifact(
+                name = "linksheet-pr-release-debug",
+                path = listOf("app/build/outputs/apk/foss/releaseDebug/*.apk"),
+            )
+        )
+    }
+}

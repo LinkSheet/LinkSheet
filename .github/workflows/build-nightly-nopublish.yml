@@ -1,4 +1,4 @@
-# This file was generated using Kotlin DSL (.github/workflows/build-nightly.main.kts).
+# This file was generated using Kotlin DSL (.github/gen/generate-workflows.main.kts).
 # If you want to modify the workflow, please change the Kotlin file and regenerate this YAML file.
 # Generated with https://github.com/typesafegithub/github-workflows-kt
 
@@ -15,13 +15,13 @@ jobs:
     runs-on: 'ubuntu-latest'
     steps:
     - id: 'step-0'
-      uses: 'actions/checkout@v6'
+      uses: 'actions/checkout@v7'
       with:
         fetch-depth: '0'
         fetch-tags: 'true'
         submodules: 'true'
     - id: 'step-1'
-      uses: 'actions/setup-java@v5'
+      uses: 'actions/setup-java@v6'
       with:
         java-version: '21'
         distribution: 'zulu'
@@ -29,7 +29,7 @@ jobs:
     - id: 'step-2'
       uses: 'android-actions/setup-android@v4'
     - id: 'step-3'
-      uses: 'gradle/actions/setup-gradle@v3'
+      uses: 'gradle/actions/setup-gradle@v6'
     - id: 'step-4'
       run: './gradlew test'
   integration-tests:
@@ -44,13 +44,13 @@ jobs:
         sudo udevadm control --reload-rules
         sudo udevadm trigger --name-match=kvm
     - id: 'step-1'
-      uses: 'actions/checkout@v6'
+      uses: 'actions/checkout@v7'
       with:
         fetch-depth: '0'
         fetch-tags: 'true'
         submodules: 'true'
     - id: 'step-2'
-      uses: 'actions/setup-java@v5'
+      uses: 'actions/setup-java@v6'
       with:
         java-version: '21'
         distribution: 'zulu'
@@ -58,7 +58,7 @@ jobs:
     - id: 'step-3'
       uses: 'android-actions/setup-android@v4'
     - id: 'step-4'
-      uses: 'gradle/actions/setup-gradle@v3'
+      uses: 'gradle/actions/setup-gradle@v6'
     - id: 'step-5'
       uses: './.github/actions/get-avd-info'
       with:
@@ -82,13 +82,13 @@ jobs:
       name: 'Install JQ'
       run: 'sudo apt-get install jq -y'
     - id: 'step-1'
-      uses: 'actions/checkout@v6'
+      uses: 'actions/checkout@v7'
       with:
         fetch-depth: '0'
         fetch-tags: 'true'
         submodules: 'true'
     - id: 'step-2'
-      uses: 'actions/setup-java@v5'
+      uses: 'actions/setup-java@v6'
       with:
         java-version: '21'
         distribution: 'zulu'
@@ -96,7 +96,7 @@ jobs:
     - id: 'step-3'
       uses: 'android-actions/setup-android@v4'
     - id: 'step-4'
-      uses: 'gradle/actions/setup-gradle@v3'
+      uses: 'gradle/actions/setup-gradle@v6'
     - id: 'step-5'
       uses: 'timheuer/base64-to-file@v2'
       with:
@@ -139,7 +139,7 @@ jobs:
         echo "VERSION_CODE=$(cat "$OUTPUT_METADATA_JSON" | jq -r '.elements[0].versionCode')" >> "$GITHUB_OUTPUT"
         echo "OUTPUT_FILE=$(cat "$OUTPUT_METADATA_JSON" | jq -r '.elements[0].outputFile')" >> "$GITHUB_OUTPUT"
     - id: 'step-10'
-      uses: 'actions/upload-artifact@v4'
+      uses: 'actions/upload-artifact@v7'
       with:
         name: 'linksheet-nightly'
         path: |-

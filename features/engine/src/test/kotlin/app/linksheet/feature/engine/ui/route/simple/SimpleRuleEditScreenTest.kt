@@ -36,7 +36,7 @@ import app.linksheet.feature.engine.database.dao.ExpressionRuleDao
 import app.linksheet.feature.engine.database.entity.ExpressionRule
 import app.linksheet.feature.engine.database.entity.ExpressionRuleType
 import app.linksheet.feature.engine.database.entity.Scenario
-import app.linksheet.feature.engine.database.entity.ScenarioExpression
+import app.linksheet.feature.engine.database.entity.ScenarioExpressionRule
 import app.linksheet.feature.engine.database.repository.ScenarioRepository
 import app.linksheet.feature.engine.eval.BundleSerializer
 import app.linksheet.feature.engine.eval.KnownTokens
@@ -92,9 +92,10 @@ internal class SimpleRuleEditScreenTest : KoinTest {
                 single<ImageLoader> { ImageLoader.Builder(context).build() }
                 factory {
                     ScenarioRepository(
+                        db = databaseRule.database,
                         scenarioDao = databaseRule.database.scenarioDao(),
                         expressionRuleDao = databaseRule.database.expressionRuleDao(),
-                        scenarioExpressionDao = databaseRule.database.scenarioExpressionDao(),
+                        scenarioExpressionRuleDao = databaseRule.database.scenarioExpressionRuleDao(),
                     )
                 }
                 factory { SimpleDraftConverterUseCase() }
@@ -167,7 +168,7 @@ internal class SimpleRuleEditScreenTest : KoinTest {
 
         rule.waitForTag(TEST_ROOT_TAG)
         rule.onNodeWithTag(TEST_ROOT_TAG).assertIsDisplayed()
-        val saved = databaseRule.database.scenarioExpressionDao().getRules(scenarioId).first().single()
+        val saved = databaseRule.database.scenarioExpressionRuleDao().getRules(scenarioId).first().single()
         assertThat(saved.name).isEqualTo("Example rule")
         assertThat(saved.type).isEqualTo(ExpressionRuleType.Pre)
         assertThat(decodeDraft(saved)).isEqualTo(
@@ -304,9 +305,10 @@ internal class SimpleRuleEditScreenTest : KoinTest {
             }
         }
         val repository = ScenarioRepository(
+            db = databaseRule.database,
             scenarioDao = databaseRule.database.scenarioDao(),
             expressionRuleDao = spyDao,
-            scenarioExpressionDao = databaseRule.database.scenarioExpressionDao(),
+            scenarioExpressionRuleDao = databaseRule.database.scenarioExpressionRuleDao(),
             serializer = BundleSerializer.Default,
         )
         setupContent(scenarioId, ruleId, repository = repository)
@@ -415,8 +417,8 @@ internal class SimpleRuleEditScreenTest : KoinTest {
         val expressionRule = ExpressionRule(bytes = bytes, type = type, name = name)
         val ruleId = databaseRule.database.expressionRuleDao().insertReplace(expressionRule)
 
-        val scenarioExpression = ScenarioExpression(scenarioId = scenarioId, expressionId = ruleId)
-        databaseRule.database.scenarioExpressionDao().insertReplace(scenarioExpression)
+        val scenarioExpressionRule = ScenarioExpressionRule(scenarioId = scenarioId, expressionRuleId = ruleId)
+        databaseRule.database.scenarioExpressionRuleDao().insertReplace(scenarioExpressionRule)
         return ruleId
     }
 

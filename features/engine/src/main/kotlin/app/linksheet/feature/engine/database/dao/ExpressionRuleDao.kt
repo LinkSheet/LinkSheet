@@ -2,6 +2,7 @@ package app.linksheet.feature.engine.database.dao
 
 import androidx.room3.Dao
 import androidx.room3.Query
+import androidx.room3.Transaction
 import androidx.room3.Update
 import app.linksheet.api.database.BaseDao
 import app.linksheet.api.database.UserDataDao
@@ -21,4 +22,17 @@ interface ExpressionRuleDao : BaseDao<ExpressionRule>, UserDataDao {
 
     @Update
     suspend fun update(rule: ExpressionRule)
+
+    @Query("UPDATE ${ExpressionRule.TABLE_NAME} SET position = :position WHERE id = :id")
+    suspend fun updatePosition(id: Long, position: Int)
+
+    @Transaction
+    suspend fun updatePositions(positions: Map<Long, Int>) {
+        for ([id, position] in positions) {
+            updatePosition(id, position)
+        }
+    }
+
+    @Query("DELETE FROM ${ExpressionRule.TABLE_NAME} WHERE id IN (:ids)")
+    suspend fun deleteByIds(ids: Collection<Long>)
 }

@@ -53,7 +53,7 @@ fun NewExpressionRule(
     ),
 ) {
     val scenario by viewModel.getScenario().collectOnIO(null)
-//    val scenarioInfo by viewModel.getScenarioExpressions().collectOnIO(null)
+//    val scenarioInfo by viewModel.getScenarioExpressionRules().collectOnIO(null)
     scenario?.let {
         NewExpressionRuleInternal(
             scenario = it,

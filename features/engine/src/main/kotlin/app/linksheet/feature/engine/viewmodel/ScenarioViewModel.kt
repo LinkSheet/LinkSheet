@@ -35,8 +35,19 @@ class ScenarioViewModel(
         scenarioRepository.createRule(id, name)
     }
 
-//    fun getScenarioExpressions(): Flow<ScenarioInfo?> {
-//        return scenarioRepository.getScenarioExpressionsById(id)
+    fun reorderRules(rules: List<ExpressionRule>) = viewModelScope.launch(Dispatchers.IO) {
+        scenarioRepository.updateRulePositions(rules)
+    }
+
+    fun deleteRules(ids: Collection<Long>) {
+        val idList = ids.toList()
+        viewModelScope.launch(Dispatchers.IO) {
+            scenarioRepository.deleteRules(idList)
+        }
+    }
+
+//    fun getScenarioExpressionRules(): Flow<ScenarioInfo?> {
+//        return scenarioRepository.getScenarioExpressionRulesById(id)
 //    }
 
     fun toString(rule: ExpressionRule): String {
@@ -46,6 +57,6 @@ class ScenarioViewModel(
     fun save(rule: String) = viewModelScope.launch(Dispatchers.IO) {
         val bundle = BundleSerializer.decodeFromHexString(rule).getOrNull() ?: return@launch
         val expression = scenarioRepository.insertExpression(bundle, ExpressionRuleType.Post) ?: return@launch
-        scenarioRepository.insertScenarioExpression(id, expression)
+        scenarioRepository.insertScenarioExpressionRule(id, expression)
     }
 }

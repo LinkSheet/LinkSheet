@@ -2,8 +2,6 @@ package app.linksheet.feature.engine.viewmodel
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.snapshotFlow
-import app.linksheet.feature.engine.database.entity.ExpressionRuleType
-import app.linksheet.feature.engine.scenario.SimpleRuleAction
 import com.chrisjenx.yakcov.FieldValidationState
 import com.chrisjenx.yakcov.ValueValidatorRule
 import com.chrisjenx.yakcov.toFieldState
@@ -62,36 +60,3 @@ fun <T> StateFlow<T>.toValidationStateFlow(
         initialValue = func(value),
     )
 }
-
-
-//val conditionValidation: StateFlow<FieldValidationState> = combine(
-//    flow = regexText.textChanges(),
-//    flow2 = sourceApps,
-//    transform = ::ConditionInput
-//).map { current ->
-//    conditionRule.toFieldState(current, showError = true)
-//}.stateIn(
-//    scope = viewModelScope,
-//    started = SharingStarted.Eagerly,
-//    initialValue = conditionRule.toFieldState(
-//        ConditionInput(regexText.text.toString(), sourceApps.value),
-//        showError = true,
-//    ),
-//)
-//
-//val actionValidation: StateFlow<FieldValidationState> = action.map { current ->
-//    actionRule.toFieldState(current, showError = true)
-//}.stateIn(
-//    scope = viewModelScope,
-//    started = SharingStarted.Eagerly,
-//    initialValue = actionRule.toFieldState(action.value, showError = true),
-//)
-//
-
-//val nameValidation: StateFlow<FieldValidationState> = nameText.textChanges().map { current ->
-//    nameRule.toFieldState(current, showError = true)
-//}.stateIn(
-//    scope = viewModelScope,
-//    started = SharingStarted.Eagerly,
-//    initialValue = nameRule.toFieldState(nameText.text.toString(), showError = true),
-//)

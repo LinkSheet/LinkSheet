@@ -13,6 +13,7 @@ class ExpressionRule(
     val bytes: ByteArray,
     val type: ExpressionRuleType,
     @ColumnInfo(defaultValue = "'Rule'") val name: String = "Rule",
+    @ColumnInfo(defaultValue = "0") val position: Int = 0,
 ) {
     companion object {
         const val TABLE_NAME = "expression_rule"

@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 4,
-    "identityHash": "9fc3118ebcdab842f66b302893dbd8b2",
+    "identityHash": "6133f273fbdf92152c1bc9d897caf846",
     "entities": [
       {
         "tableName": "html_cache",
@@ -228,7 +228,7 @@
       },
       {
         "tableName": "expression_rule",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bytes` BLOB NOT NULL, `type` INTEGER NOT NULL, `name` TEXT NOT NULL DEFAULT 'Rule')",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bytes` BLOB NOT NULL, `type` INTEGER NOT NULL, `name` TEXT NOT NULL DEFAULT 'Rule', `position` INTEGER NOT NULL DEFAULT 0)",
         "fields": [
           {
             "fieldPath": "id",
@@ -254,6 +254,13 @@
             "affinity": "TEXT",
             "notNull": true,
             "defaultValue": "'Rule'"
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
           }
         ],
         "primaryKey": {
@@ -299,8 +306,8 @@
         }
       },
       {
-        "tableName": "scenario_expression",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`scenarioId` INTEGER NOT NULL, `expressionId` INTEGER NOT NULL, PRIMARY KEY(`scenarioId`, `expressionId`), FOREIGN KEY(`scenarioId`) REFERENCES `scenario`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`expressionId`) REFERENCES `expression_rule`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "tableName": "scenario_expression_rule",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`scenarioId` INTEGER NOT NULL, `expressionRuleId` INTEGER NOT NULL, PRIMARY KEY(`scenarioId`, `expressionRuleId`), FOREIGN KEY(`scenarioId`) REFERENCES `scenario`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`expressionRuleId`) REFERENCES `expression_rule`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "scenarioId",
@@ -309,8 +316,8 @@
             "notNull": true
           },
           {
-            "fieldPath": "expressionId",
-            "columnName": "expressionId",
+            "fieldPath": "expressionRuleId",
+            "columnName": "expressionRuleId",
             "affinity": "INTEGER",
             "notNull": true
           }
@@ -319,27 +326,27 @@
           "autoGenerate": false,
           "columnNames": [
             "scenarioId",
-            "expressionId"
+            "expressionRuleId"
           ]
         },
         "indices": [
           {
-            "name": "index_scenario_expression_scenarioId",
+            "name": "index_scenario_expression_rule_scenarioId",
             "unique": false,
             "columnNames": [
               "scenarioId"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_scenario_expression_scenarioId` ON `${TABLE_NAME}` (`scenarioId`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scenario_expression_rule_scenarioId` ON `${TABLE_NAME}` (`scenarioId`)"
           },
           {
-            "name": "index_scenario_expression_expressionId",
+            "name": "index_scenario_expression_rule_expressionRuleId",
             "unique": false,
             "columnNames": [
-              "expressionId"
+              "expressionRuleId"
             ],
             "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_scenario_expression_expressionId` ON `${TABLE_NAME}` (`expressionId`)"
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scenario_expression_rule_expressionRuleId` ON `${TABLE_NAME}` (`expressionRuleId`)"
           }
         ],
         "foreignKeys": [
@@ -359,7 +366,7 @@
             "onDelete": "CASCADE",
             "onUpdate": "NO ACTION",
             "columns": [
-              "expressionId"
+              "expressionRuleId"
             ],
             "referencedColumns": [
               "id"
@@ -370,7 +377,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9fc3118ebcdab842f66b302893dbd8b2')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6133f273fbdf92152c1bc9d897caf846')"
     ]
   }
 }

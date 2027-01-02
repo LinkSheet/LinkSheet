@@ -69,7 +69,7 @@ class RealLinkEngine(
 
     fun createResolver(settings: IntentResolverSettings): LinkEngineIntentResolver {
         val scenarios = scenarioRepository
-            .getAllScenarioExpressions()
+            .getAllScenarioExpressionRules()
             .map { it.ifEmpty { ScenarioRepository.DefaultScenario } }
             .map { it.toEngineScenarios(settings) }
 

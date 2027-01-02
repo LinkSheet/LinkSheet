@@ -64,4 +64,5 @@
     <string name="settings_scenario__title_discard_changes">Discard unsaved changes?</string>
     <string name="settings_scenario__text_discard_changes">Your unsaved changes will be lost if you go back.</string>
     <string name="settings_scenario__button_text_discard">Discard</string>
+    <string name="settings_scenario__text_empty_stage">No rules</string>
 </resources>

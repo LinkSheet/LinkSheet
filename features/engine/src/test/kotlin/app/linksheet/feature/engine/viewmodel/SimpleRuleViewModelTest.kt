@@ -13,7 +13,7 @@ import app.linksheet.feature.engine.database.dao.ExpressionRuleDao
 import app.linksheet.feature.engine.database.entity.ExpressionRule
 import app.linksheet.feature.engine.database.entity.ExpressionRuleType
 import app.linksheet.feature.engine.database.entity.Scenario
-import app.linksheet.feature.engine.database.entity.ScenarioExpression
+import app.linksheet.feature.engine.database.entity.ScenarioExpressionRule
 import app.linksheet.feature.engine.database.repository.ScenarioRepository
 import app.linksheet.feature.engine.eval.BundleSerializer
 import app.linksheet.feature.engine.eval.KnownTokens
@@ -22,15 +22,16 @@ import app.linksheet.feature.engine.scenario.SimpleRuleAction
 import app.linksheet.feature.engine.scenario.SimpleRuleDraft
 import app.linksheet.feature.engine.usecase.SimpleDraftConverterUseCase
 import assertk.assertThat
-import assertk.assertions.*
+import assertk.assertions.isEmpty
+import assertk.assertions.isEqualTo
+import assertk.assertions.isFalse
+import assertk.assertions.isNotNull
 import fe.std.result.unwrap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.test.*
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -71,7 +72,7 @@ class SimpleRuleViewModelTest {
         viewModel.setRegexAndFlush("https://only\\.example/.*")
         viewModel.setAction(SimpleRuleAction.ForwardOtherProfile)
 
-        assertThat(viewModel.canSave.value).isTrue()
+        viewModel.awaitCanSave(true)
         assertThat(viewModel.save()).isEqualTo(SimpleRuleSaveResult.Success)
 
         val saved = repository.getRules(scenarioId).first().single()
@@ -96,7 +97,7 @@ class SimpleRuleViewModelTest {
         viewModel.setSourceApps(setOf("com.google.android.youtube"))
         viewModel.setAction(SimpleRuleAction.ForwardOtherProfile)
 
-        assertThat(viewModel.canSave.value).isTrue()
+        viewModel.awaitCanSave(true)
         assertThat(viewModel.save()).isEqualTo(SimpleRuleSaveResult.Success)
 
         val saved = repository.getRules(scenarioId).first().single()
@@ -127,43 +128,44 @@ class SimpleRuleViewModelTest {
             val viewModel = createViewModel(scenarioId, ruleId)
             viewModel.init()
 
+            viewModel.awaitLoaded()
             assertThat(viewModel.canEditSimpleRule.value).isEqualTo(true)
             assertThat(viewModel.nameText.text.toString()).isEqualTo("Existing rule")
             assertThat(viewModel.regexText.text.toString()).isEqualTo("https://old\\.example/.*")
             assertThat(viewModel.type.value).isEqualTo(ExpressionRuleType.Pre)
             assertThat(viewModel.sourceApps.value).isEqualTo(originalApps)
             assertThat(viewModel.action.value).isEqualTo(originalAction)
-            assertThat(viewModel.hasUnsavedChanges.value).isFalse()
+            viewModel.awaitUnsavedChanges(false)
 
             // Name
             viewModel.setName("Changed rule")
-            assertThat(viewModel.hasUnsavedChanges.value).isTrue()
+            viewModel.awaitUnsavedChanges(true)
             viewModel.setName("Existing rule")
-            assertThat(viewModel.hasUnsavedChanges.value).isFalse()
+            viewModel.awaitUnsavedChanges(false)
 
             // Regex
             viewModel.setRegexAndFlush("https://new\\.example/.*")
-            assertThat(viewModel.hasUnsavedChanges.value).isTrue()
+            viewModel.awaitUnsavedChanges(true)
             viewModel.setRegexAndFlush("https://old\\.example/.*")
-            assertThat(viewModel.hasUnsavedChanges.value).isFalse()
+            viewModel.awaitUnsavedChanges(false)
 
             // Type
             viewModel.setType(ExpressionRuleType.Post)
-            assertThat(viewModel.hasUnsavedChanges.value).isTrue()
+            viewModel.awaitUnsavedChanges(true)
             viewModel.setType(ExpressionRuleType.Pre)
-            assertThat(viewModel.hasUnsavedChanges.value).isFalse()
+            viewModel.awaitUnsavedChanges(false)
 
             // Source apps
             viewModel.setSourceApps(setOf("org.schabi.newpipe", "com.unknown"))
-            assertThat(viewModel.hasUnsavedChanges.value).isTrue()
+            viewModel.awaitUnsavedChanges(true)
             viewModel.setSourceApps(originalApps)
-            assertThat(viewModel.hasUnsavedChanges.value).isFalse()
+            viewModel.awaitUnsavedChanges(false)
 
             // Action
             viewModel.setAction(SimpleRuleAction.ForwardOtherProfile)
-            assertThat(viewModel.hasUnsavedChanges.value).isTrue()
+            viewModel.awaitUnsavedChanges(true)
             viewModel.setTargetApp("com.android.chrome")
-            assertThat(viewModel.hasUnsavedChanges.value).isFalse()
+            viewModel.awaitUnsavedChanges(false)
 
             // Save change
             viewModel.setAction(SimpleRuleAction.ForwardOtherProfile)
@@ -189,6 +191,7 @@ class SimpleRuleViewModelTest {
         val viewModel = createViewModel(scenarioId, ruleId)
         viewModel.init()
 
+        viewModel.awaitLoaded()
         assertThat(viewModel.canEditSimpleRule.value).isEqualTo(false)
         assertThat(viewModel.nameText.text.toString()).isEqualTo("Unsupported rule")
     }
@@ -201,6 +204,7 @@ class SimpleRuleViewModelTest {
         val viewModel = createViewModel(scenarioId, ruleId)
         viewModel.init()
 
+        viewModel.awaitLoaded()
         assertThat(viewModel.canEditSimpleRule.value).isEqualTo(false)
         assertThat(viewModel.nameText.text.toString()).isEqualTo("Corrupt rule")
     }
@@ -213,6 +217,7 @@ class SimpleRuleViewModelTest {
         val viewModel = createViewModel(scenarioId, ruleId)
         viewModel.init()
 
+        viewModel.awaitLoaded()
         assertThat(viewModel.canEditSimpleRule.value).isEqualTo(true)
         assertThat(viewModel.nameText.text.toString()).isEqualTo("Empty rule")
         assertThat(viewModel.regexText.text.toString()).isEqualTo("")
@@ -226,25 +231,25 @@ class SimpleRuleViewModelTest {
         val viewModel = createViewModel(scenarioId)
         viewModel.init()
 
-        assertThat(viewModel.nameValidation.value.isError).isTrue()
-        assertThat(viewModel.conditionValidation.value.isError).isTrue()
-        assertThat(viewModel.actionValidation.value.isError).isTrue()
-        assertThat(viewModel.canSave.value).isFalse()
+        viewModel.nameValidation.awaitError(true)
+        viewModel.conditionValidation.awaitError(true)
+        viewModel.actionValidation.awaitError(true)
+        viewModel.awaitCanSave(false)
         assertThat(viewModel.save()).isEqualTo(SimpleRuleSaveResult.ValidationFailed)
 
         viewModel.setRegexAndFlush("[")
-        assertThat(viewModel.regexValidation.value.isError).isTrue()
-        assertThat(viewModel.canSave.value).isFalse()
+        viewModel.regexValidation.awaitError(true)
+        viewModel.awaitCanSave(false)
 
         viewModel.setRegexAndFlush("https://example\\.com/.*")
         viewModel.setAction(SimpleRuleAction.ForwardOtherProfile)
         viewModel.setName("Valid rule")
 
+        viewModel.awaitCanSave(true)
         assertThat(viewModel.nameValidation.value.isError).isFalse()
         assertThat(viewModel.regexValidation.value.isError).isFalse()
         assertThat(viewModel.conditionValidation.value.isError).isFalse()
         assertThat(viewModel.actionValidation.value.isError).isFalse()
-        assertThat(viewModel.canSave.value).isTrue()
     }
 
     @Test
@@ -265,7 +270,9 @@ class SimpleRuleViewModelTest {
 
         val viewModel = createViewModel(scenarioId, ruleId, createRepository(spyDao))
         viewModel.init()
+        viewModel.awaitLoaded()
         viewModel.setName("Changed")
+        viewModel.awaitCanSave(true)
 
         assertThat(viewModel.save()).isEqualTo(SimpleRuleSaveResult.SaveFailed)
         assertThat(realDao.getById(ruleId)?.name).isEqualTo("Original")
@@ -286,9 +293,34 @@ class SimpleRuleViewModelTest {
         viewModel.setName("New rule")
         viewModel.setRegexAndFlush("https://example\\.com/.*")
         viewModel.setAction(SimpleRuleAction.ForwardOtherProfile)
+        viewModel.awaitCanSave(true)
 
         assertThat(viewModel.save()).isEqualTo(SimpleRuleSaveResult.SaveFailed)
         assertThat(repository.getRules(scenarioId).first()).isEmpty()
+    }
+
+    context(scope: TestScope)
+    private suspend fun SimpleRuleViewModel.awaitLoaded() {
+        canEditSimpleRule.first { it != null }
+        scope.advanceUntilIdle()
+    }
+
+    context(scope: TestScope)
+    private suspend fun SimpleRuleViewModel.awaitCanSave(expected: Boolean) {
+        scope.advanceUntilIdle()
+        canSave.first { it == expected }
+        scope.advanceUntilIdle()
+    }
+
+    context(scope: TestScope)
+    private suspend fun SimpleRuleViewModel.awaitUnsavedChanges(expected: Boolean) {
+        scope.advanceUntilIdle()
+        hasUnsavedChanges.first { it == expected }
+        scope.advanceUntilIdle()
+    }
+
+    private suspend fun Flow<com.chrisjenx.yakcov.FieldValidationState>.awaitError(expected: Boolean) {
+        first { it.isError == expected }
     }
 
     private fun createRepository(
@@ -296,9 +328,10 @@ class SimpleRuleViewModelTest {
     ): ScenarioRepository {
         val db = databaseRule.database
         return ScenarioRepository(
+            db = db,
             scenarioDao = db.scenarioDao(),
             expressionRuleDao = expressionRuleDao,
-            scenarioExpressionDao = db.scenarioExpressionDao(),
+            scenarioExpressionRuleDao = db.scenarioExpressionRuleDao(),
             serializer = BundleSerializer.Default,
         )
     }
@@ -366,7 +399,7 @@ class SimpleRuleViewModelTest {
     ): Long {
         val db = databaseRule.database
         val ruleId = db.expressionRuleDao().insertReplace(ExpressionRule(bytes = bytes, type = type, name = name))
-        db.scenarioExpressionDao().insertReplace(ScenarioExpression(scenarioId = scenarioId, expressionId = ruleId))
+        db.scenarioExpressionRuleDao().insertReplace(ScenarioExpressionRule(scenarioId = scenarioId, expressionRuleId = ruleId))
         return ruleId
     }
 

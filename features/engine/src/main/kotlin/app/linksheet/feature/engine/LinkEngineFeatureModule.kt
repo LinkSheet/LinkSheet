@@ -29,9 +29,10 @@ val LinkEngineFeatureModule = module {
     factory {
         val db = get<EngineDatabase>()
         ScenarioRepository(
+            db = db,
             scenarioDao = db.scenarioDao(),
             expressionRuleDao = db.expressionRuleDao(),
-            scenarioExpressionDao = db.scenarioExpressionDao(),
+            scenarioExpressionRuleDao = db.scenarioExpressionRuleDao(),
         )
     }
     viewModelOf(::ScenarioOverviewViewModel)

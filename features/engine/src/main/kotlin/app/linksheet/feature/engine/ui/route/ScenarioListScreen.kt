@@ -1,7 +1,6 @@
 package app.linksheet.feature.engine.ui.route
 
 import android.content.res.Resources
-import android.os.Parcelable
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -10,11 +9,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.DragHandle
-import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -30,8 +26,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.linksheet.compose.appbar.SaneAppBarBackButton
 import app.linksheet.compose.appbar.SaneScaffoldTopAppBar
+import app.linksheet.compose.appbar.SelectionTopAppBar
+import app.linksheet.compose.appbar.rememberSelectionState
 import app.linksheet.compose.extension.listIndexedHelper
 import app.linksheet.compose.page.SaneScaffoldSettingsPage
 import app.linksheet.compose.util.ListState
@@ -43,13 +40,14 @@ import fe.android.compose.feedback.FeedbackType
 import fe.android.compose.feedback.LocalHapticFeedbackInteraction
 import fe.android.compose.text.ComposableTextContent.Companion.content
 import fe.android.compose.text.DefaultContent.Companion.text
+import fe.android.compose.text.StringResourceContent.Companion.textContent
 import fe.composekit.component.CommonDefaults
 import fe.composekit.component.PreviewThemeNew
 import fe.composekit.component.list.column.shape.ClickableShapeListItem
 import fe.composekit.component.list.column.shape.ShapeListItemDefaults
 import fe.composekit.component.shape.CustomShapeDefaults
+import fe.composekit.layout.column.SaneListKey
 import fe.composekit.route.Route
-import kotlinx.parcelize.Parcelize
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableCollectionItemScope
 import sh.calvin.reorderable.ReorderableItem
@@ -85,43 +83,6 @@ fun ScenarioListScreen(
     )
 }
 
-@Stable
-@Parcelize
-class SelectionState(private val allItemCount: Int) : Parcelable {
-    val selectedItems = mutableStateSetOf<Int>()
-    val activeState = mutableStateOf(false)
-    val active: Boolean
-        get() = activeState.value
-
-    fun select(isSelected: Boolean, index: Int) {
-        if (!activeState.value) return
-        if (isSelected) {
-            selectedItems -= index
-        } else {
-            selectedItems += index
-        }
-    }
-
-    fun toggle() {
-        if (activeState.value) {
-            selectedItems.clear()
-            activeState.value = false
-        } else {
-            activeState.value = true
-        }
-    }
-
-    fun selectAll() {
-        if (allItemCount == selectedItems.size) {
-            selectedItems.clear()
-        } else {
-            for (i in 0 until allItemCount) {
-                selectedItems.add(i)
-            }
-        }
-    }
-}
-
 @Composable
 private fun ScenarioListScreenInternal(
     scenarios: List<Scenario>,
@@ -140,9 +101,7 @@ private fun ScenarioListScreenInternal(
         ListState.Items
     }
 
-    val state = rememberSaveable(localScenarios) {
-        SelectionState(allItemCount = localScenarios.size)
-    }
+    val state = rememberSelectionState<Scenario, Long>(toId = { it.id })
 
     val lazyListState = rememberLazyListState()
     val reorderableLazyListState = rememberReorderableLazyListState(lazyListState) { from, to ->
@@ -157,46 +116,11 @@ private fun ScenarioListScreenInternal(
 
     SaneScaffoldSettingsPage(
         appBar = SaneScaffoldTopAppBar.Custom {
-            TopAppBar(
-                navigationIcon = {
-                    if (state.active) {
-                        IconButton(onClick = state::toggle) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(CommonR.string.generic__button_text_cancel),
-                            )
-                        }
-                    } else {
-                        SaneAppBarBackButton(onBackPressed = onBackPressed)
-                    }
-                },
-                title = {
-                    Text(
-                        text = if (state.active) {
-                            stringResource(id = CommonR.string.generic__n_selected, state.selectedItems.size)
-                        } else {
-                            stringResource(id = R.string.settings_scenario__title_scenarios)
-                        }
-                    )
-                },
-                actions = {
-                    if (state.active) {
-                        IconButton(onClick = state::selectAll) {
-                            Icon(
-                                imageVector = Icons.Rounded.SelectAll,
-                                contentDescription = null
-                            )
-                        }
-                        IconButton(onClick = {
-
-                        }) {
-                            Icon(
-                                imageVector = Icons.Rounded.Delete,
-                                contentDescription = null
-                            )
-                        }
-                    }
-                },
+            SelectionTopAppBar(
+                title = textContent(R.string.settings_scenario__title_scenarios),
+                selection = state,
+                items = localScenarios,
+                onBackPressed = onBackPressed,
             )
         },
         floatingActionButton = {
@@ -221,9 +145,9 @@ private fun ScenarioListScreenInternal(
             ReorderableItem(
                 modifier = Modifier.fillMaxWidth(),
                 state = reorderableLazyListState,
-                key = item.id,
+                key = SaneListKey.Item(item.id),
             ) {
-                val isSelected = index in state.selectedItems
+                val isSelected = item.id in state.selectedIds
                 ScenarioListItem(
                     scenario = item,
                     shape = shape,
@@ -240,21 +164,18 @@ private fun ScenarioListScreenInternal(
                     selectionModeActive = state.active,
                     onClick = {
                         if (state.active) {
-                            state.select(isSelected = isSelected, index = index)
+                            state.toggleItem(item)
                         } else {
                             navigateScenario(item)
                         }
                     },
                     onLongClick = {
                         if (!state.active) {
-                            state.toggle()
-                            state.select(isSelected = isSelected, index = index)
+                            state.activateAndSelect(item)
                         }
                     },
-                    onCheckedChange = {
-                        if (state.active) {
-                            state.select(isSelected = it, index = index)
-                        }
+                    onCheckedChange = { checked ->
+                        state.setSelected(item, checked)
                     },
                     onRemoveClick = {
 
@@ -411,7 +332,6 @@ private fun ScenarioListScreenPreview() {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Preview
 @Composable
 fun Test() {

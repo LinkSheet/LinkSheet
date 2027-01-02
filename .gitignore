@@ -10,3 +10,6 @@ app/*.txt
 mise.local.toml
 fnox.local.toml
 /mise-tasks/
+/gradlew-vm
+/local.vm.properties
+/AGENTS.md

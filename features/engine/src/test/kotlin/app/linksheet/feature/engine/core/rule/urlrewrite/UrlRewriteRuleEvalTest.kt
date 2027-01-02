@@ -1,8 +1,7 @@
-@file:OptIn(ExperimentalSerializationApi::class)
-
 package app.linksheet.feature.engine.core.rule.urlrewrite
 
 import app.linksheet.feature.engine.core.EngineResult
+import fe.std.result.unwrap
 import app.linksheet.feature.engine.core.context.EngineRunContext
 import app.linksheet.feature.engine.core.rule.PostProcessorInput
 import app.linksheet.feature.engine.core.rule.PostProcessorRule
@@ -85,7 +84,7 @@ internal class UrlRewriteRuleEvalTest : BaseUnitTest {
 
     @Test
     fun printExpression() {
-        val hex = BundleSerializer.encodeToHexString(version = 1, expression = expression)
+        val hex = BundleSerializer.encodeToHexString(version = 1, expression = expression).unwrap()
         println(hex)
     }
 }

@@ -28,7 +28,7 @@ import app.linksheet.feature.engine.eval.expression.ComponentNameExpression
 import app.linksheet.feature.engine.eval.expression.ConstantExpression
 import app.linksheet.feature.engine.eval.expression.IntentComponentNameExpression
 import app.linksheet.feature.engine.eval.expression.UrlToAndroidUriExpression
-import app.linksheet.feature.engine.ui.ExpressionInputChip
+import app.linksheet.feature.engine.ui.expression.ExpressionInputChip
 import app.linksheet.feature.engine.ui.expression.RootExpressionUi
 
 @Composable

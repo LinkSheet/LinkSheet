@@ -33,6 +33,7 @@ import app.linksheet.feature.engine.database.entity.ExpressionRuleType
 import app.linksheet.feature.engine.database.entity.Scenario
 import app.linksheet.feature.engine.eval.BundleSerializer
 import app.linksheet.feature.engine.eval.ExpressionStringifier
+import fe.std.result.getOrNull
 import app.linksheet.feature.engine.viewmodel.ScenarioViewModel
 import fe.android.compose.text.ComposableTextContent.Companion.content
 import fe.android.compose.text.DefaultContent.Companion.text
@@ -52,7 +53,7 @@ fun NewExpressionRule(
     ),
 ) {
     val scenario by viewModel.getScenario().collectOnIO(null)
-//    val scenarioInfo by viewModel.getScenarioExpressions().collectOnIO(null)
+//    val scenarioInfo by viewModel.getScenarioExpressionRules().collectOnIO(null)
     scenario?.let {
         NewExpressionRuleInternal(
             scenario = it,
@@ -180,7 +181,9 @@ private fun NewExpressionRulePreview() {
                 )
             ),
             toString = {
-                ExpressionStringifier.stringify(BundleSerializer.decodeFromByteArray(it.bytes))
+                BundleSerializer.decodeFromByteArray(it.bytes).getOrNull()
+                    ?.let { bundle -> ExpressionStringifier.stringify(bundle) }
+                    .orEmpty()
             },
             onBackPressed = {},
             onSave = {},

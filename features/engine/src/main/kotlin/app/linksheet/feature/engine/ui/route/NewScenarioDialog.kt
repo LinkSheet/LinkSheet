@@ -1,6 +1,5 @@
 package app.linksheet.feature.engine.ui.route
 
-import android.util.Log
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -16,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import app.linksheet.compose.preview.PreviewTheme
 import app.linksheet.compose.theme.DialogTitleStyle
 import app.linksheet.feature.engine.R
 import fe.android.compose.dialog.helper.result.ResultDialog
@@ -39,7 +39,6 @@ fun rememberNewScenarioDialog(onConfirm: (String) -> Unit): ResultDialogState<St
         NewScenarioDialog(
             onDismiss = interaction.wrap(FeedbackType.Decline, state::dismiss),
             onConfirm = { name ->
-                Log.d("NewScenarioDialog", name)
                 interaction.perform(FeedbackType.Confirm)
                 state.close(name)
             }
@@ -101,8 +100,10 @@ private fun NewScenarioDialog(
 @Preview
 @Composable
 private fun NewScenarioDialogPreview() {
-    NewScenarioDialog(
-        onDismiss = {},
-        onConfirm = {},
-    )
+    PreviewTheme {
+        NewScenarioDialog(
+            onDismiss = {},
+            onConfirm = {},
+        )
+    }
 }

@@ -59,4 +59,7 @@ dependencies {
 
     implementation(AndroidX.compose.material.icons.core)
     implementation(AndroidX.compose.material.icons.extended)
+
+    testImplementation(project(":test-core"))
+    testImplementation("com.willowtreeapps.assertk:assertk:_")
 }

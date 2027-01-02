@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.linksheet.compose.page.SaneScaffoldSettingsPage
-import app.linksheet.feature.engine.navigation.ScenarioOverviewRoute
+import app.linksheet.feature.engine.navigation.ScenarioListRoute
 import app.linksheet.feature.shizuku.navigation.ShizukuRoute
 import fe.android.compose.icon.iconPainter
 import fe.android.compose.text.DefaultContent.Companion.text
@@ -67,7 +67,7 @@ internal object SettingsRouteData {
         return listOfNotNull(
             vlhNavItem,
             if (newShizuku) ShizukuRoute.NavItem else null,
-            if (scenario) ScenarioOverviewRoute.NavItem else null
+            if (scenario) ScenarioListRoute.NavItem else null
         )
     }
 

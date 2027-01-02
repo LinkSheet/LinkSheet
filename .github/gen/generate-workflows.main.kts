@@ -326,7 +326,7 @@ fun JobBuilder<*>.setupAndroid(
     uses(action = ActionsSetupGradle())
 }
 
-fun WorkflowBuilder.setupWorkflow(release: Boolean) {
+fun WorkflowBuilder.setupNightlyWorkflow(release: Boolean) {
     val unitTestJob = job(
         id = "unit-tests",
         name = "Unit tests",
@@ -442,8 +442,8 @@ workflow(
     ),
     consistencyCheckJobConfig = ConsistencyCheckJobConfig.Disabled,
     sourceFile = __FILE__,
-    targetFileName = "../workflows/build-nightly.yml",
-    block = { setupWorkflow(true) }
+    targetFileName = "build-nightly.yml",
+    block = { setupNightlyWorkflow(true) }
 )
 
 workflow(
@@ -453,7 +453,7 @@ workflow(
     consistencyCheckJobConfig = ConsistencyCheckJobConfig.Disabled,
     sourceFile = __FILE__,
     targetFileName = "build-nightly-nopublish.yml",
-    block = { setupWorkflow(false) }
+    block = { setupNightlyWorkflow(false) }
 )
 
 workflow(
@@ -464,7 +464,7 @@ workflow(
     ),
     consistencyCheckJobConfig = ConsistencyCheckJobConfig.Disabled,
     sourceFile = __FILE__,
-    targetFileName = "../workflows/build-pr.yml",
+    targetFileName = "build-pr.yml",
 ) {
     job(id = "build", runsOn = UbuntuLatest) {
         setupAndroid(fetchDepth = null, fetchTags = null)
